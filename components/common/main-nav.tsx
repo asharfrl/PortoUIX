@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Norican } from "next/font/google";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import * as React from "react";
 
@@ -95,10 +96,26 @@ export function MainNav({ items, children }: MainNavProps) {
             href="/"
             onClick={handleLogoClick}
             className="flex items-center space-x-2"
+            aria-label={siteConfig.name}
           >
-            <span className={cn(norican.className, "text-2xl sm:text-3xl")}>
-              {siteConfig.teamName}
-            </span>
+            <div className="relative h-12 w-12 sm:h-14 sm:w-14 overflow-hidden rounded-xl flex items-center justify-center transition-transform hover:scale-105">
+              <Image
+                src="/light-logo.png"
+                alt={siteConfig.name}
+                width={56}
+                height={56}
+                priority
+                className="h-full w-full object-contain dark:hidden"
+              />
+              <Image
+                src="/dark-logo.png"
+                alt={siteConfig.name}
+                width={56}
+                height={56}
+                priority
+                className="hidden h-full w-full object-contain dark:block"
+              />
+            </div>
           </Link>
         </motion.div>
 

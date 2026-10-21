@@ -1,5 +1,6 @@
 import { Norican } from "next/font/google";
 import Link from "next/link";
+import Image from "next/image";
 import * as React from "react";
 
 import { siteConfig } from "@/config/site";
@@ -45,10 +46,26 @@ export function MobileNav({ items, children, onItemClick, onClose }: MobileNavPr
           href="/"
           className="flex items-center space-x-2"
           onClick={() => onClose?.()}
+          aria-label={siteConfig.name}
         >
-          <span className={cn(norican.className, "text-2xl font-bold")}>
-            {siteConfig.teamName}
-          </span>
+          <div className="relative h-14 w-14 overflow-hidden rounded-xl flex items-center justify-center">
+            <Image
+              src="/light-logo.png"
+              alt={siteConfig.name}
+              width={56}
+              height={56}
+              priority
+              className="h-full w-full object-contain dark:hidden"
+            />
+            <Image
+              src="/dark-logo.png"
+              alt={siteConfig.name}
+              width={56}
+              height={56}
+              priority
+              className="hidden h-full w-full object-contain dark:block"
+            />
+          </div>
         </Link>
         <nav className="grid grid-flow-row auto-rows-max text-sm gap-1">
           {items.map((item, index) => (

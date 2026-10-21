@@ -18,6 +18,11 @@ export const translations = {
       exploreEducation: "Explore Education",
       exploreIndustry: "Explore Industry",
     },
+    portfolioSection: {
+      title: "Featured Case Studies",
+      description:
+        "Explore our UI/UX design exploration across education and industrial sectors.",
+    },
     industrySection: {
       title: "Industry Sector",
       description:
@@ -109,9 +114,11 @@ export const translations = {
           "Redesigning student academic portal interface for effortless course registration and academic info access.",
       },
       ind1: {
-        title: "Business Analytics Dashboard",
+        title: "Ideas & Innovations: Public Transportation Information Integration Platform",
         description:
-          "Designing a modern data analytics dashboard with structured and intuitive business metric visualizations.",
+          "Addressing urban traffic congestion and environmental impact through an inclusive, integrated digital platform that unifies bus and train transit information with clear navigation, readable typography, and accessible UI/UX for all generations.",
+        fullDescription:
+          "Addressing urban traffic congestion and environmental impact through an inclusive, integrated digital platform that unifies bus and train transit information with clear navigation, readable typography, and accessible UI/UX for all generations.",
       },
     },
   },
@@ -131,6 +138,11 @@ export const translations = {
         "Menciptakan pengalaman digital intuitif yang menjembatani kesenjangan antara kebutuhan pendidikan dan standar industri.",
       exploreEducation: "Jelajahi Pendidikan",
       exploreIndustry: "Jelajahi Industri",
+    },
+    portfolioSection: {
+      title: "Studi Kasus Unggulan",
+      description:
+        "Eksplorasi karya dan riset desain UI/UX pada sektor industri dan pendidikan.",
     },
     industrySection: {
       title: "Sektor Industri",
@@ -224,9 +236,11 @@ export const translations = {
           "Perancangan ulang antarmuka portal akademik mahasiswa untuk mempermudah akses informasi perkuliahan dan penyusunan rencana studi.",
       },
       ind1: {
-        title: "Dashboard Analitik Bisnis",
+        title: "Ide & Inovasi: Platform Integrasi Informasi Transportasi Publik",
         description:
-          "Perancangan dashboard analitik data modern dengan visualisasi metrik bisnis yang terstruktur dan mudah dipahami oleh stakeholder.",
+          "Solusi digital terintegrasi untuk informasi rute, jadwal, dan moda transportasi bus dan kereta api guna mengatasi kemacetan dan emisi karbon dengan pendekatan UI/UX inklusif bagi seluruh kalangan usia.",
+        fullDescription:
+          "Mengangkat tema utama transportasi, kami melihat bahwa salah satu permasalahan yang masih sering terjadi di berbagai wilayah adalah kemacetan lalu lintas. Permasalahan ini tidak hanya berdampak pada mobilitas masyarakat, tetapi juga memberikan dampak negatif terhadap lingkungan, seperti meningkatnya emisi karbon, menurunnya kualitas udara, serta berkurangnya kenyamanan ruang hidup masyarakat.\n\nMelihat permasalahan tersebut, kami mendukung upaya revitalisasi transportasi umum (transum) sebagai salah satu solusi untuk menciptakan sistem transportasi yang lebih efektif, ramah lingkungan, dan mudah diakses oleh masyarakat. Namun, dalam mendukung penggunaan transportasi umum, kemudahan dalam memperoleh dan memahami informasi perjalanan juga menjadi hal penting yang perlu diperhatikan.\n\nBerdasarkan hasil observasi dan pencarian informasi lebih lanjut, kami melihat bahwa informasi mengenai rute, jadwal keberangkatan, lokasi halte atau stasiun, serta pilihan moda transportasi merupakan hal yang dibutuhkan masyarakat dalam merencanakan perjalanan. Informasi tersebut perlu disajikan secara jelas dan mudah dipahami agar dapat digunakan oleh berbagai kalangan, baik anak muda, orang dewasa, maupun lansia, termasuk masyarakat yang belum terbiasa menggunakan transportasi umum.\n\nBerdasarkan permasalahan tersebut, kami mengusulkan sebuah inovasi berupa platform digital yang mengintegrasikan informasi transportasi bus dan kereta api dalam satu layanan. Platform ini dirancang untuk membantu masyarakat memperoleh informasi perjalanan secara lebih praktis dan terarah, sehingga pengguna dapat menemukan informasi yang dibutuhkan tanpa harus mencari melalui berbagai sumber secara terpisah.\n\nDari sisi UI/UX, platform ini mengutamakan kemudahan penggunaan melalui tampilan antarmuka yang sederhana, navigasi yang jelas, ukuran teks yang nyaman dibaca, penggunaan warna dengan kontras yang sesuai, serta tombol dan ikon yang mudah dikenali. Informasi perjalanan juga disusun secara runtut agar pengguna dapat memahami pilihan transportasi dan merencanakan perjalanan dengan lebih mudah. Perancangan ini menerapkan pendekatan desain inklusif, yaitu dengan memperhatikan kebutuhan pengguna yang beragam agar platform dapat digunakan oleh berbagai kalangan usia, termasuk lansia.\n\nMelalui inovasi ini, kami berharap dapat menghadirkan layanan informasi transportasi umum yang tidak hanya memudahkan masyarakat dalam memperoleh informasi perjalanan, tetapi juga memberikan pengalaman penggunaan yang lebih nyaman dan mudah dipahami. Dengan demikian, platform ini diharapkan dapat membantu masyarakat merencanakan perjalanan secara lebih praktis, meningkatkan ketertarikan terhadap transportasi umum, serta mendukung terciptanya sistem mobilitas yang lebih inklusif dan ramah lingkungan.",
       },
     },
   },

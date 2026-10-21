@@ -33,11 +33,16 @@ export const caseStudies: CaseStudy[] = [
   // },
   {
     id: "ind-1",
-    title: "Dashboard Analitik Bisnis",
+    title: "Platform Integrasi Informasi Transportasi Publik",
     description:
-      "Perancangan dashboard analitik data modern dengan visualisasi metrik bisnis yang terstruktur dan mudah dipahami oleh stakeholder.",
+      "Perancangan antarmuka platform digital terintegrasi untuk informasi rute, jadwal, dan moda transportasi bus dan kereta api dengan pendekatan desain inklusif.",
     category: "industri",
-    tags: ["Dashboard Design", "Data Visualization", "Design System"],
+    tags: [
+      "Public Transport",
+      "Inclusive Design",
+      "Information Architecture",
+      "UI/UX Research",
+    ],
     thumbnail: "/portfolio/placeholder-ind.png",
     status: "In Progress",
   },

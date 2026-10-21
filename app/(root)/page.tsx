@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 
 import { AnimatedSection } from "@/components/common/animated-section";
 import { AnimatedText } from "@/components/common/animated-text";
@@ -77,93 +78,85 @@ export default function IndexPage() {
       </section>
 
       <AnimatedSection
-        id="industri"
+        id="portofolio"
         direction="up"
-        className="container space-y-6 py-10 my-14 scroll-mt-20"
+        className="container space-y-8 py-10 my-14 scroll-mt-20"
       >
         <div className="mx-auto flex max-w-[58rem] flex-col items-center space-y-4 text-center">
           <AnimatedText
             as="h2"
-            className="font-heading text-3xl leading-[1.1] sm:text-3xl md:text-6xl"
+            className="font-heading text-3xl leading-[1.1] sm:text-3xl md:text-5xl"
           >
-            {t.industrySection.title}
+            {t.portfolioSection.title}
           </AnimatedText>
           <AnimatedText
             as="p"
             delay={0.2}
             className="max-w-[85%] leading-normal text-muted-foreground sm:text-lg sm:leading-7"
           >
-            {t.industrySection.description}
+            {t.portfolioSection.description}
           </AnimatedText>
         </div>
 
-        <div className="mx-auto flex flex-wrap justify-center gap-6 max-w-5xl w-full">
-          {industryCaseStudies.slice(0, 2).map((study, index) => (
-            <div
-              key={study.id}
-              className="w-full sm:w-[calc(50%-0.75rem)] max-w-lg"
-            >
-              <CaseStudyCard study={study} index={index} />
+        <div className="mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-6xl w-full items-stretch">
+          <div id="industri" className="flex flex-col space-y-4 scroll-mt-24">
+            <div className="flex items-center justify-between pb-2 border-b border-border">
+              <div>
+                <h3 className="font-heading text-xl sm:text-2xl font-bold">
+                  {t.industrySection.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-muted-foreground line-clamp-1 mt-0.5">
+                  {t.industrySection.description}
+                </p>
+              </div>
+              <Link
+                href="/portfolio/industri"
+                className={cn(
+                  buttonVariants({ variant: "ghost", size: "sm" }),
+                  "text-xs sm:text-sm shrink-0 hover:text-primary"
+                )}
+              >
+                {t.industrySection.viewFull} &rarr;
+              </Link>
             </div>
-          ))}
-        </div>
-
-        <AnimatedText delay={0.4} className="flex justify-center">
-          <Link
-            href="/portfolio/industri"
-            className={cn(
-              buttonVariants({ variant: "outline" }),
-              "rounded-xl"
-            )}
-          >
-            {t.industrySection.viewFull}
-          </Link>
-        </AnimatedText>
-      </AnimatedSection>
-
-      <AnimatedSection
-        id="pendidikan"
-        direction="up"
-        className="container space-y-6 bg-muted/60 py-10 my-14 rounded-3xl scroll-mt-20"
-      >
-        <div className="mx-auto flex max-w-[58rem] flex-col items-center space-y-4 text-center">
-          <AnimatedText
-            as="h2"
-            className="font-heading text-3xl leading-[1.1] sm:text-3xl md:text-6xl"
-          >
-            {t.educationSection.title}
-          </AnimatedText>
-          <AnimatedText
-            as="p"
-            delay={0.2}
-            className="max-w-[85%] leading-normal text-muted-foreground sm:text-lg sm:leading-7"
-          >
-            {t.educationSection.description}
-          </AnimatedText>
-        </div>
-
-        <div className="mx-auto flex flex-wrap justify-center gap-6 max-w-5xl w-full">
-          {educationCaseStudies.slice(0, 2).map((study, index) => (
-            <div
-              key={study.id}
-              className="w-full sm:w-[calc(50%-0.75rem)] max-w-lg"
-            >
-              <CaseStudyCard study={study} index={index} />
+            <div className="flex-1 flex flex-col">
+              {industryCaseStudies.slice(0, 1).map((study, index) => (
+                <div key={study.id} className="h-full">
+                  <CaseStudyCard study={study} index={index} />
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+          </div>
 
-        <AnimatedText delay={0.4} className="flex justify-center">
-          <Link
-            href="/portfolio/pendidikan"
-            className={cn(
-              buttonVariants({ variant: "outline" }),
-              "rounded-xl"
-            )}
-          >
-            {t.educationSection.viewFull}
-          </Link>
-        </AnimatedText>
+          <div id="pendidikan" className="flex flex-col space-y-4 scroll-mt-24">
+            <div className="flex items-center justify-between pb-2 border-b border-border">
+              <div>
+                <h3 className="font-heading text-xl sm:text-2xl font-bold">
+                  {t.educationSection.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-muted-foreground line-clamp-1 mt-0.5">
+                  {t.educationSection.description}
+                </p>
+              </div>
+              <Link
+                href="/portfolio/pendidikan"
+                className={cn(
+                  buttonVariants({ variant: "ghost", size: "sm" }),
+                  "text-xs sm:text-sm shrink-0 hover:text-primary"
+                )}
+              >
+                {t.educationSection.viewFull} &rarr;
+              </Link>
+            </div>
+            <div className="flex-1 flex flex-col">
+              {educationCaseStudies.slice(0, 1).map((study, index) => (
+                <div key={study.id} className="h-full">
+                  <CaseStudyCard study={study} index={index} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
       </AnimatedSection>
 
       <AnimatedSection
@@ -202,10 +195,20 @@ export default function IndexPage() {
                 key={member.id}
                 className="flex w-[calc(50%-0.5rem)] sm:w-[calc(25%-0.75rem)] min-w-[150px] max-w-[200px] flex-col items-center gap-2 rounded-2xl border border-border bg-card p-4 text-center transition-all hover:shadow-md"
               >
-                <div className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-primary/20 bg-gradient-to-br from-primary/10 to-primary/5">
-                  <span className="font-heading text-lg font-bold text-primary">
-                    {initials}
-                  </span>
+                <div className="relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border-2 border-primary/20 bg-gradient-to-br from-primary/10 to-primary/5">
+                  {member.avatar ? (
+                    <Image
+                      src={member.avatar}
+                      alt={member.name}
+                      fill
+                      sizes="64px"
+                      className="object-cover"
+                    />
+                  ) : (
+                    <span className="font-heading text-lg font-bold text-primary">
+                      {initials}
+                    </span>
+                  )}
                 </div>
                 <h3 className="font-heading text-xs sm:text-sm font-semibold leading-tight">
                   {member.name}

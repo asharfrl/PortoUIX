@@ -1,48 +1,53 @@
+import { team as teamContent } from "./portfolio-content";
+
 export interface TeamMember {
   id: string;
   name: string;
-  role: string;
-  bio: string;
+  role: { id: string; en: string };
+  bio: { id: string; en: string };
   avatar: string;
   linkedin: string;
   github: string;
 }
 
-export const teamMembers: TeamMember[] = [
-  {
+const memberMetadata: Record<
+  string,
+  Pick<TeamMember, "id" | "avatar" | "bio" | "linkedin" | "github">
+> = {
+  "Muhammad Ashar Farhandika Putra Farial": {
     id: "member-1",
-    name: "Muhammad Ashar Farhandika Putra Farial",
-    role: "UI/UX Designer",
-    bio: "Fokus pada riset pengguna, perancangan antarmuka intuitif, dan arsitektur informasi yang berpusat pada kebutuhan pengguna.",
     avatar: "/team/ashar.jpg",
+    bio: {
+      id: "Fokus pada riset pengguna, perancangan antarmuka intuitif, dan arsitektur informasi yang berpusat pada kebutuhan pengguna.",
+      en: "Focused on user research, intuitive interface design, and user-centered information architecture.",
+    },
     linkedin: "https://linkedin.com/in/",
     github: "https://github.com/",
   },
-  {
+  "Ahmad Naufal Rasyad": {
     id: "member-2",
-    name: "Jihan Hisanah Zakiyah",
-    role: "UI/UX Designer",
-    bio: "Fokus pada estetika visual antarmuka, eksplorasi palet warna dan tipografi, serta konsistensi implementasi design system.",
-    avatar: "/team/jihan.jpg",
-    linkedin: "https://linkedin.com/in/",
-    github: "https://github.com/",
-  },
-  {
-    id: "member-3",
-    name: "Ahmad Naufal Rasyad",
-    role: "UI/UX Designer",
-    bio: "Fokus pada desain interaksi, pembuatan wireframe low-fidelity hingga high-fidelity, serta alur navigasi aplikasi.",
     avatar: "/team/naufal.jpeg",
+    bio: {
+      id: "Fokus pada desain interaksi, pembuatan wireframe low-fidelity hingga high-fidelity, serta alur navigasi aplikasi.",
+      en: "Focused on interaction design, low-to-high fidelity wireframing, and application navigation flows.",
+    },
     linkedin: "https://linkedin.com/in/",
     github: "https://github.com/",
   },
-  {
-    id: "member-4",
-    name: "M. Adib Iqbal",
-    role: "UI/UX Designer",
-    bio: "Fokus pada usability testing, evaluasi heuristik antarmuka, dan penyusunan prototipe interaktif untuk validasi pengguna.",
+  "M. Adib Iqbal": {
+    id: "member-3",
     avatar: "/team/iqbal.jpeg",
+    bio: {
+      id: "Fokus pada usability testing, evaluasi heuristik antarmuka, dan penyusunan prototipe interaktif untuk validasi pengguna.",
+      en: "Focused on usability testing, heuristic evaluation, and interactive prototyping for user validation.",
+    },
     linkedin: "https://linkedin.com/in/",
     github: "https://github.com/",
   },
-];
+};
+
+export const teamMembers: TeamMember[] = teamContent.members.map((member) => ({
+  ...memberMetadata[member.name],
+  name: member.name,
+  role: member.role,
+}));

@@ -4,11 +4,12 @@ import { AnimatedSection } from "@/components/common/animated-section";
 import { AnimatedText } from "@/components/common/animated-text";
 import { ClientPageWrapper } from "@/components/common/client-page-wrapper";
 import TeamCard from "@/components/team/team-card";
+import { team } from "@/config/portfolio-content";
 import { teamMembers } from "@/config/team";
 import { useLanguage } from "@/providers/language-provider";
 
 export default function TeamPage() {
-  const { t } = useLanguage();
+  const { language } = useLanguage();
 
   return (
     <ClientPageWrapper>
@@ -18,25 +19,20 @@ export default function TeamPage() {
             as="h1"
             className="font-heading text-3xl leading-[1.1] sm:text-3xl md:text-5xl lg:text-6xl"
           >
-            {t.pages.teamTitle}
+            {team.heading[language]}
           </AnimatedText>
           <AnimatedText
             as="p"
             delay={0.2}
             className="max-w-[85%] leading-normal text-muted-foreground sm:text-lg sm:leading-7"
           >
-            {t.pages.teamDesc}
+            {team.subheading[language]}
           </AnimatedText>
         </div>
 
-        <div className="mx-auto flex flex-wrap justify-center gap-8 max-w-5xl w-full">
+        <div className="mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl w-full">
           {teamMembers.map((member, index) => (
-            <div
-              key={member.id}
-              className="w-full sm:w-[calc(50%-1rem)] max-w-md"
-            >
-              <TeamCard member={member} index={index} />
-            </div>
+            <TeamCard key={member.id} member={member} index={index} />
           ))}
         </div>
       </AnimatedSection>

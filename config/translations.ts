@@ -89,37 +89,12 @@ export const translations = {
       developedBy: "Developed by",
       university: "Universitas Negeri Malang",
     },
-    teamMembers: {
-      member1: {
-        role: "UI/UX Designer",
-        bio: "Focused on user research, intuitive interface design, and user-centered information architecture.",
-      },
-      member2: {
-        role: "UI/UX Designer",
-        bio: "Focused on interface visual aesthetics, color palette and typography exploration, and design system consistency.",
-      },
-      member3: {
-        role: "UI/UX Designer",
-        bio: "Focused on interaction design, low-to-high fidelity wireframing, and application navigation flows.",
-      },
-      member4: {
-        role: "UI/UX Designer",
-        bio: "Focused on usability testing, heuristic evaluation, and interactive prototyping for user validation.",
-      },
-    },
-    portfolioData: {
-      edu1: {
-        title: "Academic Information System",
-        description:
-          "Redesigning student academic portal interface for effortless course registration and academic info access.",
-      },
-      ind1: {
-        title: "Ideas & Innovations: Public Transportation Information Integration Platform",
-        description:
-          "Addressing urban traffic congestion and environmental impact through an inclusive, integrated digital platform that unifies bus and train transit information with clear navigation, readable typography, and accessible UI/UX for all generations.",
-        fullDescription:
-          "Addressing urban traffic congestion and environmental impact through an inclusive, integrated digital platform that unifies bus and train transit information with clear navigation, readable typography, and accessible UI/UX for all generations.",
-      },
+    caseStudyDetail: {
+      backToHome: "Back to Home",
+      statsTitle: "Key Research & Data",
+      problemsTitle: "Identified Problems",
+      featuresTitle: "Proposed Solutions & Features",
+      tagsTitle: "Focus Areas",
     },
   },
   id: {
@@ -211,37 +186,12 @@ export const translations = {
       developedBy: "Dikembangkan oleh",
       university: "Universitas Negeri Malang",
     },
-    teamMembers: {
-      member1: {
-        role: "UI/UX Designer",
-        bio: "Fokus pada riset pengguna, perancangan antarmuka intuitif, dan arsitektur informasi yang berpusat pada kebutuhan pengguna.",
-      },
-      member2: {
-        role: "UI/UX Designer",
-        bio: "Fokus pada estetika visual antarmuka, eksplorasi palet warna dan tipografi, serta konsistensi implementasi design system.",
-      },
-      member3: {
-        role: "UI/UX Designer",
-        bio: "Fokus pada desain interaksi, pembuatan wireframe low-fidelity hingga high-fidelity, serta alur navigasi aplikasi.",
-      },
-      member4: {
-        role: "UI/UX Designer",
-        bio: "Fokus pada usability testing, evaluasi heuristik antarmuka, dan penyusunan prototipe interaktif untuk validasi pengguna.",
-      },
-    },
-    portfolioData: {
-      edu1: {
-        title: "Sistem Informasi Akademik",
-        description:
-          "Perancangan ulang antarmuka portal akademik mahasiswa untuk mempermudah akses informasi perkuliahan dan penyusunan rencana studi.",
-      },
-      ind1: {
-        title: "Ide & Inovasi: Platform Integrasi Informasi Transportasi Publik",
-        description:
-          "Solusi digital terintegrasi untuk informasi rute, jadwal, dan moda transportasi bus dan kereta api guna mengatasi kemacetan dan emisi karbon dengan pendekatan UI/UX inklusif bagi seluruh kalangan usia.",
-        fullDescription:
-          "Mengangkat tema utama transportasi, kami melihat bahwa salah satu permasalahan yang masih sering terjadi di berbagai wilayah adalah kemacetan lalu lintas. Permasalahan ini tidak hanya berdampak pada mobilitas masyarakat, tetapi juga memberikan dampak negatif terhadap lingkungan, seperti meningkatnya emisi karbon, menurunnya kualitas udara, serta berkurangnya kenyamanan ruang hidup masyarakat.\n\nMelihat permasalahan tersebut, kami mendukung upaya revitalisasi transportasi umum (transum) sebagai salah satu solusi untuk menciptakan sistem transportasi yang lebih efektif, ramah lingkungan, dan mudah diakses oleh masyarakat. Namun, dalam mendukung penggunaan transportasi umum, kemudahan dalam memperoleh dan memahami informasi perjalanan juga menjadi hal penting yang perlu diperhatikan.\n\nBerdasarkan hasil observasi dan pencarian informasi lebih lanjut, kami melihat bahwa informasi mengenai rute, jadwal keberangkatan, lokasi halte atau stasiun, serta pilihan moda transportasi merupakan hal yang dibutuhkan masyarakat dalam merencanakan perjalanan. Informasi tersebut perlu disajikan secara jelas dan mudah dipahami agar dapat digunakan oleh berbagai kalangan, baik anak muda, orang dewasa, maupun lansia, termasuk masyarakat yang belum terbiasa menggunakan transportasi umum.\n\nBerdasarkan permasalahan tersebut, kami mengusulkan sebuah inovasi berupa platform digital yang mengintegrasikan informasi transportasi bus dan kereta api dalam satu layanan. Platform ini dirancang untuk membantu masyarakat memperoleh informasi perjalanan secara lebih praktis dan terarah, sehingga pengguna dapat menemukan informasi yang dibutuhkan tanpa harus mencari melalui berbagai sumber secara terpisah.\n\nDari sisi UI/UX, platform ini mengutamakan kemudahan penggunaan melalui tampilan antarmuka yang sederhana, navigasi yang jelas, ukuran teks yang nyaman dibaca, penggunaan warna dengan kontras yang sesuai, serta tombol dan ikon yang mudah dikenali. Informasi perjalanan juga disusun secara runtut agar pengguna dapat memahami pilihan transportasi dan merencanakan perjalanan dengan lebih mudah. Perancangan ini menerapkan pendekatan desain inklusif, yaitu dengan memperhatikan kebutuhan pengguna yang beragam agar platform dapat digunakan oleh berbagai kalangan usia, termasuk lansia.\n\nMelalui inovasi ini, kami berharap dapat menghadirkan layanan informasi transportasi umum yang tidak hanya memudahkan masyarakat dalam memperoleh informasi perjalanan, tetapi juga memberikan pengalaman penggunaan yang lebih nyaman dan mudah dipahami. Dengan demikian, platform ini diharapkan dapat membantu masyarakat merencanakan perjalanan secara lebih praktis, meningkatkan ketertarikan terhadap transportasi umum, serta mendukung terciptanya sistem mobilitas yang lebih inklusif dan ramah lingkungan.",
-      },
+    caseStudyDetail: {
+      backToHome: "Kembali ke Beranda",
+      statsTitle: "Data & Temuan Utama",
+      problemsTitle: "Permasalahan yang Teridentifikasi",
+      featuresTitle: "Solusi & Fitur yang Diusulkan",
+      tagsTitle: "Fokus Area",
     },
   },
 };

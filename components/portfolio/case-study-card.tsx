@@ -1,48 +1,31 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 
-import { CaseStudy } from "@/config/portfolio";
+import { CaseStudy } from "@/config/portfolio-content";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/providers/language-provider";
 
 interface CaseStudyCardProps {
   study: CaseStudy;
   index: number;
+  href?: string;
 }
 
-const statusColors: Record<string, string> = {
-  Completed: "bg-green-500/10 text-green-600 dark:text-green-400",
-  "In Progress": "bg-amber-500/10 text-amber-600 dark:text-amber-400",
-  Planning: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
-};
-
-const categoryGradients: Record<string, string> = {
-  pendidikan:
-    "from-emerald-500/20 via-teal-500/10 to-cyan-500/20 dark:from-emerald-500/10 dark:via-teal-500/5 dark:to-cyan-500/10",
-  industri:
+const slugGradients: Record<string, string> = {
+  "safety-ride":
     "from-violet-500/20 via-purple-500/10 to-fuchsia-500/20 dark:from-violet-500/10 dark:via-purple-500/5 dark:to-fuchsia-500/10",
+  "portal-psikologi-um":
+    "from-emerald-500/20 via-teal-500/10 to-cyan-500/20 dark:from-emerald-500/10 dark:via-teal-500/5 dark:to-cyan-500/10",
 };
 
-export default function CaseStudyCard({ study, index }: CaseStudyCardProps) {
-  const { t } = useLanguage();
-
-  const title =
-    study.id === "edu-1"
-      ? t.portfolioData.edu1.title
-      : study.id === "ind-1"
-      ? t.portfolioData.ind1.title
-      : study.title || t.caseStudyCard.fallbackTitle;
-
-  const description =
-    study.id === "edu-1"
-      ? t.portfolioData.edu1.description
-      : study.id === "ind-1"
-      ? t.portfolioData.ind1.description
-      : study.description || t.caseStudyCard.fallbackDesc;
-
-  const statusLabel =
-    study.status === "In Progress" ? t.industrySection.inProgress : study.status;
+export default function CaseStudyCard({
+  study,
+  index,
+  href,
+}: CaseStudyCardProps) {
+  const { language, t } = useLanguage();
 
   return (
     <motion.div
@@ -55,7 +38,7 @@ export default function CaseStudyCard({ study, index }: CaseStudyCardProps) {
       <div
         className={cn(
           "relative h-44 w-full bg-gradient-to-br",
-          categoryGradients[study.category]
+          slugGradients[study.slug] ?? "from-primary/15 via-primary/5 to-muted"
         )}
       >
         <div className="absolute inset-0 flex items-center justify-center">
@@ -75,32 +58,35 @@ export default function CaseStudyCard({ study, index }: CaseStudyCardProps) {
               <circle cx="9" cy="9" r="2" />
               <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
             </svg>
-            <span className="text-xs font-medium">{t.industrySection.preview}</span>
+            <span className="text-xs font-medium">
+              {t.industrySection.preview}
+            </span>
           </div>
         </div>
 
+        <div className="absolute left-3 top-3">
+          <span className="inline-flex items-center rounded-full bg-background/80 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-foreground backdrop-blur-sm">
+            {study.sector[language]}
+          </span>
+        </div>
+
         <div className="absolute right-3 top-3">
-          <span
-            className={cn(
-              "inline-flex items-center rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider backdrop-blur-sm",
-              statusColors[study.status]
-            )}
-          >
-            {statusLabel}
+          <span className="inline-flex items-center rounded-full bg-amber-500/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400 backdrop-blur-sm">
+            {study.status[language]}
           </span>
         </div>
       </div>
 
       <div className="flex flex-1 flex-col p-6">
         <h3 className="font-heading text-lg font-semibold leading-tight group-hover:text-primary transition-colors">
-          {title}
+          {study.title[language]}
         </h3>
         <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
-          {description}
+          {study.summary[language]}
         </p>
 
         <div className="mt-4 flex flex-wrap gap-1.5">
-          {study.tags.map((tag) => (
+          {study.tags[language].map((tag) => (
             <span
               key={tag}
               className="inline-block rounded-md bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground"
@@ -109,6 +95,17 @@ export default function CaseStudyCard({ study, index }: CaseStudyCardProps) {
             </span>
           ))}
         </div>
+
+        {href && (
+          <div className="mt-5 pt-4 border-t border-border">
+            <Link
+              href={href}
+              className="text-xs sm:text-sm font-medium text-primary hover:underline"
+            >
+              {study.cta[language]}
+            </Link>
+          </div>
+        )}
       </div>
     </motion.div>
   );

@@ -10,17 +10,18 @@ import { Icons } from "@/components/common/icons";
 import { ContactForm } from "@/components/forms/contact-form";
 import CaseStudyCard from "@/components/portfolio/case-study-card";
 import { buttonVariants } from "@/components/ui/button";
-import { siteConfig } from "@/config/site";
 import { teamMembers } from "@/config/team";
-import {
-  educationCaseStudies,
-  industryCaseStudies,
-} from "@/config/portfolio";
+import { caseStudies, team } from "@/config/portfolio-content";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/providers/language-provider";
 
 export default function IndexPage() {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
+  const industryStudy =
+    caseStudies.find((study) => study.slug === "safety-ride") ?? caseStudies[0];
+  const educationStudy =
+    caseStudies.find((study) => study.slug === "portal-psikologi-um") ??
+    caseStudies[1];
 
   return (
     <ClientPageWrapper>
@@ -103,10 +104,10 @@ export default function IndexPage() {
             <div className="flex items-center justify-between pb-2 border-b border-border">
               <div>
                 <h3 className="font-heading text-xl sm:text-2xl font-bold">
-                  {t.industrySection.title}
+                  {industryStudy.sector[language]}
                 </h3>
                 <p className="text-xs sm:text-sm text-muted-foreground line-clamp-1 mt-0.5">
-                  {t.industrySection.description}
+                  {industryStudy.sectorBlurb[language]}
                 </p>
               </div>
               <Link
@@ -116,15 +117,17 @@ export default function IndexPage() {
                   "text-xs sm:text-sm shrink-0 hover:text-primary"
                 )}
               >
-                {t.industrySection.viewFull} &rarr;
+                {industryStudy.cta[language]}
               </Link>
             </div>
             <div className="flex-1 flex flex-col">
-              {industryCaseStudies.slice(0, 1).map((study, index) => (
-                <div key={study.id} className="h-full">
-                  <CaseStudyCard study={study} index={index} />
-                </div>
-              ))}
+              <div className="h-full">
+                <CaseStudyCard
+                  study={industryStudy}
+                  index={0}
+                  href="/portfolio/industri"
+                />
+              </div>
             </div>
           </div>
 
@@ -132,10 +135,10 @@ export default function IndexPage() {
             <div className="flex items-center justify-between pb-2 border-b border-border">
               <div>
                 <h3 className="font-heading text-xl sm:text-2xl font-bold">
-                  {t.educationSection.title}
+                  {educationStudy.sector[language]}
                 </h3>
                 <p className="text-xs sm:text-sm text-muted-foreground line-clamp-1 mt-0.5">
-                  {t.educationSection.description}
+                  {educationStudy.sectorBlurb[language]}
                 </p>
               </div>
               <Link
@@ -145,15 +148,17 @@ export default function IndexPage() {
                   "text-xs sm:text-sm shrink-0 hover:text-primary"
                 )}
               >
-                {t.educationSection.viewFull} &rarr;
+                {educationStudy.cta[language]}
               </Link>
             </div>
             <div className="flex-1 flex flex-col">
-              {educationCaseStudies.slice(0, 1).map((study, index) => (
-                <div key={study.id} className="h-full">
-                  <CaseStudyCard study={study} index={index} />
-                </div>
-              ))}
+              <div className="h-full">
+                <CaseStudyCard
+                  study={educationStudy}
+                  index={1}
+                  href="/portfolio/pendidikan"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -169,18 +174,18 @@ export default function IndexPage() {
             as="h2"
             className="font-heading text-3xl leading-[1.1] sm:text-3xl md:text-6xl"
           >
-            {t.teamSection.title}
+            {team.heading[language]}
           </AnimatedText>
           <AnimatedText
             as="p"
             delay={0.2}
             className="max-w-[85%] leading-normal text-muted-foreground sm:text-lg sm:leading-7"
           >
-            {t.teamSection.description}
+            {team.subheading[language]}
           </AnimatedText>
         </div>
 
-        <div className="mx-auto flex flex-wrap justify-center gap-4 max-w-4xl w-full">
+        <div className="mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl w-full">
           {teamMembers.map((member) => {
             const initials = member.name
               .split(" ")
@@ -188,20 +193,18 @@ export default function IndexPage() {
               .slice(0, 2)
               .join("")
               .toUpperCase();
-            const memberKey = member.id.replace("-", "") as "member1" | "member2" | "member3" | "member4";
-            const localizedMember = t.teamMembers[memberKey];
             return (
               <div
                 key={member.id}
-                className="flex w-[calc(50%-0.5rem)] sm:w-[calc(25%-0.75rem)] min-w-[150px] max-w-[200px] flex-col items-center gap-2 rounded-2xl border border-border bg-card p-4 text-center transition-all hover:shadow-md"
+                className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-card p-6 text-center transition-all hover:shadow-md"
               >
-                <div className="relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border-2 border-primary/20 bg-gradient-to-br from-primary/10 to-primary/5">
+                <div className="relative flex h-20 w-20 items-center justify-center overflow-hidden rounded-full border-2 border-primary/20 bg-gradient-to-br from-primary/10 to-primary/5">
                   {member.avatar ? (
                     <Image
                       src={member.avatar}
                       alt={member.name}
                       fill
-                      sizes="64px"
+                      sizes="80px"
                       className="object-cover"
                     />
                   ) : (
@@ -210,11 +213,11 @@ export default function IndexPage() {
                     </span>
                   )}
                 </div>
-                <h3 className="font-heading text-xs sm:text-sm font-semibold leading-tight">
+                <h3 className="font-heading text-sm sm:text-base font-semibold leading-tight">
                   {member.name}
                 </h3>
-                <span className="text-[10px] sm:text-xs text-muted-foreground">
-                  {localizedMember?.role || member.role}
+                <span className="text-xs text-muted-foreground">
+                  {member.role[language]}
                 </span>
               </div>
             );
@@ -229,7 +232,7 @@ export default function IndexPage() {
               "rounded-xl"
             )}
           >
-            {t.teamSection.viewFull}
+            {team.cta[language]}
           </Link>
         </AnimatedText>
       </AnimatedSection>

@@ -1,0 +1,425 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safety Ride — Home &amp; 2-Minute Pre-Ride Check</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F6F8FB',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'border-hairline': '#E6ECF2',
+        'border-strong': '#CBD5E1',
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#EFF6FF',
+        'safe-emerald': '#047F59',
+        'safe-emerald-dot': '#10B981',
+        'safe-mint-bg': '#E6F9F0',
+        'warn-amber': '#D97706',
+        'warn-amber-bg': '#FEF3C7',
+        'warn-amber-text': '#92400E',
+        'danger-coral': '#D92D20',
+        'danger-tint': '#FEE2E2',
+        'danger-text': '#991B1B',
+        'map-land': '#F4F6F8',
+        'map-park': '#CFF4DD',
+        'map-water': '#A7E8F8',
+        'map-artery': '#6B8BA4',
+        'text-primary': '#0F172A',
+        'text-secondary': '#475569',
+        'text-muted': '#64748B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'chip': '10px',
+        'md': '12px',
+        'cta': '14px',
+        'lg': '16px',
+        'card': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'card': '14px',
+        'gutter': '16px',
+        'lg': '20px',
+        'xl': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-hud': ['48px', { lineHeight: '52px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-hud-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '19px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-sm': ['12px', { lineHeight: '17px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-canvas text-text-primary font-body antialiased selection:bg-primary-soft selection:text-primary">
+  <div class="max-w-[390px] mx-auto min-h-[884px] bg-canvas flex flex-col justify-between relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Safe Area & Main Scrollable Content -->
+    <div class="flex flex-col flex-1 pb-md">
+      <!-- 44px Status Bar -->
+      <div class="h-[44px] px-gutter flex items-center justify-between text-text-primary tabular-nums select-none" aria-hidden="true">
+        <span data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">06:45</span>
+        <div class="flex items-center gap-xs text-text-primary">
+          <span class="material-symbols-outlined text-[16px]">signal_cellular_alt</span>
+          <span class="material-symbols-outlined text-[16px]">wifi</span>
+          <span class="material-symbols-outlined text-[18px]">battery_5_bar</span>
+        </div>
+      </div>
+
+      <!-- 1. TOP FLOATING GREETING HEADER -->
+      <header class="px-gutter pt-xs pb-md flex items-center justify-between gap-sm">
+        <button type="button" class="min-h-[48px] flex items-center gap-md text-left rounded-full pr-sm hover:bg-surface/60 transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" aria-label="Switch rider profile or area">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAU9dEJwItrTzXNhn1OlT7EBBPzHc7Oo9NmQ1FqFrbCw7_xdPsBfcGtZcirSdoA3-a6fiGVf14Mytmig12PkAltU3rWRDYgOvK9wI4wb04vRgocTyuW5E3nyPQ80QL7WPsdPsGxuePrCRBW9Qbna_74REDr3sN3MRmebelTA2EIV2KvM0Rmx5CjB4OoSo-2RXVoCwRxfSDx_SA2qbld7sMNZKe6s5NVdFE-AjwIVT04l-Q7BXU" alt="Dika" class="w-10 h-10 rounded-full object-cover border border-border-hairline shadow-[0_2px_8px_rgba(15,23,42,0.08)] shrink-0">
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary leading-tight">Hi, Dika</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary flex items-center gap-xs">
+              <span>Malang Raya · Student Rider</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">keyboard_arrow_down</span>
+            </span>
+          </div>
+        </button>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <!-- Bell Icon Button (40x40px visual with 48px touch target) -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications, 1 unread alert" class="relative inline-flex items-center justify-center w-10 h-10 before:content-[&#39;&#39;] before:absolute before:-inset-1 bg-surface text-text-primary rounded-full border border-border-hairline shadow-[0_4px_16px_rgba(15,23,42,0.06)] hover:bg-surface-subtle active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-hidden="true" class="absolute top-1.5 right-2 w-2 h-2 rounded-full bg-danger-coral ring-2 ring-surface"></span>
+          </button>
+
+          <!-- Menu Icon Button (40x40px visual with 48px touch target) -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open menu" class="relative inline-flex items-center justify-center w-10 h-10 before:content-[&#39;&#39;] before:absolute before:-inset-1 bg-surface text-text-primary rounded-full border border-border-hairline shadow-[0_4px_16px_rgba(15,23,42,0.06)] hover:bg-surface-subtle active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Stack -->
+      <main class="px-gutter flex flex-col gap-md">
+
+        <!-- 2. ENVIRONMENTAL CONDITION & PEAK-HOUR STATUS PILL -->
+        <section aria-label="Environmental Conditions">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-surface rounded-card p-card border border-border-hairline shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex flex-col gap-md">
+            <!-- Top Row: Street & Live Weather Pill -->
+            <div class="flex items-center justify-between gap-sm">
+              <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary truncate">Jl. Veteran, Lowokwaru</h2>
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-safe-mint-bg text-safe-emerald shrink-0">
+                <span class="w-2 h-2 rounded-full bg-safe-emerald-dot" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-safe-emerald">Live Weather</span>
+              </span>
+            </div>
+
+            <!-- Telemetry Row: 3 compact inline icon-chips -->
+            <div class="flex flex-wrap items-center gap-xs tabular-nums">
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-surface-subtle text-text-secondary">
+                <span class="material-symbols-outlined text-[15px] text-primary" aria-hidden="true">rainy</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">22°C Light Rain</span>
+              </span>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-surface-subtle text-text-secondary">
+                <span class="material-symbols-outlined text-[15px] text-text-secondary" aria-hidden="true">visibility</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Low Visibility</span>
+              </span>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-surface-subtle text-text-secondary">
+                <span class="material-symbols-outlined text-[15px] text-warn-amber" aria-hidden="true">add_road</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Wet Asphalt</span>
+              </span>
+            </div>
+
+            <!-- Slim Amber Caution Strip -->
+            <div class="bg-warn-amber-bg text-warn-amber-text rounded-chip px-md py-sm flex items-center gap-sm tabular-nums">
+              <span class="material-symbols-outlined text-[16px] text-warn-amber-text shrink-0" aria-hidden="true">warning</span>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-warn-amber-text">
+                Peak Hours (06:00–09:00) · High student commuter traffic
+              </p>
+            </div>
+          </article>
+        </section>
+
+        <!-- 3. 2-MINUTE PRE-RIDE VEHICLE CHECK CARD -->
+        <section aria-label="2-Minute Pre-Ride Vehicle Check">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-surface rounded-card p-gutter border border-border-hairline shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex flex-col gap-md">
+            <!-- Card Header -->
+            <header class="flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary">2-Minute Pre-Ride Check</h1>
+                <span id="ready-counter" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center px-sm py-xs rounded-full bg-primary-soft text-primary tabular-nums shrink-0">
+                  <span id="ready-counter-text" data-design-text-token="label-sm" class="font-label text-label-sm text-primary">5/6 Ready</span>
+                </span>
+              </div>
+
+              <!-- Compact Helmet Compliance Toggle Pill -->
+              <div class="flex items-center justify-between">
+                <button id="helmet-toggle" type="button" aria-pressed="true" class="inline-flex items-center gap-xs px-md py-xs min-h-[36px] rounded-full bg-safe-mint-bg text-safe-emerald transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">sports_motorsports</span>
+                  <span id="helmet-toggle-label" data-design-text-token="label-md" class="font-label text-label-md text-safe-emerald">Helmet Secured ✓</span>
+                </button>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Tap row to update</span>
+              </div>
+            </header>
+
+            <!-- 6 Interactive Checklist Rows -->
+            <ul id="checklist-rows" data-component-id="list-trailing-action" data-component-type="list" data-component-variant="with-trailing-action" class="divide-y divide-border-hairline border-t border-border-hairline">
+              <!-- 1. Tire Pressure & Grip -->
+              <li>
+                <button type="button" data-check-item data-ready="true" data-ready-text="✓ Good · 32 PSI" data-pending-text="Tap to Check" class="w-full min-h-12 py-xs flex items-center justify-between gap-sm text-left hover:bg-canvas/60 transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span class="flex items-center gap-md min-w-0">
+                    <span class="w-9 h-9 rounded-full bg-surface-subtle text-text-secondary inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                      <span class="material-symbols-outlined text-[18px]">tire_repair</span>
+                    </span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-text-primary">Tire Pressure &amp; Grip</span>
+                  </span>
+                  <span data-status-pill class="inline-flex items-center px-sm py-xs rounded-full bg-safe-mint-bg text-safe-emerald tabular-nums shrink-0">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">✓ Good · 32 PSI</span>
+                  </span>
+                </button>
+              </li>
+
+              <!-- 2. Front & Rear Brakes -->
+              <li>
+                <button type="button" data-check-item data-ready="true" data-ready-text="✓ Responsive" data-pending-text="Tap to Check" class="w-full min-h-12 py-xs flex items-center justify-between gap-sm text-left hover:bg-canvas/60 transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span class="flex items-center gap-md min-w-0">
+                    <span class="w-9 h-9 rounded-full bg-surface-subtle text-text-secondary inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                      <span class="material-symbols-outlined text-[18px]">motion_photos_on</span>
+                    </span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-text-primary">Front &amp; Rear Brakes</span>
+                  </span>
+                  <span data-status-pill class="inline-flex items-center px-sm py-xs rounded-full bg-safe-mint-bg text-safe-emerald shrink-0">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">✓ Responsive</span>
+                  </span>
+                </button>
+              </li>
+
+              <!-- 3. Headlight, Brake & Signals -->
+              <li>
+                <button type="button" data-check-item data-ready="true" data-ready-text="✓ Working" data-pending-text="Tap to Check" class="w-full min-h-12 py-xs flex items-center justify-between gap-sm text-left hover:bg-canvas/60 transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span class="flex items-center gap-md min-w-0">
+                    <span class="w-9 h-9 rounded-full bg-surface-subtle text-text-secondary inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                      <span class="material-symbols-outlined text-[18px]">light_mode</span>
+                    </span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-text-primary">Headlight, Brake &amp; Signals</span>
+                  </span>
+                  <span data-status-pill class="inline-flex items-center px-sm py-xs rounded-full bg-safe-mint-bg text-safe-emerald shrink-0">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">✓ Working</span>
+                  </span>
+                </button>
+              </li>
+
+              <!-- 4. Engine Oil Level -->
+              <li>
+                <button type="button" data-check-item data-ready="true" data-ready-text="✓ Adequate" data-pending-text="Tap to Check" class="w-full min-h-12 py-xs flex items-center justify-between gap-sm text-left hover:bg-canvas/60 transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span class="flex items-center gap-md min-w-0">
+                    <span class="w-9 h-9 rounded-full bg-surface-subtle text-text-secondary inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                      <span class="material-symbols-outlined text-[18px]">water_drop</span>
+                    </span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-text-primary">Engine Oil Level</span>
+                  </span>
+                  <span data-status-pill class="inline-flex items-center px-sm py-xs rounded-full bg-safe-mint-bg text-safe-emerald shrink-0">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">✓ Adequate</span>
+                  </span>
+                </button>
+              </li>
+
+              <!-- 5. Fuel Level + Compact Inline Tip -->
+              <li class="py-xs">
+                <button type="button" data-check-item data-ready="false" data-ready-text="✓ Full · 95%" data-pending-text="⚠ Low · 20%" data-is-warn="true" class="w-full min-h-12 flex items-center justify-between gap-sm text-left hover:bg-canvas/60 transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span class="flex items-center gap-md min-w-0">
+                    <span class="w-9 h-9 rounded-full bg-warn-amber-bg text-warn-amber-text inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                      <span class="material-symbols-outlined text-[18px]">local_gas_station</span>
+                    </span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-text-primary">Fuel Level</span>
+                  </span>
+                  <span data-status-pill class="inline-flex items-center px-sm py-xs rounded-full bg-warn-amber-bg text-warn-amber-text tabular-nums shrink-0">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">⚠ Low · 20%</span>
+                  </span>
+                </button>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-warn-amber-text pl-12 pb-xs text-balance">
+                  Refuel near Jl. Bandung before morning rush hour.
+                </p>
+              </li>
+
+              <!-- 6. Chain & Scheduled Service -->
+              <li>
+                <button type="button" data-check-item data-ready="true" data-ready-text="✓ On Schedule" data-pending-text="Tap to Check" class="w-full min-h-12 py-xs flex items-center justify-between gap-sm text-left hover:bg-canvas/60 transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span class="flex items-center gap-md min-w-0">
+                    <span class="w-9 h-9 rounded-full bg-surface-subtle text-text-secondary inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                      <span class="material-symbols-outlined text-[18px]">build</span>
+                    </span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-text-primary">Chain &amp; Scheduled Service</span>
+                  </span>
+                  <span data-status-pill class="inline-flex items-center px-sm py-xs rounded-full bg-safe-mint-bg text-safe-emerald shrink-0">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">✓ On Schedule</span>
+                  </span>
+                </button>
+              </li>
+            </ul>
+          </article>
+        </section>
+
+        <!-- 4. PRIMARY BOTTOM CTA BUTTON -->
+        <div class="pt-xs">
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[52px] px-lg bg-primary text-on-primary rounded-cta shadow-[0_6px_18px_rgba(37,99,235,0.28)] hover:opacity-95 active:scale-[0.98] transition-transform duration-state-change ease-state-change flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary">Find Safest Route on Map →</span>
+          </button>
+        </div>
+      </main>
+    </div>
+
+    <!-- 5. BOTTOM NAVIGATION BAR (64px height + 20px safe zone) -->
+    <footer class="sticky bottom-0 z-20 bg-surface border-t border-border-hairline">
+      <nav aria-label="Main navigation" class="h-[64px] px-sm flex items-center justify-around">
+        <a href="#home" aria-current="page" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-primary">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Home</span>
+        </a>
+        <a href="#map" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-text-muted hover:text-text-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">map</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Map</span>
+        </a>
+        <a href="#report" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-text-muted hover:text-text-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">campaign</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Report</span>
+        </a>
+        <a href="#learn" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-text-muted hover:text-text-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">school</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Learn</span>
+        </a>
+        <a href="#profile" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-text-muted hover:text-text-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Profile</span>
+        </a>
+      </nav>
+      <!-- 20px Safe Zone / Home Indicator -->
+      <div class="h-[20px] flex items-center justify-center" aria-hidden="true">
+        <div class="w-32 h-1 rounded-full bg-border-strong"></div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const helmetBtn = document.getElementById('helmet-toggle');
+      const helmetLabel = document.getElementById('helmet-toggle-label');
+      if (helmetBtn && helmetLabel) {
+        helmetBtn.addEventListener('click', function () {
+          const isSecured = helmetBtn.getAttribute('aria-pressed') === 'true';
+          const next = !isSecured;
+          helmetBtn.setAttribute('aria-pressed', String(next));
+          if (next) {
+            helmetBtn.classList.remove('bg-warn-amber-bg', 'text-warn-amber-text');
+            helmetBtn.classList.add('bg-safe-mint-bg', 'text-safe-emerald');
+            helmetLabel.classList.remove('text-warn-amber-text');
+            helmetLabel.classList.add('text-safe-emerald');
+            helmetLabel.textContent = 'Helmet Secured ✓';
+          } else {
+            helmetBtn.classList.remove('bg-safe-mint-bg', 'text-safe-emerald');
+            helmetBtn.classList.add('bg-warn-amber-bg', 'text-warn-amber-text');
+            helmetLabel.classList.remove('text-safe-emerald');
+            helmetLabel.classList.add('text-warn-amber-text');
+            helmetLabel.textContent = 'Confirm Helmet';
+          }
+        });
+      }
+
+      const items = document.querySelectorAll('[data-check-item]');
+      const counterText = document.getElementById('ready-counter-text');
+
+      function updateCounter() {
+        let readyCount = 0;
+        items.forEach(function (item) {
+          if (item.getAttribute('data-ready') === 'true') {
+            readyCount += 1;
+          }
+        });
+        if (counterText) {
+          counterText.textContent = readyCount + '/' + items.length + ' Ready';
+        }
+      }
+
+      items.forEach(function (item) {
+        item.addEventListener('click', function () {
+          const isReady = item.getAttribute('data-ready') === 'true';
+          const next = !isReady;
+          item.setAttribute('data-ready', String(next));
+          const pill = item.querySelector('[data-status-pill]');
+          const pillLabel = pill ? pill.querySelector('span') : null;
+          const isWarn = item.getAttribute('data-is-warn') === 'true';
+
+          if (pill && pillLabel) {
+            pill.classList.remove('bg-safe-mint-bg', 'text-safe-emerald', 'bg-warn-amber-bg', 'text-warn-amber-text', 'bg-surface-subtle', 'text-text-muted');
+            if (next) {
+              pill.classList.add('bg-safe-mint-bg', 'text-safe-emerald');
+              pillLabel.textContent = item.getAttribute('data-ready-text');
+            } else if (isWarn) {
+              pill.classList.add('bg-warn-amber-bg', 'text-warn-amber-text');
+              pillLabel.textContent = item.getAttribute('data-pending-text');
+            } else {
+              pill.classList.add('bg-surface-subtle', 'text-text-muted');
+              pillLabel.textContent = item.getAttribute('data-pending-text');
+            }
+          }
+          updateCounter();
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

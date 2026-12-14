@@ -1,0 +1,371 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safety Ride — 1-Tap Location-Based Incident &amp; Real-Time Road Report</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F6F8FB',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'border-hairline': '#E6ECF2',
+        'border-strong': '#CBD5E1',
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#EFF6FF',
+        'safe-emerald': '#047F59',
+        'safe-emerald-dot': '#10B981',
+        'safe-mint-bg': '#E6F9F0',
+        'warn-amber': '#D97706',
+        'warn-amber-bg': '#FEF3C7',
+        'warn-amber-text': '#92400E',
+        'danger-coral': '#D92D20',
+        'danger-tint': '#FEE2E2',
+        'danger-text': '#991B1B',
+        'map-land': '#F4F6F8',
+        'map-park': '#CFF4DD',
+        'map-water': '#A7E8F8',
+        'map-artery': '#6B8BA4',
+        'text-primary': '#0F172A',
+        'text-secondary': '#475569',
+        'text-muted': '#64748B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'chip': '10px',
+        'md': '12px',
+        'cta': '14px',
+        'lg': '16px',
+        'card': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'card': '14px',
+        'gutter': '16px',
+        'lg': '20px',
+        'xl': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-hud': ['48px', { lineHeight: '52px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-hud-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '19px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-sm': ['12px', { lineHeight: '17px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-canvas text-text-primary font-body antialiased selection:bg-primary-soft selection:text-primary">
+  <div class="max-w-[390px] mx-auto min-h-[884px] bg-canvas flex flex-col justify-between relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Safe Area & Main Content -->
+    <div class="flex flex-col flex-1 pb-md">
+      <!-- 44px Status Bar -->
+      <div class="h-[44px] px-gutter flex items-center justify-between text-text-primary tabular-nums select-none" aria-hidden="true">
+        <span data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">06:45</span>
+        <div class="flex items-center gap-xs text-text-primary">
+          <span class="material-symbols-outlined text-[16px]">signal_cellular_alt</span>
+          <span class="material-symbols-outlined text-[16px]">wifi</span>
+          <span class="material-symbols-outlined text-[18px]">battery_5_bar</span>
+        </div>
+      </div>
+
+      <!-- 1. TOP HEADER & LIVE GPS LOCATION PILL -->
+      <header class="px-gutter pt-xs pb-md flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-sm">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-text-primary">1-Tap Road Report</h1>
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-safe-mint-bg text-safe-emerald shrink-0">
+            <span class="w-2 h-2 rounded-full bg-safe-emerald-dot" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-safe-emerald">GPS Locked</span>
+          </span>
+        </div>
+
+        <!-- Floating White Location Bar with 48x48px Mini-Map Thumbnail -->
+        <div class="w-full bg-surface rounded-lg border border-border-hairline shadow-[0_4px_16px_rgba(15,23,42,0.06)] p-md flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md min-w-0">
+            <!-- 48x48px Mini-Map Thumbnail -->
+            <div class="w-12 h-12 rounded-md overflow-hidden border border-border-hairline shrink-0" aria-hidden="true">
+              <svg viewBox="0 0 48 48" class="w-full h-full">
+                <rect width="48" height="48" fill="#F4F6F8"></rect>
+                <path d="M 4 8 Q 20 4 24 18 L 14 28 Q 4 26 4 16 Z" fill="#CFF4DD"></path>
+                <path d="M 0 32 L 48 26" stroke="#FFFFFF" stroke-width="4"></path>
+                <path d="M 28 0 L 24 48" stroke="#FFFFFF" stroke-width="4"></path>
+                <circle cx="26" cy="24" r="8" fill="rgba(37, 99, 235, 0.2)"></circle>
+                <circle cx="26" cy="24" r="4.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"></circle>
+              </svg>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary truncate">Jl. Veteran · Near UM Gate 2</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums truncate">-7.9589° S, 112.6152° E · 06:52 WIB</span>
+            </div>
+          </div>
+          <button type="button" class="min-h-12 px-sm font-label text-label-md text-primary shrink-0 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-md">
+            <span data-design-text-token="label-md">Adjust</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="px-gutter flex flex-col gap-md">
+        <!-- 2. 1-TAP INCIDENT CATEGORY GRID (2x2) -->
+        <section aria-label="Incident category">
+          <div class="grid grid-cols-2 gap-sm" role="radiogroup" aria-label="Select incident type">
+            <!-- Tile 1: Traffic Accident (SELECTED) -->
+            <button type="button" role="radio" aria-checked="true" data-category-tile data-tone="danger" class="min-h-[84px] rounded-lg bg-danger-tint border-[1.5px] border-danger-coral p-md flex flex-col justify-between text-left transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="w-8 h-8 rounded-full bg-surface text-danger-coral inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[18px]">warning</span>
+                </span>
+              </div>
+              <div class="flex flex-col mt-xs">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-danger-text">Traffic Accident</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-danger-text">Lane blocked / crash</span>
+              </div>
+            </button>
+
+            <!-- Tile 2: Slippery / Flooded -->
+            <button type="button" role="radio" aria-checked="false" data-category-tile data-tone="primary" class="min-h-[84px] rounded-lg bg-surface border border-border-hairline shadow-[0_4px_16px_rgba(15,23,42,0.06)] p-md flex flex-col justify-between text-left transition-colors duration-state-change ease-state-change hover:border-border-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="w-8 h-8 rounded-full bg-primary-soft text-primary inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[18px]">water_drop</span>
+                </span>
+              </div>
+              <div class="flex flex-col mt-xs">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">Slippery / Flooded</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Wet asphalt or oil</span>
+              </div>
+            </button>
+
+            <!-- Tile 3: Roadwork / Pothole -->
+            <button type="button" role="radio" aria-checked="false" data-category-tile data-tone="warn" class="min-h-[84px] rounded-lg bg-surface border border-border-hairline shadow-[0_4px_16px_rgba(15,23,42,0.06)] p-md flex flex-col justify-between text-left transition-colors duration-state-change ease-state-change hover:border-border-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="w-8 h-8 rounded-full bg-warn-amber-bg text-warn-amber-text inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[18px]">construction</span>
+                </span>
+              </div>
+              <div class="flex flex-col mt-xs">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">Roadwork / Pothole</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Sudden lane shift</span>
+              </div>
+            </button>
+
+            <!-- Tile 4: Heavy Truck / Jam -->
+            <button type="button" role="radio" aria-checked="false" data-category-tile data-tone="neutral" class="min-h-[84px] rounded-lg bg-surface border border-border-hairline shadow-[0_4px_16px_rgba(15,23,42,0.06)] p-md flex flex-col justify-between text-left transition-colors duration-state-change ease-state-change hover:border-border-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="w-8 h-8 rounded-full bg-surface-subtle text-text-secondary inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[18px]">local_shipping</span>
+                </span>
+              </div>
+              <div class="flex flex-col mt-xs">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">Heavy Truck / Jam</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Rush-hour bottleneck</span>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- 3. QUICK SEVERITY & 1-TAP SUBMIT CARD -->
+        <section aria-label="Severity and report submission">
+          <div class="w-full bg-surface rounded-lg border border-border-hairline shadow-[0_4px_16px_rgba(15,23,42,0.06)] p-card flex flex-col gap-md">
+            <!-- Severity Chips -->
+            <div class="grid grid-cols-3 gap-sm" role="radiogroup" aria-label="Hazard severity">
+              <button type="button" role="radio" aria-checked="false" data-severity-chip class="min-h-12 rounded-full bg-surface-subtle text-text-secondary flex items-center justify-center transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Low</span>
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-severity-chip class="min-h-12 rounded-full bg-surface-subtle text-text-secondary flex items-center justify-center transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Moderate</span>
+              </button>
+              <button type="button" role="radio" aria-checked="true" data-severity-chip class="min-h-12 rounded-full bg-danger-coral text-on-primary flex items-center justify-center shadow-[0_4px_12px_rgba(217,45,32,0.24)] transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">High Risk</span>
+              </button>
+            </div>
+
+            <!-- Compact 1-line Note Input + Camera Button -->
+            <div class="flex items-center gap-sm">
+              <input type="text" aria-label="Optional hazard note" placeholder="Optional note, e.g., left lane wet..." class="flex-1 min-h-12 rounded-md bg-surface-subtle border border-border-hairline px-md font-body text-body-sm text-text-primary placeholder:text-text-muted focus:border-primary focus:ring-0">
+              <button type="button" aria-label="Attach photo" class="relative w-11 h-11 before:content-[&#39;&#39;] before:absolute before:-inset-1 rounded-full bg-surface-subtle text-text-secondary inline-flex items-center justify-center shrink-0 hover:bg-border-hairline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_camera</span>
+              </button>
+            </div>
+
+            <!-- Primary Submit CTA -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[52px] px-lg bg-primary text-on-primary rounded-cta shadow-[0_6px_18px_rgba(37,99,235,0.28)] hover:opacity-95 active:scale-[0.98] transition-transform duration-state-change ease-state-change flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary">Submit Verified Location Report →</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 4. REAL-TIME ROAD UPDATES & SOURCE VERIFICATION FEED -->
+        <section aria-label="Live Malang Road Feed" class="flex flex-col gap-sm">
+          <div class="flex flex-col gap-xs">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary">Live Malang Road Feed</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">
+              Every report shows source verification status to keep data reliable.
+            </p>
+          </div>
+
+          <!-- Feed Card 1: Verified Official -->
+          <article class="w-full bg-surface rounded-lg border border-border-hairline shadow-[0_4px_16px_rgba(15,23,42,0.06)] p-md flex flex-col gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-danger-coral shrink-0" aria-hidden="true"></span>
+              <div class="flex flex-col min-w-0">
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">Jl. Kolonel Soegiono · Motorcycle Collision</h3>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums">8 min ago · 1.2 km away</p>
+              </div>
+            </div>
+            <div class="flex items-center">
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-safe-mint-bg text-safe-emerald">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified_user</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-safe-emerald">✓ Verified · Polresta / Dishub</span>
+              </span>
+            </div>
+          </article>
+
+          <!-- Feed Card 2: Community Pending + Confirm -->
+          <article class="w-full bg-surface rounded-lg border border-border-hairline shadow-[0_4px_16px_rgba(15,23,42,0.06)] p-md flex flex-col gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-warn-amber shrink-0" aria-hidden="true"></span>
+              <div class="flex flex-col min-w-0">
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">Jl. MT Haryono · Slippery Wet Asphalt</h3>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums">3 min ago · 650m away</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-sm">
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-warn-amber-bg text-warn-amber-text tabular-nums">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+                <span id="pending-count-text" data-design-text-token="label-sm" class="font-label text-label-sm text-warn-amber-text">Community Report · Pending (3 riders)</span>
+              </span>
+              <button id="confirm-report-btn" type="button" class="min-h-10 px-md rounded-full border border-primary text-primary hover:bg-primary-soft active:scale-95 transition-transform duration-state-change ease-state-change shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Confirm</span>
+              </button>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <!-- 5. BOTTOM NAVIGATION BAR (64px height + 20px safe zone, matching Screens 1 & 2 verbatim) -->
+    <footer class="sticky bottom-0 z-20 bg-surface border-t border-border-hairline">
+      <nav aria-label="Main navigation" class="h-[64px] px-sm flex items-center justify-around">
+        <a href="#home" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-text-muted hover:text-text-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Home</span>
+        </a>
+        <a href="#map" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-text-muted hover:text-text-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">map</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Map</span>
+        </a>
+        <a href="#report" aria-current="page" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-primary">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">campaign</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Report</span>
+        </a>
+        <a href="#learn" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-text-muted hover:text-text-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">school</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Learn</span>
+        </a>
+        <a href="#profile" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-text-muted hover:text-text-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Profile</span>
+        </a>
+      </nav>
+      <div class="h-[20px] flex items-center justify-center" aria-hidden="true">
+        <div class="w-32 h-1 rounded-full bg-border-strong"></div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const severityChips = document.querySelectorAll('[data-severity-chip]');
+      severityChips.forEach(function (chip, idx) {
+        chip.addEventListener('click', function () {
+          severityChips.forEach(function (other, otherIdx) {
+            const active = other === chip;
+            other.setAttribute('aria-checked', String(active));
+            other.classList.remove('bg-danger-coral', 'bg-warn-amber', 'bg-primary', 'text-on-primary', 'shadow-[0_4px_12px_rgba(217,45,32,0.24)]', 'bg-surface-subtle', 'text-text-secondary');
+            if (active) {
+              if (otherIdx === 2) {
+                other.classList.add('bg-danger-coral', 'text-on-primary', 'shadow-[0_4px_12px_rgba(217,45,32,0.24)]');
+              } else if (otherIdx === 1) {
+                other.classList.add('bg-warn-amber', 'text-on-primary');
+              } else {
+                other.classList.add('bg-primary', 'text-on-primary');
+              }
+            } else {
+              other.classList.add('bg-surface-subtle', 'text-text-secondary');
+            }
+          });
+        });
+      });
+
+      const confirmBtn = document.getElementById('confirm-report-btn');
+      const pendingText = document.getElementById('pending-count-text');
+      let confirmed = false;
+      if (confirmBtn && pendingText) {
+        confirmBtn.addEventListener('click', function () {
+          confirmed = !confirmed;
+          pendingText.textContent = confirmed
+            ? 'Community Report · Pending (4 riders)'
+            : 'Community Report · Pending (3 riders)';
+          confirmBtn.querySelector('span').textContent = confirmed ? 'Confirmed ✓' : 'Confirm';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

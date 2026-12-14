@@ -1,0 +1,958 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty of Psychology UM — Academic Portal &amp; E-Mading (Tablet)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F7F9FC',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'surface-hover': '#F8FAFC',
+        'border-default': '#E5EAF1',
+        'border-strong': '#CBD5E1',
+        'primary': '#1B3B82',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#152E66',
+        'primary-soft': '#EDF2FE',
+        'on-primary-soft': '#1B3B82',
+        'on-primary-muted': '#BFDBFE',
+        'secondary': '#0F766E',
+        'on-secondary': '#FFFFFF',
+        'mint-bg': '#CCFBF1',
+        'on-mint-bg': '#0F766E',
+        'mint-live-bg': '#F0FDFA',
+        'mint-seat': '#92F0DC',
+        'on-mint-seat': '#003733',
+        'live-dot': '#10B981',
+        'urgent': '#FACC15',
+        'on-urgent': '#1B3B82',
+        'deadline': '#FEF08A',
+        'on-deadline': '#854D0E',
+        'reserved': '#FFF7ED',
+        'on-reserved': '#C2410C',
+        'reserved-stroke': '#C2410C',
+        'offline': '#E2E8F0',
+        'on-offline': '#475569',
+        'text-primary': '#0F172A',
+        'text-secondary': '#475569',
+        'text-muted': '#64748B',
+      },
+      borderRadius: {
+        'xs': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'base': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '40px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'eyebrow': ['"Inter"', 'sans-serif'],
+        'micro': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-metric': ['36px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-metric-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '26px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '600' }],
+        'eyebrow': ['11px', { lineHeight: '14px', letterSpacing: '0.08em', fontWeight: '600' }],
+        'micro': ['10px', { lineHeight: '13px', letterSpacing: '0.02em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .seat-offline-hatch {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 3px,
+        #CBD5E1 3px,
+        #CBD5E1 4px
+      );
+    }
+  </style>
+</head>
+<body class="bg-canvas text-text-primary font-body antialiased selection:bg-primary-soft selection:text-primary">
+  <div class="min-h-[1024px] flex flex-col bg-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. TABLET TOP NAVIGATION HEADER (2-tier sticky bar) -->
+    <header class="bg-surface border-b border-border-default sticky top-0 z-30">
+      <!-- Top Utility Row -->
+      <div class="h-14 px-lg border-b border-border-default flex items-center justify-between gap-md">
+        <!-- Brand Mark -->
+        <a href="#dashboard" class="flex items-center gap-sm shrink-0">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v18"></path>
+              <path d="M5 7c0 5 3.5 8 7 8s7-3 7-8"></path>
+              <path d="M9 21h6"></path>
+              <path d="M4 7h2"></path>
+              <path d="M18 7h2"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary leading-tight whitespace-nowrap">Faculty of Psychology</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted leading-tight whitespace-nowrap">Academic Portal &amp; E-Mading · UM</span>
+          </div>
+        </a>
+
+        <!-- Right Utilities -->
+        <div class="flex items-center gap-sm shrink-0">
+          <!-- Search Bar -->
+          <div class="flex items-center justify-between gap-xs w-44 h-10 px-md rounded bg-surface-subtle border border-border-default focus-within:border-primary focus-within:bg-surface transition-colors duration-state-change">
+            <div class="flex items-center gap-xs flex-1 min-w-0">
+              <span class="material-symbols-outlined text-text-muted text-title-md shrink-0" aria-hidden="true">search</span>
+              <input id="global-search" type="text" placeholder="Search courses" aria-label="Search courses, lecturers" class="w-full bg-transparent border-0 p-0 font-body text-body-sm text-text-primary placeholder:text-text-muted focus:ring-0">
+            </div>
+            <kbd data-design-text-token="micro" class="px-1 py-0.5 rounded-xs bg-surface border border-border-default font-micro text-micro text-text-muted shrink-0">⌘K</kbd>
+          </div>
+
+          <!-- Deadlines Pill -->
+          <a href="#deadlines" class="inline-flex items-center gap-xs h-10 px-md rounded-full bg-deadline text-on-deadline hover:opacity-90 transition-opacity duration-state-change shrink-0 whitespace-nowrap">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">3 deadlines</span>
+          </a>
+
+          <!-- Notification Bell -->
+          <button type="button" aria-label="Notifications (4 unread)" class="relative w-10 h-10 rounded bg-surface border border-border-default flex items-center justify-center text-text-secondary hover:bg-surface-hover hover:border-border-strong hover:text-text-primary transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">notifications</span>
+            <span data-design-text-token="micro" class="absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-full bg-secondary text-on-secondary font-micro text-micro flex items-center justify-center tabular-nums border border-surface">4</span>
+          </button>
+
+          <!-- User Avatar -->
+          <button type="button" aria-label="Student profile AR" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md hover:bg-primary-hover transition-colors duration-state-change shrink-0">
+            <span data-design-text-token="label-md">AR</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Second Tier: Touch-Friendly 5-Item Navigation -->
+      <nav aria-label="Primary navigation" class="h-12 px-lg flex items-center gap-sm overflow-x-auto">
+        <a href="#dashboard" class="h-9 px-md rounded bg-primary-soft text-primary font-label text-label-md inline-flex items-center whitespace-nowrap transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Dashboard</span>
+        </a>
+        <a href="#schedule" class="h-9 px-md rounded text-text-secondary hover:bg-surface-hover hover:text-text-primary font-label text-label-md inline-flex items-center whitespace-nowrap transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Schedule</span>
+        </a>
+        <a href="#e-mading" class="h-9 px-md rounded text-text-secondary hover:bg-surface-hover hover:text-text-primary font-label text-label-md inline-flex items-center gap-sm whitespace-nowrap transition-colors duration-state-change">
+          <span data-design-text-token="label-md">E-Mading</span>
+          <span data-design-text-token="label-sm" class="px-sm py-0.5 rounded-full bg-mint-bg text-on-mint-bg font-label text-label-sm tabular-nums">12</span>
+        </a>
+        <a href="../labs-directory-tablet/LabsDirectoryTablet.html" class="h-9 px-md rounded text-text-secondary hover:bg-surface-hover hover:text-text-primary font-label text-label-md inline-flex items-center whitespace-nowrap transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Labs &amp; Directory</span>
+        </a>
+        <a href="../map-guide-tablet/MapGuideTablet.html" class="h-9 px-md rounded text-text-secondary hover:bg-surface-hover hover:text-text-primary font-label text-label-md inline-flex items-center whitespace-nowrap transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Map &amp; Guide</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- MAIN CONTENT SHELL (768px tablet, 20px margins & gutters) -->
+    <main class="w-full px-lg py-lg flex flex-col gap-lg">
+
+      <!-- 2. URGENT SCHEDULE CHANGE BANNER -->
+      <section id="urgent-banner" role="region" aria-label="Urgent schedule change" data-component-id="banner-with-action" data-component-type="banner" data-component-variant="with-action" class="w-full bg-primary text-on-primary rounded-lg px-lg py-base flex flex-col gap-md">
+        <div class="flex items-start justify-between gap-md">
+          <div class="flex flex-col gap-xs min-w-0">
+            <div class="flex flex-wrap items-center gap-sm">
+              <span class="inline-flex items-center gap-xs px-sm py-0.5 rounded-full bg-urgent text-on-urgent shrink-0">
+                <span class="material-symbols-outlined text-label-sm" aria-hidden="true">warning</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider">URGENT</span>
+              </span>
+              <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-primary">Developmental Psychology moves to Room B 3.12</h1>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-muted tabular-nums">
+              PSI-2204 · Tuesday 15 Dec, 09:40–11:20 · Notice issued 1h 15m prior · Verified by Academic Affairs
+            </p>
+          </div>
+
+          <button id="dismiss-urgent-banner" type="button" aria-label="Dismiss urgent notice" class="w-10 h-10 rounded border border-on-primary/25 flex items-center justify-center text-on-primary-muted hover:text-on-primary hover:bg-primary-hover transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="pt-sm border-t border-on-primary/20 flex items-center justify-between gap-base">
+          <!-- Room Delta Readout -->
+          <div class="flex items-center gap-md">
+            <div class="flex flex-col">
+              <span data-design-text-token="micro" class="font-micro text-micro uppercase text-on-primary-muted tracking-wider">FROM</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary-muted line-through tabular-nums">B 2.01</span>
+            </div>
+            <span class="material-symbols-outlined text-on-primary-muted text-title-md" aria-hidden="true">arrow_forward</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="micro" class="font-micro text-micro uppercase text-mint-seat tracking-wider">NOW</span>
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-primary tabular-nums">B 3.12</span>
+            </div>
+          </div>
+
+          <!-- CTA -->
+          <a href="#schedule" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-sm h-10 px-base rounded bg-surface text-primary hover:bg-primary-soft transition-colors duration-state-change shrink-0">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">View updated schedule</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 3. BALANCED 2-COLUMN TABLET GRID -->
+      <div class="grid grid-cols-2 gap-lg items-stretch">
+
+        <!-- CARD 1 (Full-width top span for 7-col calendar): 01 · COMPETITIONS & E-MADING -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="col-span-2 bg-surface border border-border-default rounded-lg p-lg flex flex-col gap-md">
+          <!-- Header -->
+          <div class="flex items-start justify-between gap-sm">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-secondary">01 · COMPETITIONS &amp; E-MADING</span>
+              <h2 id="calendar-month-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary tabular-nums">December 2026</h2>
+            </div>
+            <div class="flex items-center gap-xs">
+              <button type="button" aria-label="Previous month" class="w-9 h-9 rounded bg-surface border border-border-default flex items-center justify-center text-text-secondary hover:bg-surface-hover hover:border-border-strong transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+              </button>
+              <button type="button" class="h-9 px-md rounded bg-surface border border-border-default text-text-primary hover:bg-surface-hover hover:border-border-strong transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Today</span>
+              </button>
+              <button type="button" aria-label="Next month" class="w-9 h-9 rounded bg-surface border border-border-default flex items-center justify-center text-text-secondary hover:bg-surface-hover hover:border-border-strong transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sub-discipline Filter Row -->
+          <div id="calendar-filters" class="flex flex-wrap items-center gap-sm" role="group" aria-label="Filter competitions by sub-discipline">
+            <button type="button" data-filter="All" aria-pressed="true" class="cal-filter-btn h-9 px-md rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change">All</button>
+            <button type="button" data-filter="Clinical" aria-pressed="false" class="cal-filter-btn h-9 px-md rounded-full bg-surface border border-border-default text-text-secondary hover:bg-surface-hover hover:border-border-strong font-label text-label-sm transition-colors duration-state-change">Clinical</button>
+            <button type="button" data-filter="Developmental" aria-pressed="false" class="cal-filter-btn h-9 px-md rounded-full bg-surface border border-border-default text-text-secondary hover:bg-surface-hover hover:border-border-strong font-label text-label-sm transition-colors duration-state-change">Developmental</button>
+            <button type="button" data-filter="Educational" aria-pressed="false" class="cal-filter-btn h-9 px-md rounded-full bg-surface border border-border-default text-text-secondary hover:bg-surface-hover hover:border-border-strong font-label text-label-sm transition-colors duration-state-change">Educational</button>
+            <button type="button" data-filter="Industrial" aria-pressed="false" class="cal-filter-btn h-9 px-md rounded-full bg-surface border border-border-default text-text-secondary hover:bg-surface-hover hover:border-border-strong font-label text-label-sm transition-colors duration-state-change">Industrial</button>
+            <button type="button" data-filter="Social" aria-pressed="false" class="cal-filter-btn h-9 px-md rounded-full bg-surface border border-border-default text-text-secondary hover:bg-surface-hover hover:border-border-strong font-label text-label-sm transition-colors duration-state-change">Social</button>
+          </div>
+
+          <!-- Inline Legend -->
+          <div class="flex flex-wrap items-center gap-lg">
+            <div class="flex items-center gap-xs">
+              <span class="w-2.5 h-2.5 rounded-xs bg-primary inline-block"></span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Paper / Essay</span>
+            </div>
+            <div class="flex items-center gap-xs">
+              <span class="w-2.5 h-2.5 rounded-xs bg-deadline border border-urgent inline-block"></span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Deadline</span>
+            </div>
+            <div class="flex items-center gap-xs">
+              <span class="w-2.5 h-2.5 rounded-xs bg-surface border border-secondary inline-block"></span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Faculty Event</span>
+            </div>
+          </div>
+
+          <!-- 7-Column Monthly Calendar Grid -->
+          <div class="border border-border-default rounded-md overflow-hidden">
+            <div class="grid grid-cols-7 bg-surface border-b border-border-default">
+              <div class="py-2 text-center font-label text-label-sm text-text-muted">MON</div>
+              <div class="py-2 text-center font-label text-label-sm text-text-muted">TUE</div>
+              <div class="py-2 text-center font-label text-label-sm text-text-muted">WED</div>
+              <div class="py-2 text-center font-label text-label-sm text-text-muted">THU</div>
+              <div class="py-2 text-center font-label text-label-sm text-text-muted">FRI</div>
+              <div class="py-2 text-center font-label text-label-sm text-text-muted">SAT</div>
+              <div class="py-2 text-center font-label text-label-sm text-text-muted">SUN</div>
+            </div>
+
+            <div class="grid grid-cols-7 divide-x divide-y divide-border-default bg-surface">
+              <!-- Row 1 -->
+              <div class="min-h-14 p-1.5 flex flex-col gap-1"><span class="font-label text-label-sm text-text-muted tabular-nums">30</span></div>
+              <div class="min-h-14 p-1.5 flex flex-col gap-1"><span class="font-label text-label-sm text-text-primary tabular-nums">1</span></div>
+              <div class="min-h-14 p-1.5 flex flex-col gap-1"><span class="font-label text-label-sm text-text-primary tabular-nums">2</span></div>
+              <div class="min-h-14 p-1.5 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-text-primary tabular-nums">3</span>
+                <span data-discipline="Industrial" class="cal-event px-1.5 py-0.5 rounded-xs bg-deadline text-on-deadline font-micro text-micro leading-tight">Abstract due</span>
+              </div>
+              <div class="min-h-14 p-1.5 flex flex-col gap-1"><span class="font-label text-label-sm text-text-primary tabular-nums">4</span></div>
+              <div class="min-h-14 p-1.5 flex flex-col gap-1"><span class="font-label text-label-sm text-text-primary tabular-nums">5</span></div>
+              <div class="min-h-14 p-1.5 flex flex-col gap-1"><span class="font-label text-label-sm text-text-primary tabular-nums">6</span></div>
+
+              <!-- Row 2 -->
+              <div class="min-h-14 p-1.5 flex flex-col gap-1"><span class="font-label text-label-sm text-text-primary tabular-nums">7</span></div>
+              <div class="min-h-14 p-1.5 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-text-primary tabular-nums">8</span>
+                <span data-discipline="Clinical" class="cal-event px-1.5 py-0.5 rounded-xs bg-primary text-on-primary font-micro text-micro leading-tight">Essay R1</span>
+              </div>
+              <div class="min-h-14 p-1.5 flex flex-col gap-1"><span class="font-label text-label-sm text-text-primary tabular-nums">9</span></div>
+              <div class="min-h-14 p-1.5 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-text-primary tabular-nums">10</span>
+                <span data-discipline="Industrial" class="cal-event px-1.5 py-0.5 rounded-xs bg-primary text-on-primary font-micro text-micro leading-tight">Paper R2</span>
+              </div>
+              <div class="min-h-14 p-1.5 flex flex-col gap-1"><span class="font-label text-label-sm text-text-primary tabular-nums">11</span></div>
+              <div class="min-h-14 p-1.5 flex flex-col gap-1"><span class="font-label text-label-sm text-text-primary tabular-nums">12</span></div>
+              <div class="min-h-14 p-1.5 flex flex-col gap-1"><span class="font-label text-label-sm text-text-primary tabular-nums">13</span></div>
+
+              <!-- Row 3 -->
+              <div class="min-h-14 p-1.5 flex flex-col gap-1">
+                <span class="w-6 h-6 rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">14</span>
+              </div>
+              <div class="min-h-14 p-1.5 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-text-primary tabular-nums">15</span>
+                <span data-discipline="Industrial" class="cal-event px-1.5 py-0.5 rounded-xs bg-deadline text-on-deadline font-micro text-micro leading-tight">Reg. closes</span>
+              </div>
+              <div class="min-h-14 p-1.5 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-text-primary tabular-nums">16</span>
+                <span data-discipline="Industrial" class="cal-event px-1.5 py-0.5 rounded-xs bg-primary text-on-primary font-micro text-micro leading-tight">Essay Comp</span>
+              </div>
+              <div class="min-h-14 p-1.5 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-text-primary tabular-nums">17</span>
+                <span data-discipline="Educational" class="cal-event px-1.5 py-0.5 rounded-xs bg-primary text-on-primary font-micro text-micro leading-tight">Paper Final</span>
+              </div>
+              <div class="min-h-14 p-1.5 flex flex-col gap-1"><span class="font-label text-label-sm text-text-primary tabular-nums">18</span></div>
+              <div class="min-h-14 p-1.5 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-text-primary tabular-nums">19</span>
+                <span data-discipline="Developmental" class="cal-event px-1.5 py-0.5 rounded-xs bg-surface border border-secondary text-secondary font-micro text-micro leading-tight">Poster Day</span>
+              </div>
+              <div class="min-h-14 p-1.5 flex flex-col gap-1"><span class="font-label text-label-sm text-text-primary tabular-nums">20</span></div>
+
+              <!-- Row 4 -->
+              <div class="min-h-14 p-1.5 flex flex-col gap-1"><span class="font-label text-label-sm text-text-primary tabular-nums">21</span></div>
+              <div class="min-h-14 p-1.5 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-text-primary tabular-nums">22</span>
+                <span data-discipline="Social" class="cal-event px-1.5 py-0.5 rounded-xs bg-primary text-on-primary font-micro text-micro leading-tight">Psych Olympiad</span>
+              </div>
+              <div class="min-h-14 p-1.5 flex flex-col gap-1"><span class="font-label text-label-sm text-text-primary tabular-nums">23</span></div>
+              <div class="min-h-14 p-1.5 flex flex-col gap-1"><span class="font-label text-label-sm text-text-primary tabular-nums">24</span></div>
+              <div class="min-h-14 p-1.5 flex flex-col gap-1"><span class="font-label text-label-sm text-text-primary tabular-nums">25</span></div>
+              <div class="min-h-14 p-1.5 flex flex-col gap-1"><span class="font-label text-label-sm text-text-primary tabular-nums">26</span></div>
+              <div class="min-h-14 p-1.5 flex flex-col gap-1"><span class="font-label text-label-sm text-text-primary tabular-nums">27</span></div>
+
+              <!-- Row 5 -->
+              <div class="min-h-12 p-1.5 flex flex-col gap-1"><span class="font-label text-label-sm text-text-primary tabular-nums">28</span></div>
+              <div class="min-h-12 p-1.5 flex flex-col gap-1"><span class="font-label text-label-sm text-text-primary tabular-nums">29</span></div>
+              <div class="min-h-12 p-1.5 flex flex-col gap-1"><span class="font-label text-label-sm text-text-primary tabular-nums">30</span></div>
+              <div class="min-h-12 p-1.5 flex flex-col gap-1"><span class="font-label text-label-sm text-text-primary tabular-nums">31</span></div>
+              <div class="min-h-12 p-1.5 flex flex-col gap-1"><span class="font-label text-label-sm text-text-muted tabular-nums">1</span></div>
+              <div class="min-h-12 p-1.5 flex flex-col gap-1"><span class="font-label text-label-sm text-text-muted tabular-nums">2</span></div>
+              <div class="min-h-12 p-1.5 flex flex-col gap-1"><span class="font-label text-label-sm text-text-muted tabular-nums">3</span></div>
+            </div>
+          </div>
+
+          <!-- Bottom: COMING UP · REAL-TIME E-MADING -->
+          <div class="flex flex-col gap-sm pt-xs">
+            <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-text-muted">COMING UP · REAL-TIME E-MADING</span>
+            <div class="divide-y divide-border-default">
+              <div class="py-sm flex items-center justify-between gap-md">
+                <div class="flex items-center gap-md min-w-0">
+                  <div class="flex flex-col items-center w-9 shrink-0">
+                    <span data-design-text-token="title-md" class="font-headline text-title-md text-primary tabular-nums leading-none">16</span>
+                    <span data-design-text-token="micro" class="font-micro text-micro uppercase text-text-muted">DEC</span>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary leading-snug">National Scientific Paper: Workplace Wellbeing</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Industrial · Teams of 3 · Auditorium 2F</span>
+                  </div>
+                </div>
+                <span data-design-text-token="label-sm" class="px-sm py-1 rounded-xs bg-deadline text-on-deadline font-label text-label-sm tabular-nums shrink-0">Closes 15 Dec</span>
+              </div>
+
+              <div class="py-sm flex items-center justify-between gap-md">
+                <div class="flex items-center gap-md min-w-0">
+                  <div class="flex flex-col items-center w-9 shrink-0">
+                    <span data-design-text-token="title-md" class="font-headline text-title-md text-primary tabular-nums leading-none">19</span>
+                    <span data-design-text-token="micro" class="font-micro text-micro uppercase text-text-muted">DEC</span>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary leading-snug">Undergraduate Research Poster Day</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">All Sub-disciplines · Foyer Building B</span>
+                  </div>
+                </div>
+                <span data-design-text-token="label-sm" class="px-sm py-1 rounded-xs bg-surface border border-secondary text-secondary font-label text-label-sm shrink-0">Open to all</span>
+              </div>
+
+              <div class="py-sm flex items-center justify-between gap-md">
+                <div class="flex items-center gap-md min-w-0">
+                  <div class="flex flex-col items-center w-9 shrink-0">
+                    <span data-design-text-token="title-md" class="font-headline text-title-md text-primary tabular-nums leading-none">22</span>
+                    <span data-design-text-token="micro" class="font-micro text-micro uppercase text-text-muted">DEC</span>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary leading-snug">Psychology Essay Olympiad — Final Round</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Clinical &amp; Social · Hall A</span>
+                  </div>
+                </div>
+                <span data-design-text-token="label-sm" class="px-sm py-1 rounded-xs bg-surface-subtle border border-border-default text-text-secondary font-label text-label-sm shrink-0">Finalists only</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 2 (Left Half): 02 · LAB AVAILABILITY -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border-default rounded-lg p-lg flex flex-col gap-md">
+          <!-- Header -->
+          <div class="flex items-start justify-between gap-sm">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-secondary">02 · LAB AVAILABILITY</span>
+              <h2 id="lab-room-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary tabular-nums">Lab B-204</h2>
+            </div>
+            <span class="inline-flex items-center gap-1 px-md py-1 rounded-full bg-mint-live-bg border border-mint-bg text-secondary shrink-0">
+              <span class="w-2 h-2 rounded-full bg-live-dot"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">Live · 10:42</span>
+            </span>
+          </div>
+
+          <!-- Segmented Room Tabs -->
+          <div id="lab-tabs" class="grid grid-cols-3 p-1 rounded bg-surface-subtle border border-border-default gap-1" role="tablist" aria-label="Computer lab rooms">
+            <button type="button" role="tab" aria-selected="false" data-lab="B-101" class="lab-tab-btn h-9 rounded font-label text-label-md text-text-secondary hover:text-text-primary transition-colors duration-state-change tabular-nums">B-101</button>
+            <button type="button" role="tab" aria-selected="true" data-lab="B-204" class="lab-tab-btn h-9 rounded bg-surface text-text-primary font-label text-label-md border border-border-default transition-colors duration-state-change tabular-nums">B-204</button>
+            <button type="button" role="tab" aria-selected="false" data-lab="B-305" class="lab-tab-btn h-9 rounded font-label text-label-md text-text-secondary hover:text-text-primary transition-colors duration-state-change tabular-nums">B-305</button>
+          </div>
+
+          <!-- Big KPI + 4-color progress bar -->
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-baseline justify-between gap-sm">
+              <div class="flex items-baseline gap-sm">
+                <span id="lab-free-kpi" data-design-text-token="display-metric" class="font-display text-display-metric text-primary tabular-nums">20</span>
+                <span id="lab-free-sub" data-design-text-token="body-md" class="font-body text-body-md text-text-secondary tabular-nums">of 40 seats free</span>
+              </div>
+              <span id="lab-ends-time" data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted tabular-nums">Ends 12:00</span>
+            </div>
+
+            <div id="lab-progress-bar" class="h-2 w-full rounded-full overflow-hidden flex gap-0.5 bg-surface-subtle">
+              <div style="width: 50%" class="bg-mint-seat h-full"></div>
+              <div style="width: 37.5%" class="bg-primary h-full"></div>
+              <div style="width: 7.5%" class="bg-reserved-stroke h-full"></div>
+              <div style="width: 5%" class="bg-border-strong h-full"></div>
+            </div>
+          </div>
+
+          <!-- Instructor Desk + 40-Seat Interactive PC Grid -->
+          <div class="flex flex-col gap-sm">
+            <div class="w-full py-1.5 rounded-xs bg-surface-subtle text-center">
+              <span data-design-text-token="micro" class="font-micro text-micro uppercase tracking-wider text-text-secondary">INSTRUCTOR DESK</span>
+            </div>
+
+            <div id="lab-seat-grid" class="grid grid-cols-2 gap-md items-start">
+              <div id="lab-block-left" class="grid grid-cols-4 gap-1.5"></div>
+              <div id="lab-block-right" class="grid grid-cols-4 gap-1.5"></div>
+            </div>
+
+            <!-- 2x2 Legend -->
+            <div class="grid grid-cols-2 gap-x-base gap-y-xs pt-xs">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-sm">
+                  <span class="w-3 h-3 rounded-xs bg-mint-seat inline-block"></span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Free</span>
+                </div>
+                <span id="legend-free" data-design-text-token="label-md" class="font-label text-label-md text-text-primary tabular-nums">20</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-sm">
+                  <span class="w-3 h-3 rounded-xs bg-primary inline-block"></span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">In use</span>
+                </div>
+                <span id="legend-inuse" data-design-text-token="label-md" class="font-label text-label-md text-text-primary tabular-nums">15</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-sm">
+                  <span class="w-3 h-3 rounded-xs bg-surface border-[1.5px] border-reserved-stroke inline-block"></span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Reserved</span>
+                </div>
+                <span id="legend-reserved" data-design-text-token="label-md" class="font-label text-label-md text-text-primary tabular-nums">3</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-sm">
+                  <span class="w-3 h-3 rounded-xs bg-offline seat-offline-hatch inline-block"></span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Offline</span>
+                </div>
+                <span id="legend-offline" data-design-text-token="label-md" class="font-label text-label-md text-text-primary tabular-nums">2</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- TODAY'S SESSIONS Compact Timeline -->
+          <div class="flex flex-col gap-xs pt-sm border-t border-border-default mt-auto">
+            <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-text-muted">TODAY&#39;S SESSIONS</span>
+            <div class="divide-y divide-border-default">
+              <div class="py-2 flex items-center justify-between gap-sm">
+                <div class="flex items-baseline gap-sm min-w-0">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted tabular-nums shrink-0">08:00–09:40</span>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary leading-tight">Psychometrics</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">B. Prasetyo</span>
+                  </div>
+                </div>
+                <span data-design-text-token="label-sm" class="px-sm py-0.5 rounded-xs bg-surface-subtle text-text-secondary font-label text-label-sm shrink-0">Finished</span>
+              </div>
+
+              <div class="py-2 flex items-center justify-between gap-sm">
+                <div class="flex items-baseline gap-sm min-w-0">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary tabular-nums shrink-0">10:20–12:00</span>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary leading-tight">Statistics II</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">R. Wulandari</span>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1 px-sm py-0.5 rounded-xs bg-mint-live-bg border border-secondary text-secondary font-label text-label-sm shrink-0">
+                  <span class="w-2 h-2 rounded-full bg-live-dot"></span>
+                  <span data-design-text-token="label-sm">In session</span>
+                </span>
+              </div>
+
+              <div class="py-2 flex items-center justify-between gap-sm">
+                <div class="flex items-baseline gap-sm min-w-0">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted tabular-nums shrink-0">13:00–14:40</span>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary leading-tight">Research Lab Slot</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">M. S. Dewi</span>
+                  </div>
+                </div>
+                <span data-design-text-token="label-sm" class="px-sm py-0.5 rounded-xs bg-surface border border-primary text-primary font-label text-label-sm shrink-0">Upcoming</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 3 (Right Half): 03 · VERIFIED LECTURERS -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-border-default rounded-lg p-lg flex flex-col justify-between gap-md">
+          <div class="flex flex-col gap-md">
+            <!-- Header -->
+            <div class="flex items-start justify-between gap-sm">
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-secondary">03 · VERIFIED LECTURERS</span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">Faculty directory</h2>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums pt-1">Synced today · 09:00</span>
+            </div>
+
+            <!-- Department Filter Pills -->
+            <div id="lecturer-filters" class="flex flex-wrap items-center gap-xs" role="group" aria-label="Filter lecturers by department">
+              <button type="button" data-dept="All" aria-pressed="true" class="lec-filter-btn h-8 px-md rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change">All</button>
+              <button type="button" data-dept="Clinical" aria-pressed="false" class="lec-filter-btn h-8 px-md rounded-full bg-surface border border-border-default text-text-secondary hover:bg-surface-hover hover:border-border-strong font-label text-label-sm transition-colors duration-state-change">Clinical</button>
+              <button type="button" data-dept="Educational" aria-pressed="false" class="lec-filter-btn h-8 px-md rounded-full bg-surface border border-border-default text-text-secondary hover:bg-surface-hover hover:border-border-strong font-label text-label-sm transition-colors duration-state-change">Educational</button>
+              <button type="button" data-dept="Industrial" aria-pressed="false" class="lec-filter-btn h-8 px-md rounded-full bg-surface border border-border-default text-text-secondary hover:bg-surface-hover hover:border-border-strong font-label text-label-sm transition-colors duration-state-change">Industrial</button>
+              <button type="button" data-dept="Social" aria-pressed="false" class="lec-filter-btn h-8 px-md rounded-full bg-surface border border-border-default text-text-secondary hover:bg-surface-hover hover:border-border-strong font-label text-label-sm transition-colors duration-state-change">Social</button>
+              <button type="button" data-dept="Developmental" aria-pressed="false" class="lec-filter-btn h-8 px-md rounded-full bg-surface border border-border-default text-text-secondary hover:bg-surface-hover hover:border-border-strong font-label text-label-sm transition-colors duration-state-change">Developmental</button>
+            </div>
+
+            <!-- 3-Column Directory Table -->
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard">
+              <table class="w-full border-collapse text-left">
+                <thead>
+                  <tr class="border-b border-border-default">
+                    <th scope="col" class="pb-2 text-text-muted uppercase">
+                      <span data-design-text-token="micro" class="font-micro text-micro tracking-wider">LECTURER</span>
+                    </th>
+                    <th scope="col" class="pb-2 text-text-muted uppercase">
+                      <span data-design-text-token="micro" class="font-micro text-micro tracking-wider">DEPT</span>
+                    </th>
+                    <th scope="col" class="pb-2 text-text-muted uppercase text-right">
+                      <span data-design-text-token="micro" class="font-micro text-micro tracking-wider">OFFICE</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="lecturer-tbody" class="divide-y divide-border-default">
+                  <tr data-dept="Clinical" class="lec-row hover:bg-surface-hover transition-colors duration-state-change">
+                    <td class="py-2 pr-2">
+                      <div class="flex items-center gap-sm">
+                        <span class="relative w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center font-label text-label-sm shrink-0">
+                          RW
+                          <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-live-dot border-2 border-surface" title="Verified"></span>
+                        </span>
+                        <div class="flex flex-col min-w-0">
+                          <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary leading-tight">Ratna Wulandari</span>
+                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Professor</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-2 pr-2">
+                      <span data-design-text-token="label-sm" class="inline-flex px-sm py-0.5 rounded-xs bg-surface-subtle text-text-secondary font-label text-label-sm">Clinical</span>
+                    </td>
+                    <td class="py-2 text-right whitespace-nowrap">
+                      <div data-design-text-token="label-md" class="font-label text-label-md text-text-primary tabular-nums">B 4.02</div>
+                      <div class="inline-flex items-center justify-end gap-1 text-secondary">
+                        <span class="w-2 h-2 rounded-full bg-live-dot"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">In office</span>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr data-dept="Industrial" class="lec-row hover:bg-surface-hover transition-colors duration-state-change">
+                    <td class="py-2 pr-2">
+                      <div class="flex items-center gap-sm">
+                        <span class="relative w-9 h-9 rounded-full bg-mint-bg text-on-mint-bg flex items-center justify-center font-label text-label-sm shrink-0">
+                          BP
+                          <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-live-dot border-2 border-surface" title="Verified"></span>
+                        </span>
+                        <div class="flex flex-col min-w-0">
+                          <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary leading-tight">Bagas Prasetyo</span>
+                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Assoc. Professor</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-2 pr-2">
+                      <span data-design-text-token="label-sm" class="inline-flex px-sm py-0.5 rounded-xs bg-surface-subtle text-text-secondary font-label text-label-sm">Industrial</span>
+                    </td>
+                    <td class="py-2 text-right whitespace-nowrap">
+                      <div data-design-text-token="label-md" class="font-label text-label-md text-text-primary tabular-nums">B 3.15</div>
+                      <div class="inline-flex items-center justify-end gap-1 text-primary">
+                        <span class="w-2 h-2 rounded-full bg-primary"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">In class</span>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr data-dept="Developmental" class="lec-row hover:bg-surface-hover transition-colors duration-state-change">
+                    <td class="py-2 pr-2">
+                      <div class="flex items-center gap-sm">
+                        <span class="relative w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center font-label text-label-sm shrink-0">
+                          AK
+                          <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-live-dot border-2 border-surface" title="Verified"></span>
+                        </span>
+                        <div class="flex flex-col min-w-0">
+                          <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary leading-tight">Anindya Kusuma</span>
+                          <div class="flex items-center gap-1">
+                            <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Lecturer</span>
+                            <span data-design-text-token="micro" class="px-1 py-0.5 rounded-xs bg-mint-bg text-on-mint-bg font-micro text-micro leading-none">New</span>
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-2 pr-2">
+                      <span data-design-text-token="label-sm" class="inline-flex px-sm py-0.5 rounded-xs bg-surface-subtle text-text-secondary font-label text-label-sm">Devel.</span>
+                    </td>
+                    <td class="py-2 text-right whitespace-nowrap">
+                      <div data-design-text-token="label-md" class="font-label text-label-md text-text-primary tabular-nums">B 3.08</div>
+                      <div class="inline-flex items-center justify-end gap-1 text-secondary">
+                        <span class="w-2 h-2 rounded-full bg-live-dot"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">In office</span>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr data-dept="Social" class="lec-row hover:bg-surface-hover transition-colors duration-state-change">
+                    <td class="py-2 pr-2">
+                      <div class="flex items-center gap-sm">
+                        <span class="relative w-9 h-9 rounded-full bg-mint-bg text-on-mint-bg flex items-center justify-center font-label text-label-sm shrink-0">
+                          FN
+                          <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-live-dot border-2 border-surface" title="Verified"></span>
+                        </span>
+                        <div class="flex flex-col min-w-0">
+                          <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary leading-tight">Fajar Nugroho</span>
+                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Senior Lecturer</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-2 pr-2">
+                      <span data-design-text-token="label-sm" class="inline-flex px-sm py-0.5 rounded-xs bg-surface-subtle text-text-secondary font-label text-label-sm">Social</span>
+                    </td>
+                    <td class="py-2 text-right whitespace-nowrap">
+                      <div data-design-text-token="label-md" class="font-label text-label-md text-text-primary tabular-nums">B 4.11</div>
+                      <div class="inline-flex items-center justify-end gap-1 text-text-muted">
+                        <span class="w-2 h-2 rounded-full bg-border-strong"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Away</span>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr data-dept="Educational" class="lec-row hover:bg-surface-hover transition-colors duration-state-change">
+                    <td class="py-2 pr-2">
+                      <div class="flex items-center gap-sm">
+                        <span class="relative w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center font-label text-label-sm shrink-0">
+                          MD
+                          <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-live-dot border-2 border-surface" title="Verified"></span>
+                        </span>
+                        <div class="flex flex-col min-w-0">
+                          <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary leading-tight">Maya Sari Dewi</span>
+                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Lecturer</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-2 pr-2">
+                      <span data-design-text-token="label-sm" class="inline-flex px-sm py-0.5 rounded-xs bg-surface-subtle text-text-secondary font-label text-label-sm">Educ.</span>
+                    </td>
+                    <td class="py-2 text-right whitespace-nowrap">
+                      <div data-design-text-token="label-md" class="font-label text-label-md text-text-primary tabular-nums">B 2.20</div>
+                      <div class="inline-flex items-center justify-end gap-1 text-secondary">
+                        <span class="w-2 h-2 rounded-full bg-live-dot"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">In office</span>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr data-dept="Clinical" class="lec-row hover:bg-surface-hover transition-colors duration-state-change">
+                    <td class="py-2 pr-2">
+                      <div class="flex items-center gap-sm">
+                        <span class="relative w-9 h-9 rounded-full bg-mint-bg text-on-mint-bg flex items-center justify-center font-label text-label-sm shrink-0">
+                          KH
+                          <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-live-dot border-2 border-surface" title="Verified"></span>
+                        </span>
+                        <div class="flex flex-col min-w-0">
+                          <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary leading-tight">Kevin Halim</span>
+                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Senior Lecturer</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-2 pr-2">
+                      <span data-design-text-token="label-sm" class="inline-flex px-sm py-0.5 rounded-xs bg-surface-subtle text-text-secondary font-label text-label-sm">Clinical</span>
+                    </td>
+                    <td class="py-2 text-right whitespace-nowrap">
+                      <div data-design-text-token="label-md" class="font-label text-label-md text-text-primary tabular-nums">B 4.05</div>
+                      <div class="inline-flex items-center justify-end gap-1 text-primary">
+                        <span class="w-2 h-2 rounded-full bg-primary"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">In class</span>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr data-dept="Industrial" class="lec-row hover:bg-surface-hover transition-colors duration-state-change">
+                    <td class="py-2 pr-2">
+                      <div class="flex items-center gap-sm">
+                        <span class="relative w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center font-label text-label-sm shrink-0">
+                          LP
+                          <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-live-dot border-2 border-surface" title="Verified"></span>
+                        </span>
+                        <div class="flex flex-col min-w-0">
+                          <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary leading-tight">Laras Pramesti</span>
+                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Assoc. Professor</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-2 pr-2">
+                      <span data-design-text-token="label-sm" class="inline-flex px-sm py-0.5 rounded-xs bg-surface-subtle text-text-secondary font-label text-label-sm">Industrial</span>
+                    </td>
+                    <td class="py-2 text-right whitespace-nowrap">
+                      <div data-design-text-token="label-md" class="font-label text-label-md text-text-primary tabular-nums">B 3.19</div>
+                      <div class="inline-flex items-center justify-end gap-1 text-text-muted">
+                        <span class="w-2 h-2 rounded-full bg-border-strong"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Away</span>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Footer Link -->
+          <footer class="pt-sm border-t border-border-default">
+            <a href="../labs-directory-tablet/LabsDirectoryTablet.html" class="inline-flex items-center justify-between w-full min-h-9 text-secondary hover:text-primary transition-colors duration-state-change group">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Browse full directory &amp; lab monitor</span>
+              <span class="material-symbols-outlined text-title-md group-hover:translate-x-0.5 transition-transform duration-state-change" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var labData = {
+        "B-101": {
+          free: 28, inUse: 9, reserved: 2, offline: 1, ends: "12:00",
+          inUseSeats: [1, 2, 5, 9, 13, 14, 21, 25, 33],
+          reservedSeats: [8, 16],
+          offlineSeats: [32]
+        },
+        "B-204": {
+          free: 20, inUse: 15, reserved: 3, offline: 2, ends: "12:00",
+          inUseSeats: [1, 2, 3, 6, 9, 12, 13, 18, 22, 25, 26, 31, 32, 35, 40],
+          reservedSeats: [7, 21, 39],
+          offlineSeats: [16, 30]
+        },
+        "B-305": {
+          free: 12, inUse: 22, reserved: 4, offline: 2, ends: "11:40",
+          inUseSeats: [1, 2, 3, 4, 5, 6, 9, 10, 11, 13, 14, 17, 18, 21, 22, 25, 26, 29, 30, 33, 34, 37],
+          reservedSeats: [7, 8, 15, 16],
+          offlineSeats: [39, 40]
+        }
+      };
+
+      function renderLab(roomKey) {
+        var data = labData[roomKey];
+        if (!data) return;
+
+        document.getElementById("lab-room-title").textContent = "Lab " + roomKey;
+        document.getElementById("lab-free-kpi").textContent = String(data.free);
+        document.getElementById("lab-free-sub").textContent = "of 40 seats free";
+        document.getElementById("lab-ends-time").textContent = "Ends " + data.ends;
+
+        document.getElementById("legend-free").textContent = String(data.free);
+        document.getElementById("legend-inuse").textContent = String(data.inUse);
+        document.getElementById("legend-reserved").textContent = String(data.reserved);
+        document.getElementById("legend-offline").textContent = String(data.offline);
+
+        var bar = document.getElementById("lab-progress-bar");
+        var segs = bar.children;
+        segs[0].style.width = (data.free / 40 * 100) + "%";
+        segs[1].style.width = (data.inUse / 40 * 100) + "%";
+        segs[2].style.width = (data.reserved / 40 * 100) + "%";
+        segs[3].style.width = (data.offline / 40 * 100) + "%";
+
+        var leftEl = document.getElementById("lab-block-left");
+        var rightEl = document.getElementById("lab-block-right");
+        leftEl.innerHTML = "";
+        rightEl.innerHTML = "";
+
+        for (var row = 0; row < 5; row++) {
+          for (var col = 0; col < 8; col++) {
+            var seatNum = row * 8 + col + 1;
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.textContent = String(seatNum);
+
+            var baseCls = "h-8 rounded-xs font-label text-label-sm tabular-nums flex items-center justify-center transition-colors duration-state-change ";
+            if (data.inUseSeats.indexOf(seatNum) !== -1) {
+              btn.className = baseCls + "bg-primary text-on-primary";
+              btn.title = "PC-" + seatNum + " · In use";
+            } else if (data.reservedSeats.indexOf(seatNum) !== -1) {
+              btn.className = baseCls + "bg-surface border-[1.5px] border-reserved-stroke text-on-reserved";
+              btn.title = "PC-" + seatNum + " · Reserved for Research";
+            } else if (data.offlineSeats.indexOf(seatNum) !== -1) {
+              btn.className = baseCls + "bg-offline seat-offline-hatch text-on-offline cursor-not-allowed";
+              btn.disabled = true;
+              btn.title = "PC-" + seatNum + " · Offline / Maintenance";
+            } else {
+              btn.className = baseCls + "bg-mint-seat text-on-mint-seat hover:opacity-85";
+              btn.title = "PC-" + seatNum + " · Free · SPSS 29 & Jamovi ready";
+            }
+
+            if (col < 4) {
+              leftEl.appendChild(btn);
+            } else {
+              rightEl.appendChild(btn);
+            }
+          }
+        }
+      }
+
+      renderLab("B-204");
+
+      var labTabBtns = document.querySelectorAll(".lab-tab-btn");
+      labTabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          labTabBtns.forEach(function (b) {
+            b.setAttribute("aria-selected", "false");
+            b.className = "lab-tab-btn h-9 rounded font-label text-label-md text-text-secondary hover:text-text-primary transition-colors duration-state-change tabular-nums";
+          });
+          btn.setAttribute("aria-selected", "true");
+          btn.className = "lab-tab-btn h-9 rounded bg-surface text-text-primary font-label text-label-md border border-border-default transition-colors duration-state-change tabular-nums";
+          renderLab(btn.getAttribute("data-lab"));
+        });
+      });
+
+      var calFilterBtns = document.querySelectorAll(".cal-filter-btn");
+      var calEvents = document.querySelectorAll(".cal-event");
+      calFilterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var selected = btn.getAttribute("data-filter");
+          calFilterBtns.forEach(function (b) {
+            b.setAttribute("aria-pressed", "false");
+            b.className = "cal-filter-btn h-9 px-md rounded-full bg-surface border border-border-default text-text-secondary hover:bg-surface-hover hover:border-border-strong font-label text-label-sm transition-colors duration-state-change";
+          });
+          btn.setAttribute("aria-pressed", "true");
+          btn.className = "cal-filter-btn h-9 px-md rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change";
+
+          calEvents.forEach(function (ev) {
+            if (selected === "All" || ev.getAttribute("data-discipline") === selected) {
+              ev.classList.remove("opacity-25");
+            } else {
+              ev.classList.add("opacity-25");
+            }
+          });
+        });
+      });
+
+      var lecFilterBtns = document.querySelectorAll(".lec-filter-btn");
+      var lecRows = document.querySelectorAll(".lec-row");
+      lecFilterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var dept = btn.getAttribute("data-dept");
+          lecFilterBtns.forEach(function (b) {
+            b.setAttribute("aria-pressed", "false");
+            b.className = "lec-filter-btn h-8 px-md rounded-full bg-surface border border-border-default text-text-secondary hover:bg-surface-hover hover:border-border-strong font-label text-label-sm transition-colors duration-state-change";
+          });
+          btn.setAttribute("aria-pressed", "true");
+          btn.className = "lec-filter-btn h-8 px-md rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change";
+
+          lecRows.forEach(function (row) {
+            if (dept === "All" || row.getAttribute("data-dept") === dept) {
+              row.hidden = false;
+            } else {
+              row.hidden = true;
+            }
+          });
+        });
+      });
+
+      var dismissBtn = document.getElementById("dismiss-urgent-banner");
+      var urgentBanner = document.getElementById("urgent-banner");
+      if (dismissBtn && urgentBanner) {
+        dismissBtn.addEventListener("click", function () {
+          urgentBanner.hidden = true;
+        });
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          var input = document.getElementById("global-search");
+          if (input) input.focus();
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

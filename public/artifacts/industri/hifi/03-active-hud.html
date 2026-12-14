@@ -1,0 +1,310 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safety Ride — Active Ride HUD &amp; Voice Hazard Alert</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F6F8FB',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'border-hairline': '#E6ECF2',
+        'border-strong': '#CBD5E1',
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#EFF6FF',
+        'safe-emerald': '#047F59',
+        'safe-emerald-dot': '#10B981',
+        'safe-mint-bg': '#E6F9F0',
+        'warn-amber': '#D97706',
+        'warn-amber-bg': '#FEF3C7',
+        'warn-amber-text': '#92400E',
+        'danger-coral': '#D92D20',
+        'danger-tint': '#FEE2E2',
+        'danger-text': '#991B1B',
+        'map-land': '#F4F6F8',
+        'map-park': '#CFF4DD',
+        'map-water': '#A7E8F8',
+        'map-artery': '#6B8BA4',
+        'text-primary': '#0F172A',
+        'text-secondary': '#475569',
+        'text-muted': '#64748B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'chip': '10px',
+        'md': '12px',
+        'cta': '14px',
+        'lg': '16px',
+        'card': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'card': '14px',
+        'gutter': '16px',
+        'lg': '20px',
+        'xl': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-hud': ['48px', { lineHeight: '52px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-hud-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '19px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-sm': ['12px', { lineHeight: '17px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-canvas text-text-primary font-body antialiased selection:bg-primary-soft selection:text-primary">
+  <div class="max-w-[390px] mx-auto min-h-[884px] bg-map-land flex flex-col justify-between relative overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 2. FULL-BLEED DAYLIGHT NAVIGATION MAP -->
+    <div class="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
+      <svg viewBox="0 0 390 844" class="w-full h-full" preserveAspectRatio="xMidYMid slice">
+        <!-- Base Land -->
+        <rect width="390" height="844" fill="#F4F6F8"></rect>
+
+        <!-- Pastel Mint Parks -->
+        <path d="M 14 230 Q 68 210 104 248 L 92 332 Q 42 346 12 308 Z" fill="#CFF4DD"></path>
+        <path d="M 278 215 Q 338 202 380 245 L 372 325 Q 312 336 276 296 Z" fill="#CFF4DD"></path>
+        <path d="M 24 460 Q 78 448 112 490 L 96 542 Q 40 550 18 510 Z" fill="#CFF4DD"></path>
+
+        <!-- Pastel Aqua River -->
+        <path d="M -20 390 C 70 365, 145 415, 225 385 C 295 358, 345 330, 415 348" fill="none" stroke="#A7E8F8" stroke-width="20" stroke-linecap="round"></path>
+
+        <!-- White Street Grid -->
+        <g stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="M -10 218 L 400 205"></path>
+          <path d="M -10 296 L 400 286"></path>
+          <path d="M -10 362 L 400 374"></path>
+          <path d="M -10 448 L 400 434"></path>
+          <path d="M -10 526 L 400 514"></path>
+          <path d="M 88 150 L 76 620"></path>
+          <path d="M 195 140 L 195 620"></path>
+          <path d="M 296 150 L 308 620"></path>
+        </g>
+
+        <!-- Upcoming Left Turn Corridor -->
+        <path d="M 195 296 L 105 296" fill="none" stroke="#CBD5E1" stroke-width="8" stroke-linecap="round"></path>
+
+        <!-- Active Emerald Safe Route Path leading upward & turning left -->
+        <path d="M 195 510 L 195 296 L 116 296" fill="none" stroke="#059669" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path>
+
+        <!-- Soft Blue Heading Cone & Cobalt Rider Beacon -->
+        <path d="M 195 478 L 166 422 A 56 56 0 0 1 224 422 Z" fill="rgba(37, 99, 235, 0.20)"></path>
+        <circle cx="195" cy="478" r="13" fill="#FFFFFF"></circle>
+        <circle cx="195" cy="478" r="8" fill="#2563EB"></circle>
+      </svg>
+    </div>
+
+    <!-- 1. TOP FLOATING VOICE HAZARD ALERT & TURN INSTRUCTION -->
+    <div class="relative z-10 flex flex-col">
+      <!-- 44px Status Bar -->
+      <div class="h-[44px] px-gutter flex items-center justify-between text-text-primary tabular-nums select-none" aria-hidden="true">
+        <span data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">06:45</span>
+        <div class="flex items-center gap-xs text-text-primary">
+          <span class="material-symbols-outlined text-[16px]">signal_cellular_alt</span>
+          <span class="material-symbols-outlined text-[16px]">wifi</span>
+          <span class="material-symbols-outlined text-[18px]">battery_5_bar</span>
+        </div>
+      </div>
+
+      <header class="px-gutter flex flex-col gap-sm">
+        <!-- Floating Warm Amber Audio Alert Pill -->
+        <div role="alert" class="w-full bg-warn-amber-bg border border-warn-amber rounded-lg shadow-[0_4px_16px_rgba(15,23,42,0.08)] px-card py-md flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm min-w-0">
+            <span class="material-symbols-outlined text-[20px] text-warn-amber-text shrink-0" aria-hidden="true">warning</span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-warn-amber-text tabular-nums">Hazard Ahead (150m)</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-warn-amber-text truncate">High Accident Zone · Jl. Kolonel Soegiono</span>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-surface text-warn-amber-text shrink-0 shadow-[0_1px_3px_rgba(15,23,42,0.06)]">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">volume_up</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-warn-amber-text">Voice Alert</span>
+          </span>
+        </div>
+
+        <!-- Compact Floating White Turn & Speed Card -->
+        <div data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-surface rounded-card border border-border-hairline shadow-[0_4px_16px_rgba(15,23,42,0.08)] px-gutter py-md flex items-center justify-between gap-md">
+          <!-- Left: Turn Arrow + Distance + Instruction -->
+          <div class="flex items-center gap-md min-w-0">
+            <span class="w-10 h-10 rounded-full bg-surface-subtle text-text-primary inline-flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[24px]">turn_left</span>
+            </span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-text-primary tabular-nums leading-tight">200m</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary truncate">Turn left to Jl. Veteran</span>
+            </div>
+          </div>
+
+          <!-- Right: Tabular Speed Readout -->
+          <div class="border-l border-border-hairline pl-gutter flex flex-col items-end shrink-0 tabular-nums">
+            <span data-design-text-token="display-hud-mobile" class="font-display text-display-hud-mobile text-text-primary leading-none">38</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-safe-emerald mt-xs">km/h · Limit 40</span>
+          </div>
+        </div>
+      </header>
+    </div>
+
+    <!-- MIDDLE MAP CONTROLS (Right-Edge Zoom + Cobalt Route Summary Pill) -->
+    <div class="relative z-10 flex-1 min-h-[240px] px-gutter">
+      <!-- Right-Edge Floating Circular Zoom Controls -->
+      <div class="absolute top-6 right-gutter flex flex-col bg-surface rounded-full border border-border-hairline shadow-[0_4px_16px_rgba(15,23,42,0.08)] divide-y divide-border-hairline">
+        <button type="button" aria-label="Zoom in map" class="relative w-10 h-10 before:content-[&#39;&#39;] before:absolute before:-inset-1 inline-flex items-center justify-center text-text-primary rounded-t-full hover:bg-surface-subtle active:scale-95 transition-transform duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+        </button>
+        <button type="button" aria-label="Zoom out map" class="relative w-10 h-10 before:content-[&#39;&#39;] before:absolute before:-inset-1 inline-flex items-center justify-center text-text-primary rounded-b-full hover:bg-surface-subtle active:scale-95 transition-transform duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">remove</span>
+        </button>
+      </div>
+
+      <!-- Floating Cobalt-Accented Pill above bottom cluster -->
+      <div class="absolute bottom-3 inset-x-0 flex justify-center">
+        <div class="inline-flex items-center gap-sm px-md py-xs rounded-full bg-surface border border-border-hairline shadow-[0_4px_16px_rgba(15,23,42,0.08)] tabular-nums">
+          <span class="material-symbols-outlined text-[18px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary">2.4 km · 6 min · Score 94</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. SIGNATURE BOTTOM FLOATING CIRCULAR ACTION CLUSTER (No bottom tab bar) -->
+    <div class="relative z-20 bg-gradient-to-t from-surface via-surface/95 to-transparent pt-md pb-xs px-gutter flex flex-col items-center gap-md">
+
+      <!-- Upper Arc/Row of 4 Floating 48x48px Pure-White Circular Buttons -->
+      <div class="flex items-center justify-center gap-md">
+        <!-- 1. Audio Hazard Mute/Unmute (with tiny emerald active dot) -->
+        <button id="audio-mute-btn" type="button" aria-pressed="true" aria-label="Voice hazard alerts active, tap to mute" class="relative w-12 h-12 rounded-full bg-surface text-text-primary border border-border-hairline shadow-[0_4px_16px_rgba(15,23,42,0.08)] inline-flex items-center justify-center hover:bg-surface-subtle active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span id="audio-mute-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">volume_up</span>
+          <span id="audio-mute-dot" class="absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-safe-emerald-dot ring-2 ring-surface" aria-hidden="true"></span>
+        </button>
+
+        <!-- 2. Road Condition Alerts (with tiny coral badge "2") -->
+        <button type="button" aria-label="Road condition alerts, 2 active" class="relative w-12 h-12 rounded-full bg-surface text-text-primary border border-border-hairline shadow-[0_4px_16px_rgba(15,23,42,0.08)] inline-flex items-center justify-center hover:bg-surface-subtle active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">traffic</span>
+          <span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-danger-coral text-on-primary ring-2 ring-surface inline-flex items-center justify-center tabular-nums" aria-hidden="true">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">2</span>
+          </span>
+        </button>
+
+        <!-- 3. Route Overview / Shield -->
+        <button type="button" aria-label="Safe route shield overview" class="relative w-12 h-12 rounded-full bg-surface text-text-primary border border-border-hairline shadow-[0_4px_16px_rgba(15,23,42,0.08)] inline-flex items-center justify-center hover:bg-surface-subtle active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield</span>
+        </button>
+
+        <!-- 4. Recenter Compass -->
+        <button type="button" aria-label="Recenter compass" class="relative w-12 h-12 rounded-full bg-surface text-text-primary border border-border-hairline shadow-[0_4px_16px_rgba(15,23,42,0.08)] inline-flex items-center justify-center hover:bg-surface-subtle active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">explore</span>
+        </button>
+      </div>
+
+      <!-- Primary Focal Bottom Row (3 Centered Circular Controls) -->
+      <div class="flex items-center justify-center gap-xl">
+        <!-- Left: Voice -->
+        <button type="button" aria-label="Voice command" class="w-12 h-12 rounded-full bg-surface text-text-primary border border-border-hairline shadow-[0_4px_16px_rgba(15,23,42,0.08)] inline-flex items-center justify-center hover:bg-surface-subtle active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">graphic_eq</span>
+        </button>
+
+        <!-- CENTER HERO: 64x64px Solid Coral-Red 1-Tap Hazard Report Trigger -->
+        <button type="button" aria-label="1-Tap Hazard Report" class="w-16 h-16 rounded-full bg-danger-coral text-on-primary ring-4 ring-danger-tint shadow-[0_6px_20px_rgba(255,59,48,0.32)] inline-flex flex-col items-center justify-center hover:opacity-95 active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-danger-coral">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">campaign</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary leading-none">Report</span>
+        </button>
+
+        <!-- Right: Helmet / Audio Headset -->
+        <button type="button" aria-label="Helmet audio headset" class="w-12 h-12 rounded-full bg-surface text-text-primary border border-border-hairline shadow-[0_4px_16px_rgba(15,23,42,0.08)] inline-flex items-center justify-center hover:bg-surface-subtle active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">headset_mic</span>
+        </button>
+      </div>
+
+      <!-- Compact Bottom Swipe-to-End Capsule Rail -->
+      <div class="w-full min-h-12 bg-surface-subtle rounded-full border border-border-hairline p-xs flex items-center relative">
+        <button id="swipe-end-handle" type="button" aria-label="Swipe to End Ride" class="w-10 h-10 rounded-full bg-surface text-text-primary shadow-[0_2px_8px_rgba(15,23,42,0.08)] inline-flex items-center justify-center shrink-0 z-10 hover:bg-canvas active:scale-95 transition-transform duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
+        </button>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary absolute inset-0 flex items-center justify-center pointer-events-none">
+          Swipe to End Ride
+        </span>
+      </div>
+
+      <!-- 20px Home Indicator Safe Zone -->
+      <div class="h-4 flex items-center justify-center" aria-hidden="true">
+        <div class="w-32 h-1 rounded-full bg-border-strong"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const muteBtn = document.getElementById('audio-mute-btn');
+      const muteIcon = document.getElementById('audio-mute-icon');
+      const muteDot = document.getElementById('audio-mute-dot');
+      if (muteBtn && muteIcon && muteDot) {
+        muteBtn.addEventListener('click', function () {
+          const isActive = muteBtn.getAttribute('aria-pressed') === 'true';
+          const next = !isActive;
+          muteBtn.setAttribute('aria-pressed', String(next));
+          muteIcon.textContent = next ? 'volume_up' : 'volume_off';
+          muteDot.hidden = !next;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

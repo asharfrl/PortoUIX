@@ -1,0 +1,399 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safety Ride — Accident Blackspot Heatmap &amp; Safe Route Comparison</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F6F8FB',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'border-hairline': '#E6ECF2',
+        'border-strong': '#CBD5E1',
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#EFF6FF',
+        'safe-emerald': '#047F59',
+        'safe-emerald-dot': '#10B981',
+        'safe-mint-bg': '#E6F9F0',
+        'warn-amber': '#D97706',
+        'warn-amber-bg': '#FEF3C7',
+        'warn-amber-text': '#92400E',
+        'danger-coral': '#D92D20',
+        'danger-tint': '#FEE2E2',
+        'danger-text': '#991B1B',
+        'map-land': '#F4F6F8',
+        'map-park': '#CFF4DD',
+        'map-water': '#A7E8F8',
+        'map-artery': '#6B8BA4',
+        'text-primary': '#0F172A',
+        'text-secondary': '#475569',
+        'text-muted': '#64748B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'chip': '10px',
+        'md': '12px',
+        'cta': '14px',
+        'lg': '16px',
+        'card': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'card': '14px',
+        'gutter': '16px',
+        'lg': '20px',
+        'xl': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-hud': ['48px', { lineHeight: '52px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-hud-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '19px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-sm': ['12px', { lineHeight: '17px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-canvas text-text-primary font-body antialiased selection:bg-primary-soft selection:text-primary">
+  <div class="max-w-[390px] mx-auto min-h-[884px] bg-map-land flex flex-col justify-between relative overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- FULL-BLEED DAYLIGHT MALANG CARTOGRAPHIC MAP BACKGROUND -->
+    <div class="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
+      <svg viewBox="0 0 390 844" class="w-full h-full" preserveAspectRatio="xMidYMid slice">
+        <!-- Base Land -->
+        <rect width="390" height="844" fill="#F4F6F8"></rect>
+
+        <!-- Pastel Mint Parks (Universitas Negeri Malang / Taman Slamet / Alun-Alun) -->
+        <path d="M 18 170 Q 65 155 98 188 L 88 260 Q 45 275 16 240 Z" fill="#CFF4DD"></path>
+        <path d="M 272 135 Q 335 120 375 165 L 368 235 Q 310 245 278 210 Z" fill="#CFF4DD"></path>
+        <path d="M 28 380 Q 82 372 104 415 L 86 452 Q 36 456 22 420 Z" fill="#CFF4DD"></path>
+
+        <!-- Pastel Aqua River (Sungai Brantas corridor) -->
+        <path d="M -20 315 C 68 295, 130 345, 215 318 C 288 295, 340 262, 415 278" fill="none" stroke="#A7E8F8" stroke-width="18" stroke-linecap="round"></path>
+
+        <!-- Secondary White Street Grid -->
+        <g stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="M -10 150 L 400 135"></path>
+          <path d="M -10 215 L 400 205"></path>
+          <path d="M -10 278 L 400 292"></path>
+          <path d="M -10 356 L 400 342"></path>
+          <path d="M -10 432 L 400 418"></path>
+          <path d="M 76 90 L 62 500"></path>
+          <path d="M 155 85 L 145 505"></path>
+          <path d="M 248 80 L 265 505"></path>
+          <path d="M 326 90 L 338 500"></path>
+        </g>
+
+        <!-- Muted Artery Corridors -->
+        <g stroke="#E2E8F0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="M 110 470 C 102 390, 96 320, 128 242 C 150 190, 196 175, 232 162"></path>
+          <path d="M 178 468 C 215 410, 268 355, 260 282 C 254 226, 240 190, 232 162"></path>
+        </g>
+
+        <!-- Blackspot Radial Heat Halo (Jl. Kolonel Soegiono) -->
+        <circle cx="258" cy="306" r="54" fill="rgba(255, 59, 48, 0.14)"></circle>
+        <circle cx="258" cy="306" r="32" fill="rgba(255, 59, 48, 0.22)"></circle>
+
+        <!-- Route 2 (Right Amber Polyline): Fastest Route passing through blackspot -->
+        <path d="M 178 460 C 212 414, 266 364, 258 306 C 252 252, 242 204, 232 172" fill="none" stroke="#D97706" stroke-width="5" stroke-dasharray="8 6" stroke-linecap="round"></path>
+
+        <!-- Route 1 (Left Emerald Polyline): Safe Route bypassing blackspot -->
+        <path d="M 178 460 C 132 426, 98 378, 108 312 C 118 250, 164 198, 232 172" fill="none" stroke="#059669" stroke-width="6" stroke-linecap="round"></path>
+
+        <!-- Origin Rider Directional Cone & Blue Beacon -->
+        <path d="M 178 460 L 154 422 A 42 42 0 0 1 202 422 Z" fill="rgba(37, 99, 235, 0.18)"></path>
+        <circle cx="178" cy="460" r="10" fill="#FFFFFF"></circle>
+        <circle cx="178" cy="460" r="6" fill="#2563EB"></circle>
+
+        <!-- Destination Pin (Jl. Veteran, Lowokwaru) -->
+        <circle cx="232" cy="172" r="12" fill="rgba(37, 99, 235, 0.18)"></circle>
+        <circle cx="232" cy="172" r="7" fill="#2563EB" stroke="#FFFFFF" stroke-width="2.5"></circle>
+
+        <!-- Blackspot Center Hazard Pin -->
+        <circle cx="258" cy="306" r="11" fill="#FF3B30" stroke="#FFFFFF" stroke-width="2.5"></circle>
+      </svg>
+    </div>
+
+    <!-- TOP OVERLAY: STATUS BAR + FLOATING LOCATION PILL + FILTER CHIPS -->
+    <div class="relative z-10 flex flex-col">
+      <!-- 44px Status Bar -->
+      <div class="h-[44px] px-gutter flex items-center justify-between text-text-primary tabular-nums select-none" aria-hidden="true">
+        <span data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">06:45</span>
+        <div class="flex items-center gap-xs text-text-primary">
+          <span class="material-symbols-outlined text-[16px]">signal_cellular_alt</span>
+          <span class="material-symbols-outlined text-[16px]">wifi</span>
+          <span class="material-symbols-outlined text-[18px]">battery_5_bar</span>
+        </div>
+      </div>
+
+      <!-- 1. FLOATING TOP LOCATION & FILTER OVERLAY -->
+      <header class="px-gutter flex flex-col gap-sm">
+        <!-- Floating White Location Pill -->
+        <div data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-surface rounded-card px-card py-md border border-border-hairline shadow-[0_4px_16px_rgba(15,23,42,0.08)] flex items-center justify-between gap-sm">
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary truncate">
+              To: Jl. Veteran, Lowokwaru, Malang
+            </h1>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums truncate">
+              From: Current Location · 5.8 km
+            </p>
+          </div>
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-safe-mint-bg text-safe-emerald shrink-0">
+            <span class="w-2 h-2 rounded-full bg-safe-emerald-dot" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-safe-emerald">Live Map</span>
+          </span>
+        </div>
+
+        <!-- Horizontal Scrollable Floating Filter Pills -->
+        <div class="flex items-center gap-sm overflow-x-auto no-scrollbar py-xs" role="group" aria-label="Map peak-hour and verification filters">
+          <button type="button" data-filter-pill aria-pressed="true" class="inline-flex items-center gap-xs px-md min-h-[36px] rounded-full bg-primary text-on-primary shadow-[0_4px_12px_rgba(37,99,235,0.24)] shrink-0 tabular-nums transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">schedule</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">06:00–09:00 Peak</span>
+          </button>
+
+          <button type="button" data-filter-pill aria-pressed="false" class="inline-flex items-center gap-xs px-md min-h-[36px] rounded-full bg-surface text-text-primary border border-border-hairline shadow-[0_4px_12px_rgba(15,23,42,0.06)] shrink-0 tabular-nums transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">dark_mode</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">18:00–21:00 Peak</span>
+          </button>
+
+          <button type="button" data-filter-pill aria-pressed="true" class="inline-flex items-center gap-xs px-md min-h-[36px] rounded-full bg-safe-mint-bg text-safe-emerald border border-safe-emerald shadow-[0_4px_12px_rgba(15,23,42,0.06)] shrink-0 transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Polresta Verified</span>
+          </button>
+        </div>
+      </header>
+    </div>
+
+    <!-- 2. MIDDLE MAP INTERACTIVE CALLOUTS & FLOATING ZOOM CONTROLS -->
+    <div class="relative z-10 flex-1 min-h-[300px] px-gutter">
+      <!-- Real-time Road Condition Pill (Top-Left of Map) -->
+      <div class="absolute top-3 left-gutter inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface border border-border-hairline shadow-[0_4px_16px_rgba(15,23,42,0.08)]">
+        <span class="material-symbols-outlined text-[15px] text-primary" aria-hidden="true">rainy</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary">Wet Road · Heavy Trucks</span>
+      </div>
+
+      <!-- Right-Edge Floating Circular Zoom & GPS Controls -->
+      <div class="absolute top-3 right-gutter flex flex-col gap-sm">
+        <div class="flex flex-col bg-surface rounded-full border border-border-hairline shadow-[0_4px_16px_rgba(15,23,42,0.08)] divide-y divide-border-hairline">
+          <button type="button" aria-label="Zoom in map" class="relative w-10 h-10 before:content-[&#39;&#39;] before:absolute before:-inset-1 inline-flex items-center justify-center text-text-primary rounded-t-full hover:bg-surface-subtle active:scale-95 transition-transform duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+          </button>
+          <button type="button" aria-label="Zoom out map" class="relative w-10 h-10 before:content-[&#39;&#39;] before:absolute before:-inset-1 inline-flex items-center justify-center text-text-primary rounded-b-full hover:bg-surface-subtle active:scale-95 transition-transform duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">remove</span>
+          </button>
+        </div>
+
+        <button type="button" aria-label="Recenter GPS on current location" class="relative w-10 h-10 before:content-[&#39;&#39;] before:absolute before:-inset-1 bg-surface text-primary rounded-full border border-border-hairline shadow-[0_4px_16px_rgba(15,23,42,0.08)] inline-flex items-center justify-center hover:bg-surface-subtle active:scale-95 transition-transform duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">near_me</span>
+        </button>
+      </div>
+
+      <!-- Safe Route Floating Callout (Left) -->
+      <div class="absolute top-[120px] left-gutter inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface border border-safe-emerald shadow-[0_4px_16px_rgba(15,23,42,0.08)] tabular-nums">
+        <span class="w-2 h-2 rounded-full bg-safe-emerald-dot" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-safe-emerald">Safe · 88/100 · 14 min</span>
+      </div>
+
+      <!-- Blackspot Hazard Label (Center-Right above halo) -->
+      <div class="absolute top-[72px] right-14 inline-flex items-center gap-xs px-sm py-xs rounded-full bg-danger-tint border border-danger-coral shadow-[0_4px_12px_rgba(255,59,48,0.16)]">
+        <span class="material-symbols-outlined text-[14px] text-danger-text" aria-hidden="true">warning</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-danger-text">Blackspot · Jl. Kolonel Soegiono (Verified)</span>
+      </div>
+
+      <!-- Fastest Route Floating Callout (Bottom-Right) -->
+      <div class="absolute bottom-5 right-gutter inline-flex items-center gap-xs px-md py-xs rounded-full bg-warn-amber-bg border border-warn-amber shadow-[0_4px_16px_rgba(15,23,42,0.08)] tabular-nums">
+        <span class="material-symbols-outlined text-[14px] text-warn-amber-text" aria-hidden="true">bolt</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-warn-amber-text">Fastest · 61/100 · 11 min</span>
+      </div>
+    </div>
+
+    <!-- 3. ELEVATED BOTTOM SHEET ("Compare Routes") + 4. BOTTOM NAVIGATION BAR -->
+    <div class="relative z-20 flex flex-col">
+      <section aria-label="Compare Routes" class="bg-surface rounded-t-xl border-t border-border-hairline shadow-[0_-8px_24px_rgba(15,23,42,0.08)] p-gutter flex flex-col gap-md">
+        <!-- Sheet Header -->
+        <header class="flex items-center justify-between gap-sm">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary">Compare Routes</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums">Data synced 6m ago</span>
+        </header>
+
+        <!-- Route Options -->
+        <div class="flex flex-col gap-sm" role="radiogroup" aria-label="Route options">
+          <!-- Option 1: Selected Safe Route -->
+          <button id="route-safe" type="button" role="radio" aria-checked="true" data-route-option="safe" class="w-full text-left rounded-cta bg-safe-mint-bg border-[1.5px] border-safe-emerald px-card py-md flex items-center justify-between gap-md transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <div class="flex flex-col gap-xs min-w-0">
+              <div class="flex flex-wrap items-center gap-sm">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">Safe Route (Recommended)</span>
+                <span class="inline-flex items-center px-sm py-xs rounded-full bg-surface text-safe-emerald tabular-nums">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-safe-emerald">88/100 Safety Score</span>
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary tabular-nums">
+                14 min · 5.8 km · Avoids 2 verified blackspots
+              </p>
+            </div>
+            <span data-radio-indicator class="w-6 h-6 rounded-full bg-safe-emerald text-on-primary inline-flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[16px]">check</span>
+            </span>
+          </button>
+
+          <!-- Option 2: Unselected Fastest Route -->
+          <button id="route-fastest" type="button" role="radio" aria-checked="false" data-route-option="fastest" class="w-full text-left rounded-cta bg-surface border border-border-hairline px-card py-md flex items-center justify-between gap-md transition-colors duration-state-change ease-state-change hover:border-border-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <div class="flex flex-col gap-xs min-w-0">
+              <div class="flex flex-wrap items-center gap-sm">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">Fastest Route</span>
+                <span class="inline-flex items-center px-sm py-xs rounded-full bg-warn-amber-bg text-warn-amber-text tabular-nums">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-warn-amber-text">61/100 Safety Score</span>
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary tabular-nums">
+                11 min · 4.9 km · Passes Jl. Kolonel Soegiono blackspot
+              </p>
+            </div>
+            <span data-radio-indicator class="w-6 h-6 rounded-full border-2 border-border-strong bg-surface inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <!-- Primary CTA Button -->
+        <button id="start-route-cta" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[52px] px-lg bg-primary text-on-primary rounded-cta shadow-[0_6px_18px_rgba(37,99,235,0.28)] hover:opacity-95 active:scale-[0.98] transition-transform duration-state-change ease-state-change flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span id="start-route-label" data-design-text-token="title-md" class="font-title text-title-md text-on-primary">Start Safe Route →</span>
+        </button>
+      </section>
+
+      <!-- 4. BOTTOM NAVIGATION BAR (64px height + 20px safe zone, matching Screen 1 shell verbatim) -->
+      <footer class="bg-surface border-t border-border-hairline">
+        <nav aria-label="Main navigation" class="h-[64px] px-sm flex items-center justify-around">
+          <a href="#home" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-text-muted hover:text-text-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Home</span>
+          </a>
+          <a href="#map" aria-current="page" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-primary">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">map</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Map</span>
+          </a>
+          <a href="#report" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-text-muted hover:text-text-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">campaign</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Report</span>
+          </a>
+          <a href="#learn" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-text-muted hover:text-text-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">school</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Learn</span>
+          </a>
+          <a href="#profile" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-text-muted hover:text-text-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Profile</span>
+          </a>
+        </nav>
+        <div class="h-[20px] flex items-center justify-center" aria-hidden="true">
+          <div class="w-32 h-1 rounded-full bg-border-strong"></div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const safeBtn = document.getElementById('route-safe');
+      const fastestBtn = document.getElementById('route-fastest');
+      const ctaLabel = document.getElementById('start-route-label');
+
+      function selectRoute(mode) {
+        if (!safeBtn || !fastestBtn || !ctaLabel) return;
+        const safeIndicator = safeBtn.querySelector('[data-radio-indicator]');
+        const fastestIndicator = fastestBtn.querySelector('[data-radio-indicator]');
+
+        if (mode === 'safe') {
+          safeBtn.setAttribute('aria-checked', 'true');
+          fastestBtn.setAttribute('aria-checked', 'false');
+          safeBtn.className = 'w-full text-left rounded-cta bg-safe-mint-bg border-[1.5px] border-safe-emerald px-card py-md flex items-center justify-between gap-md transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary';
+          fastestBtn.className = 'w-full text-left rounded-cta bg-surface border border-border-hairline px-card py-md flex items-center justify-between gap-md transition-colors duration-state-change ease-state-change hover:border-border-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary';
+          if (safeIndicator) {
+            safeIndicator.className = 'w-6 h-6 rounded-full bg-safe-emerald text-on-primary inline-flex items-center justify-center shrink-0';
+            safeIndicator.innerHTML = '<span class="material-symbols-outlined text-[16px]">check</span>';
+          }
+          if (fastestIndicator) {
+            fastestIndicator.className = 'w-6 h-6 rounded-full border-2 border-border-strong bg-surface inline-flex items-center justify-center shrink-0';
+            fastestIndicator.innerHTML = '';
+          }
+          ctaLabel.textContent = 'Start Safe Route →';
+        } else {
+          safeBtn.setAttribute('aria-checked', 'false');
+          fastestBtn.setAttribute('aria-checked', 'true');
+          safeBtn.className = 'w-full text-left rounded-cta bg-surface border border-border-hairline px-card py-md flex items-center justify-between gap-md transition-colors duration-state-change ease-state-change hover:border-border-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary';
+          fastestBtn.className = 'w-full text-left rounded-cta bg-warn-amber-bg border-[1.5px] border-warn-amber px-card py-md flex items-center justify-between gap-md transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary';
+          if (safeIndicator) {
+            safeIndicator.className = 'w-6 h-6 rounded-full border-2 border-border-strong bg-surface inline-flex items-center justify-center shrink-0';
+            safeIndicator.innerHTML = '';
+          }
+          if (fastestIndicator) {
+            fastestIndicator.className = 'w-6 h-6 rounded-full bg-warn-amber text-on-primary inline-flex items-center justify-center shrink-0';
+            fastestIndicator.innerHTML = '<span class="material-symbols-outlined text-[16px]">check</span>';
+          }
+          ctaLabel.textContent = 'Start Fastest Route →';
+        }
+      }
+
+      if (safeBtn) safeBtn.addEventListener('click', function () { selectRoute('safe'); });
+      if (fastestBtn) fastestBtn.addEventListener('click', function () { selectRoute('fastest'); });
+    })();
+  </script>
+
+
+</body></html>

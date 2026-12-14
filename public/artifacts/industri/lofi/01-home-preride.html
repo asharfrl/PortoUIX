@@ -1,0 +1,437 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wireframe — Home &amp; 2-Minute Pre-Ride Check</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F7F8F9',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E3448',
+        'surface-subtle': '#F1F5F9',
+        'border-hairline': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'primary': '#1E3448',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#EBF0F4',
+        'safe-emerald': '#38665A',
+        'safe-emerald-dot': '#4D7C6F',
+        'safe-mint-bg': '#EAF2EF',
+        'warn-amber': '#DE8A42',
+        'warn-amber-bg': '#FBF0DD',
+        'warn-amber-text': '#8A4D16',
+        'danger-coral': '#C93B34',
+        'danger-tint': '#FDECEC',
+        'danger-text': '#991B1B',
+        'map-land': '#EFEFE9',
+        'map-park': '#DCE8D8',
+        'map-water': '#CBE3EA',
+        'map-artery': '#94A3B8',
+        'text-primary': '#0F172A',
+        'text-secondary': '#475569',
+        'text-muted': '#64748B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'chip': '10px',
+        'md': '12px',
+        'cta': '14px',
+        'lg': '16px',
+        'card': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'card': '14px',
+        'gutter': '16px',
+        'lg': '20px',
+        'xl': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-hud': ['48px', { lineHeight: '52px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-hud-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '19px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-sm': ['12px', { lineHeight: '17px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-text-primary font-body antialiased">
+  <div class="max-w-[390px] mx-auto min-h-[884px] bg-surface flex flex-col justify-between relative border-x border-border-hairline" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Safe Area & Main Content -->
+    <div class="flex flex-col flex-1 pb-md">
+      <!-- 44px Wireframe Status Bar -->
+      <div class="h-[44px] px-gutter flex items-center justify-between select-none" aria-hidden="true">
+        <div class="w-10 h-2.5 rounded-full bg-border-hairline"></div>
+        <div class="flex items-center gap-xs">
+          <div class="w-4 h-3 border border-border-strong bg-surface">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+              <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+              <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+            </svg>
+          </div>
+          <div class="w-4 h-3 border border-border-strong bg-surface">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+              <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+              <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+            </svg>
+          </div>
+          <div class="w-5 h-3 border border-border-strong bg-surface">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+              <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+              <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1. TOP HEADER -->
+      <header class="px-gutter pt-xs pb-md flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-md min-w-0">
+          <!-- Avatar X-Box -->
+          <div class="w-10 h-10 border border-border-strong bg-surface shrink-0" aria-hidden="true">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+              <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+              <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+            </svg>
+          </div>
+          <div class="flex flex-col gap-xs min-w-0">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary leading-tight">Rider Header</span>
+            <div class="w-32 h-2.5 rounded-full bg-border-hairline" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <div class="w-10 h-10 border border-border-strong bg-surface" aria-label="Notification icon placeholder">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+              <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+              <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+            </svg>
+          </div>
+          <div class="w-10 h-10 border border-border-strong bg-surface" aria-label="Menu icon placeholder">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+              <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+              <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+            </svg>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Stack -->
+      <main class="px-gutter flex flex-col gap-md">
+
+        <!-- 2. ENVIRONMENTAL CONDITION CARD -->
+        <section aria-label="Environmental Conditions">
+          <article class="w-full bg-surface rounded-sm p-card border border-text-primary flex flex-col gap-md">
+            <!-- Top Row: Title + Badge X-Box -->
+            <div class="flex items-center justify-between gap-sm">
+              <div class="flex flex-col gap-xs flex-1 min-w-0">
+                <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">Location Status</h2>
+                <div class="w-36 h-2.5 rounded-full bg-border-hairline" aria-hidden="true"></div>
+              </div>
+              <div class="w-20 h-6 border border-border-strong bg-surface shrink-0" aria-label="Status badge placeholder">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+                  <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                  <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Telemetry Chips: Black-outlined wireframe boxes -->
+            <div class="flex flex-wrap items-center gap-sm">
+              <span class="inline-flex items-center px-sm py-xs border border-text-primary bg-surface-subtle rounded-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary">Weather Chip</span>
+              </span>
+              <span class="inline-flex items-center px-sm py-xs border border-text-primary bg-surface-subtle rounded-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary">Visibility Chip</span>
+              </span>
+              <span class="inline-flex items-center px-sm py-xs border border-text-primary bg-surface-subtle rounded-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary">Road Chip</span>
+              </span>
+            </div>
+
+            <!-- Caution Strip: X-Box Icon + Skeleton Lines -->
+            <div class="border border-border-strong rounded-sm px-md py-sm flex items-center gap-sm">
+              <div class="w-5 h-5 border border-border-strong bg-surface shrink-0" aria-hidden="true">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+                  <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                  <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                </svg>
+              </div>
+              <div class="flex flex-col gap-xs flex-1" aria-hidden="true">
+                <div class="w-5/6 h-2.5 rounded-full bg-border-hairline"></div>
+                <div class="w-1/2 h-2.5 rounded-full bg-border-hairline"></div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- 3. PRE-RIDE VEHICLE CHECK CARD -->
+        <section aria-label="Pre-Ride Vehicle Check">
+          <article class="w-full bg-surface rounded-sm p-gutter border border-text-primary flex flex-col gap-md">
+            <!-- Card Header -->
+            <header class="flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary">Pre-Ride Checklist</h1>
+                <div class="w-16 h-6 border border-border-strong bg-surface shrink-0" aria-label="Counter badge placeholder">
+                  <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+                    <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                    <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Helmet Toggle Wireframe Button + Skeleton Helper -->
+              <div class="flex items-center justify-between gap-sm">
+                <button type="button" class="inline-flex items-center gap-xs px-md py-xs min-h-[36px] border border-text-primary bg-surface-subtle rounded-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary">Helmet Toggle</span>
+                </button>
+                <div class="w-24 h-2.5 rounded-full bg-border-hairline" aria-hidden="true"></div>
+              </div>
+            </header>
+
+            <!-- 6 Wireframe Checklist Rows -->
+            <ul class="divide-y divide-border-strong border-t border-border-strong">
+              <li class="py-sm flex items-center justify-between gap-sm">
+                <div class="flex items-center gap-md min-w-0 flex-1">
+                  <div class="w-9 h-9 border border-border-strong bg-surface shrink-0" aria-hidden="true">
+                    <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+                      <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                      <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                    </svg>
+                  </div>
+                  <div class="flex flex-col gap-xs min-w-0 flex-1">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-text-primary">Checklist Row</span>
+                    <div class="w-28 h-2.5 rounded-full bg-border-hairline" aria-hidden="true"></div>
+                  </div>
+                </div>
+                <div class="w-20 h-6 border border-border-strong bg-surface shrink-0" aria-hidden="true">
+                  <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+                    <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                    <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                  </svg>
+                </div>
+              </li>
+
+              <li class="py-sm flex items-center justify-between gap-sm">
+                <div class="flex items-center gap-md min-w-0 flex-1">
+                  <div class="w-9 h-9 border border-border-strong bg-surface shrink-0" aria-hidden="true">
+                    <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+                      <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                      <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                    </svg>
+                  </div>
+                  <div class="flex flex-col gap-xs min-w-0 flex-1">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-text-primary">Checklist Row</span>
+                    <div class="w-24 h-2.5 rounded-full bg-border-hairline" aria-hidden="true"></div>
+                  </div>
+                </div>
+                <div class="w-20 h-6 border border-border-strong bg-surface shrink-0" aria-hidden="true">
+                  <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+                    <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                    <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                  </svg>
+                </div>
+              </li>
+
+              <li class="py-sm flex items-center justify-between gap-sm">
+                <div class="flex items-center gap-md min-w-0 flex-1">
+                  <div class="w-9 h-9 border border-border-strong bg-surface shrink-0" aria-hidden="true">
+                    <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+                      <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                      <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                    </svg>
+                  </div>
+                  <div class="flex flex-col gap-xs min-w-0 flex-1">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-text-primary">Checklist Row</span>
+                    <div class="w-32 h-2.5 rounded-full bg-border-hairline" aria-hidden="true"></div>
+                  </div>
+                </div>
+                <div class="w-20 h-6 border border-border-strong bg-surface shrink-0" aria-hidden="true">
+                  <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+                    <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                    <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                  </svg>
+                </div>
+              </li>
+
+              <li class="py-sm flex items-center justify-between gap-sm">
+                <div class="flex items-center gap-md min-w-0 flex-1">
+                  <div class="w-9 h-9 border border-border-strong bg-surface shrink-0" aria-hidden="true">
+                    <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+                      <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                      <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                    </svg>
+                  </div>
+                  <div class="flex flex-col gap-xs min-w-0 flex-1">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-text-primary">Checklist Row</span>
+                    <div class="w-24 h-2.5 rounded-full bg-border-hairline" aria-hidden="true"></div>
+                  </div>
+                </div>
+                <div class="w-20 h-6 border border-border-strong bg-surface shrink-0" aria-hidden="true">
+                  <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+                    <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                    <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                  </svg>
+                </div>
+              </li>
+
+              <li class="py-sm flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-sm">
+                  <div class="flex items-center gap-md min-w-0 flex-1">
+                    <div class="w-9 h-9 border border-border-strong bg-surface shrink-0" aria-hidden="true">
+                      <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+                        <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                        <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                      </svg>
+                    </div>
+                    <div class="flex flex-col gap-xs min-w-0 flex-1">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-text-primary">Checklist Row</span>
+                      <div class="w-20 h-2.5 rounded-full bg-border-hairline" aria-hidden="true"></div>
+                    </div>
+                  </div>
+                  <div class="w-20 h-6 border border-border-strong bg-surface shrink-0" aria-hidden="true">
+                    <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+                      <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                      <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                    </svg>
+                  </div>
+                </div>
+                <div class="pl-12" aria-hidden="true">
+                  <div class="w-48 h-2.5 rounded-full bg-border-hairline"></div>
+                </div>
+              </li>
+
+              <li class="py-sm flex items-center justify-between gap-sm">
+                <div class="flex items-center gap-md min-w-0 flex-1">
+                  <div class="w-9 h-9 border border-border-strong bg-surface shrink-0" aria-hidden="true">
+                    <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+                      <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                      <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                    </svg>
+                  </div>
+                  <div class="flex flex-col gap-xs min-w-0 flex-1">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-text-primary">Checklist Row</span>
+                    <div class="w-28 h-2.5 rounded-full bg-border-hairline" aria-hidden="true"></div>
+                  </div>
+                </div>
+                <div class="w-20 h-6 border border-border-strong bg-surface shrink-0" aria-hidden="true">
+                  <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+                    <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                    <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                  </svg>
+                </div>
+              </li>
+            </ul>
+          </article>
+        </section>
+
+        <!-- 4. PRIMARY BOTTOM CTA BUTTON -->
+        <div class="pt-xs">
+          <button type="button" class="w-full min-h-[52px] px-lg bg-surface-subtle text-text-primary border border-text-primary rounded-sm flex items-center justify-center">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary">Primary CTA</span>
+          </button>
+        </div>
+      </main>
+    </div>
+
+    <!-- 5. BOTTOM NAVIGATION BAR -->
+    <footer class="sticky bottom-0 z-20 bg-surface border-t border-text-primary">
+      <nav aria-label="Main navigation" class="h-[64px] px-sm flex items-center justify-around">
+        <a href="#home" aria-current="page" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-text-primary">
+          <div class="w-6 h-6 border border-text-primary bg-surface" aria-hidden="true">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+              <line x1="0" y1="0" x2="100" y2="100" stroke="#0F172A" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+              <line x1="100" y1="0" x2="0" y2="100" stroke="#0F172A" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+            </svg>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary">Home</span>
+        </a>
+        <a href="#map" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-text-primary">
+          <div class="w-6 h-6 border border-border-strong bg-surface" aria-hidden="true">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+              <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+              <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+            </svg>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary">Map</span>
+        </a>
+        <a href="#report" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-text-primary">
+          <div class="w-6 h-6 border border-border-strong bg-surface" aria-hidden="true">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+              <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+              <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+            </svg>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary">Report</span>
+        </a>
+        <a href="#learn" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-text-primary">
+          <div class="w-6 h-6 border border-border-strong bg-surface" aria-hidden="true">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+              <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+              <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+            </svg>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary">Learn</span>
+        </a>
+        <a href="#profile" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-text-primary">
+          <div class="w-6 h-6 border border-border-strong bg-surface" aria-hidden="true">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+              <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+              <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+            </svg>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary">Profile</span>
+        </a>
+      </nav>
+      <div class="h-[20px] flex items-center justify-center" aria-hidden="true">
+        <div class="w-32 h-1 rounded-full bg-text-primary"></div>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>

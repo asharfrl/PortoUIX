@@ -1,0 +1,818 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Labs &amp; Verified Faculty Directory — Faculty of Psychology UM</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F7F9FC',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'surface-hover': '#F8FAFC',
+        'border-default': '#E5EAF1',
+        'border-strong': '#CBD5E1',
+        'primary': '#1B3B82',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#152E66',
+        'primary-soft': '#EDF2FE',
+        'on-primary-soft': '#1B3B82',
+        'on-primary-muted': '#BFDBFE',
+        'secondary': '#0F766E',
+        'on-secondary': '#FFFFFF',
+        'mint-bg': '#CCFBF1',
+        'on-mint-bg': '#0F766E',
+        'mint-live-bg': '#F0FDFA',
+        'mint-seat': '#92F0DC',
+        'on-mint-seat': '#003733',
+        'live-dot': '#10B981',
+        'urgent': '#FACC15',
+        'on-urgent': '#1B3B82',
+        'deadline': '#FEF08A',
+        'on-deadline': '#854D0E',
+        'reserved': '#FFF7ED',
+        'on-reserved': '#C2410C',
+        'reserved-stroke': '#C2410C',
+        'offline': '#E2E8F0',
+        'on-offline': '#475569',
+        'text-primary': '#0F172A',
+        'text-secondary': '#475569',
+        'text-muted': '#64748B',
+      },
+      borderRadius: {
+        'xs': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'base': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '40px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'eyebrow': ['"Inter"', 'sans-serif'],
+        'micro': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-metric': ['36px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-metric-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '26px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '600' }],
+        'eyebrow': ['11px', { lineHeight: '14px', letterSpacing: '0.08em', fontWeight: '600' }],
+        'micro': ['10px', { lineHeight: '13px', letterSpacing: '0.02em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .seat-offline-hatch {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 3px,
+        #CBD5E1 3px,
+        #CBD5E1 4px
+      );
+    }
+  </style>
+</head>
+<body class="bg-canvas text-text-primary font-body antialiased selection:bg-primary-soft selection:text-primary">
+  <div class="min-h-[1024px] flex flex-col bg-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. TOP NAVIGATION BAR (Identical 64px header) -->
+    <header class="h-16 bg-surface border-b border-border-default px-base xl:px-2xl flex items-center justify-between gap-sm sticky top-0 z-30">
+      <!-- Left: Brand + Nav -->
+      <div class="flex items-center gap-md xl:gap-xl min-w-0">
+        <!-- Brand Mark -->
+        <a href="../academic-portal-dashboard/AcademicPortalDashboard.html" class="flex items-center gap-sm xl:gap-md shrink-0 group">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v18"></path>
+              <path d="M5 7c0 5 3.5 8 7 8s7-3 7-8"></path>
+              <path d="M9 21h6"></path>
+              <path d="M4 7h2"></path>
+              <path d="M18 7h2"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary leading-tight whitespace-nowrap">Faculty of Psychology</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted leading-tight whitespace-nowrap">Academic Portal &amp; E-Mading · UM</span>
+          </div>
+        </a>
+
+        <!-- Center-Left Nav Links (5 items) -->
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-xs shrink-0">
+          <a href="../academic-portal-dashboard/AcademicPortalDashboard.html" class="px-sm xl:px-md py-sm rounded text-text-secondary hover:bg-surface-hover hover:text-text-primary font-label text-label-md xl:text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="#schedule" class="px-sm xl:px-md py-sm rounded text-text-secondary hover:bg-surface-hover hover:text-text-primary font-label text-label-md xl:text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Schedule</span>
+          </a>
+          <a href="#e-mading" class="inline-flex items-center gap-xs xl:gap-sm px-sm xl:px-md py-sm rounded text-text-secondary hover:bg-surface-hover hover:text-text-primary font-label text-label-md xl:text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">E-Mading</span>
+            <span data-design-text-token="label-sm" class="px-sm py-0.5 rounded-full bg-mint-bg text-on-mint-bg font-label text-label-sm tabular-nums">12</span>
+          </a>
+          <a href="#labs-directory" class="px-sm xl:px-md py-sm rounded bg-primary-soft text-primary font-label text-label-md xl:text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Labs &amp; Directory</span>
+          </a>
+          <a href="#map-guide" class="px-sm xl:px-md py-sm rounded text-text-secondary hover:bg-surface-hover hover:text-text-primary font-label text-label-md xl:text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Map &amp; Guide</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Right Utilities -->
+      <div class="flex items-center gap-sm xl:gap-md shrink-0">
+        <!-- Global Search Bar -->
+        <div class="hidden md:flex items-center justify-between gap-xs w-44 xl:w-56 h-9 px-sm xl:px-md rounded bg-surface-subtle border border-border-default focus-within:border-primary focus-within:bg-surface transition-colors duration-state-change">
+          <div class="flex items-center gap-xs xl:gap-sm flex-1 min-w-0">
+            <span class="material-symbols-outlined text-text-muted text-title-md shrink-0" aria-hidden="true">search</span>
+            <input id="global-search" type="text" placeholder="Search courses, lecturers" aria-label="Search courses, lecturers" class="w-full bg-transparent border-0 p-0 font-body text-body-sm text-text-primary placeholder:text-text-muted focus:ring-0">
+          </div>
+          <kbd data-design-text-token="micro" class="px-1 py-0.5 rounded-xs bg-surface border border-border-default font-micro text-micro text-text-muted shrink-0">⌘K</kbd>
+        </div>
+
+        <!-- Deadlines Pill -->
+        <a href="#deadlines" class="hidden sm:inline-flex items-center gap-xs h-9 px-md rounded-full bg-deadline text-on-deadline hover:opacity-90 transition-opacity duration-state-change shrink-0 whitespace-nowrap">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">3 deadlines this week</span>
+        </a>
+
+        <!-- Notification Bell -->
+        <button type="button" aria-label="Notifications (4 unread)" class="relative w-9 h-9 rounded bg-surface border border-border-default flex items-center justify-center text-text-secondary hover:bg-surface-hover hover:border-border-strong hover:text-text-primary transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">notifications</span>
+          <span data-design-text-token="micro" class="absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-full bg-secondary text-on-secondary font-micro text-micro flex items-center justify-center tabular-nums border border-surface">4</span>
+        </button>
+
+        <!-- User Avatar -->
+        <button type="button" aria-label="Student profile AR" class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md hover:bg-primary-hover transition-colors duration-state-change shrink-0">
+          <span data-design-text-token="label-md">AR</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT SHELL -->
+    <main class="w-full max-w-screen-2xl mx-auto px-base xl:px-2xl py-lg flex flex-col gap-lg">
+
+      <!-- 2. COMPACT STATUS SUB-BAR (56px min-height, 1px border, white card) -->
+      <section aria-label="Workspace status and controls" class="w-full min-h-14 bg-surface border border-border-default rounded-md px-lg py-sm flex flex-col lg:flex-row lg:items-center justify-between gap-sm">
+        <!-- Left: Breadcrumb & Context Title + 2 live metadata pills -->
+        <div class="flex flex-wrap items-center gap-md">
+          <div class="flex items-center gap-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Portal</span>
+            <span class="material-symbols-outlined text-text-muted text-body-md" aria-hidden="true">chevron_right</span>
+            <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary">Labs &amp; Verified Faculty Directory</h1>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-sm">
+            <span class="inline-flex items-center gap-1 px-md py-1 rounded-full bg-mint-live-bg border border-mint-bg text-secondary">
+              <span class="w-2 h-2 rounded-full bg-live-dot"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">Live PC Telemetry · Updated 10:42</span>
+            </span>
+            <span class="inline-flex items-center gap-1 px-md py-1 rounded-full bg-primary-soft text-primary">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">verified</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">Directory Audited · Dec 2026</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Right: Quick filter toggle & secondary outline button -->
+        <div class="flex flex-wrap items-center gap-md shrink-0">
+          <button id="available-labs-toggle" type="button" role="switch" aria-checked="false" class="inline-flex items-center gap-sm px-md py-1 rounded-full bg-surface border border-border-default hover:border-border-strong text-text-secondary transition-colors duration-state-change">
+            <span id="toggle-track" class="w-7 h-4 rounded-full bg-border-strong p-0.5 flex items-center transition-colors duration-state-change">
+              <span id="toggle-thumb" class="w-3 h-3 rounded-full bg-surface transition-transform duration-state-change"></span>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Show available labs only</span>
+          </button>
+
+          <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-xs h-9 px-md rounded bg-surface border border-border-default text-text-primary hover:bg-surface-hover hover:border-border-strong transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-text-secondary" aria-hidden="true">flag</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Report PC / profile issue</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. MAIN 2-COLUMN WORKSPACE GRID (1.15fr left / 1fr right, 20px gap) -->
+      <div class="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-lg items-stretch">
+
+        <!-- LEFT PANEL CARD: 01 · REAL-TIME COMPUTER LAB & RESEARCH CONFLICT MONITOR -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border-default rounded-lg p-lg flex flex-col gap-md">
+          <!-- Header -->
+          <div class="flex items-start justify-between gap-sm">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-secondary">01 · REAL-TIME COMPUTER LAB &amp; RESEARCH CONFLICT MONITOR</span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">Computer Lab Readiness</h2>
+            </div>
+            <span class="inline-flex items-center gap-1 px-md py-1 rounded-full bg-mint-live-bg border border-mint-bg text-secondary shrink-0">
+              <span class="w-2 h-2 rounded-full bg-live-dot"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">Live · 10:42</span>
+            </span>
+          </div>
+
+          <!-- Segmented Lab Switcher Tabs -->
+          <div id="lab-switcher-tabs" class="grid grid-cols-3 p-1 rounded bg-surface-subtle border border-border-default gap-1" role="tablist" aria-label="Computer labs">
+            <button type="button" role="tab" aria-selected="false" data-lab="B-101" class="lab-switch-btn py-1 px-sm rounded font-label text-label-md text-text-secondary hover:text-text-primary transition-colors duration-state-change tabular-nums">Lab B-101 · 32 free</button>
+            <button type="button" role="tab" aria-selected="true" data-lab="B-204" class="lab-switch-btn py-1 px-sm rounded bg-surface text-text-primary font-label text-label-md border border-border-default transition-colors duration-state-change tabular-nums">Lab B-204 · 20 free</button>
+            <button type="button" role="tab" aria-selected="false" data-lab="B-305" class="lab-switch-btn py-1 px-sm rounded font-label text-label-md text-text-secondary hover:text-text-primary transition-colors duration-state-change tabular-nums">Lab B-305 · Research Lock</button>
+          </div>
+
+          <!-- Summary KPI Strip (4 compact metric boxes) -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-sm">
+            <div class="p-md rounded bg-mint-live-bg border border-mint-bg flex flex-col gap-xs">
+              <span id="kpi-free" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-secondary tabular-nums leading-none">20</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Free PCs</span>
+            </div>
+            <div class="p-md rounded bg-primary-soft border border-border-default flex flex-col gap-xs">
+              <span id="kpi-inuse" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary tabular-nums leading-none">15</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">In Class Use</span>
+            </div>
+            <div class="p-md rounded bg-reserved border border-reserved-stroke flex flex-col gap-xs">
+              <span id="kpi-reserved" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-reserved tabular-nums leading-none">3</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-reserved">Research Reserved</span>
+            </div>
+            <div class="p-md rounded bg-offline seat-offline-hatch border border-border-strong flex flex-col gap-xs">
+              <span id="kpi-offline" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-offline tabular-nums leading-none">2</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-offline">Offline / Repair</span>
+            </div>
+          </div>
+
+          <!-- Interactive 40-PC Floor Grid + Floating Inspection Callout -->
+          <div class="flex flex-col gap-sm">
+            <div class="w-full py-1 rounded-xs bg-surface-subtle text-center">
+              <span data-design-text-token="micro" class="font-micro text-micro uppercase tracking-wider text-text-secondary">INSTRUCTOR DESK · FRONT SCREEN</span>
+            </div>
+
+            <!-- 40-PC Grid (Two 4x5 blocks) -->
+            <div class="relative">
+              <div id="lab-floor-grid" class="grid grid-cols-2 gap-base items-start">
+                <div id="floor-block-left" class="grid grid-cols-4 gap-1"></div>
+                <div id="floor-block-right" class="grid grid-cols-4 gap-1"></div>
+              </div>
+            </div>
+
+            <!-- Anchored Inspection Card (PC #21) -->
+            <div id="pc-inspector" class="p-md rounded bg-reserved border border-reserved-stroke flex items-center justify-between gap-md">
+              <div class="flex items-center gap-sm min-w-0">
+                <span class="material-symbols-outlined text-on-reserved text-headline-sm shrink-0" aria-hidden="true">science</span>
+                <p id="pc-inspector-text" data-design-text-token="label-md" class="font-label text-label-md text-on-reserved tabular-nums">
+                  PC-21 · Reserved for Thesis Research | 10:00–13:00 · SPSS 29 &amp; Jamovi · Do not overwrite
+                </p>
+              </div>
+              <span data-design-text-token="micro" class="px-sm py-0.5 rounded-xs bg-surface border border-reserved-stroke text-on-reserved font-micro text-micro uppercase shrink-0">Conflict Lock</span>
+            </div>
+          </div>
+
+          <!-- TODAY'S LAB SCHEDULE & RESEARCH SLOTS -->
+          <div class="flex flex-col gap-xs pt-sm border-t border-border-default mt-auto">
+            <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-text-muted">TODAY&#39;S LAB SCHEDULE &amp; RESEARCH SLOTS</span>
+            <div class="divide-y divide-border-default">
+              <!-- Row 1 -->
+              <div class="py-2 flex items-center justify-between gap-sm">
+                <div class="flex items-baseline gap-md min-w-0">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted tabular-nums shrink-0">08:00–09:40</span>
+                  <div class="flex items-baseline gap-sm flex-wrap min-w-0">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary">Psychometrics Practicum (Class A)</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">· B. Prasetyo</span>
+                  </div>
+                </div>
+                <span data-design-text-token="label-sm" class="px-sm py-0.5 rounded-xs bg-surface-subtle text-text-secondary font-label text-label-sm shrink-0">Finished</span>
+              </div>
+
+              <!-- Row 2 -->
+              <div class="py-2 flex items-center justify-between gap-sm">
+                <div class="flex items-baseline gap-md min-w-0">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary tabular-nums shrink-0">10:20–12:00</span>
+                  <div class="flex items-baseline gap-sm flex-wrap min-w-0">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary">Statistics II — 15 Seats Active</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">· R. Wulandari</span>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1 px-sm py-0.5 rounded-xs bg-mint-live-bg border border-secondary text-secondary font-label text-label-sm shrink-0">
+                  <span class="w-2 h-2 rounded-full bg-live-dot"></span>
+                  <span data-design-text-token="label-sm">In session</span>
+                </span>
+              </div>
+
+              <!-- Row 3 -->
+              <div class="py-2 flex items-center justify-between gap-sm">
+                <div class="flex items-baseline gap-md min-w-0">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-primary tabular-nums shrink-0">13:00–14:40</span>
+                  <div class="flex items-baseline gap-sm flex-wrap min-w-0">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary">Developmental Research Data Entry (Conflict Protected)</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">· Thesis Group 4</span>
+                  </div>
+                </div>
+                <span data-design-text-token="label-sm" class="px-sm py-0.5 rounded-xs bg-reserved border border-reserved-stroke text-on-reserved font-label text-label-sm shrink-0">Research Reserved</span>
+              </div>
+
+              <!-- Row 4 -->
+              <div class="py-2 flex items-center justify-between gap-sm">
+                <div class="flex items-baseline gap-md min-w-0">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted tabular-nums shrink-0">15:00–16:40</span>
+                  <div class="flex items-baseline gap-sm flex-wrap min-w-0">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary">Open Practicum Access (38 PCs Ready)</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">· Lab Assistant on duty</span>
+                  </div>
+                </div>
+                <span data-design-text-token="label-sm" class="px-sm py-0.5 rounded-xs bg-surface border border-primary text-primary font-label text-label-sm shrink-0">Upcoming</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- RIGHT PANEL CARD: 02 · VERIFIED FACULTY DIRECTORY -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-border-default rounded-lg p-lg flex flex-col justify-between gap-md">
+          <div class="flex flex-col gap-md">
+            <!-- Header -->
+            <div class="flex flex-wrap items-start justify-between gap-sm">
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-secondary">02 · VERIFIED FACULTY DIRECTORY</span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">Faculty Directory</h2>
+              </div>
+              <span class="inline-flex items-center gap-1 px-md py-1 rounded-full bg-mint-live-bg border border-mint-bg text-secondary shrink-0">
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">verified_user</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">Photo &amp; Roster Verified · 15 Dec 2026</span>
+              </span>
+            </div>
+
+            <!-- Inline Search Input -->
+            <div class="flex items-center gap-sm h-9 px-md rounded bg-surface-subtle border border-border-default focus-within:border-primary focus-within:bg-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-text-muted text-title-md shrink-0" aria-hidden="true">search</span>
+              <input id="dir-search" type="text" placeholder="Filter by lecturer name, expertise, or room..." aria-label="Filter by lecturer name, expertise, or room" class="w-full bg-transparent border-0 p-0 font-body text-body-sm text-text-primary placeholder:text-text-muted focus:ring-0">
+            </div>
+
+            <!-- Sub-discipline Filter Pills -->
+            <div id="dir-filters" class="flex flex-wrap items-center gap-xs" role="group" aria-label="Filter directory by sub-discipline">
+              <button type="button" data-dept="All" aria-pressed="true" class="dir-filter-btn px-md py-1 rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change">All</button>
+              <button type="button" data-dept="Clinical" aria-pressed="false" class="dir-filter-btn px-md py-1 rounded-full bg-surface border border-border-default text-text-secondary hover:bg-surface-hover hover:border-border-strong font-label text-label-sm transition-colors duration-state-change">Clinical</button>
+              <button type="button" data-dept="Developmental" aria-pressed="false" class="dir-filter-btn px-md py-1 rounded-full bg-surface border border-border-default text-text-secondary hover:bg-surface-hover hover:border-border-strong font-label text-label-sm transition-colors duration-state-change">Developmental</button>
+              <button type="button" data-dept="Educational" aria-pressed="false" class="dir-filter-btn px-md py-1 rounded-full bg-surface border border-border-default text-text-secondary hover:bg-surface-hover hover:border-border-strong font-label text-label-sm transition-colors duration-state-change">Educational</button>
+              <button type="button" data-dept="Industrial" aria-pressed="false" class="dir-filter-btn px-md py-1 rounded-full bg-surface border border-border-default text-text-secondary hover:bg-surface-hover hover:border-border-strong font-label text-label-sm transition-colors duration-state-change">Industrial</button>
+              <button type="button" data-dept="Social" aria-pressed="false" class="dir-filter-btn px-md py-1 rounded-full bg-surface border border-border-default text-text-secondary hover:bg-surface-hover hover:border-border-strong font-label text-label-sm transition-colors duration-state-change">Social</button>
+            </div>
+
+            <!-- High-Density Verified Lecturer List (6 expanded rows) -->
+            <div id="dir-list" class="divide-y divide-border-default">
+              <!-- Row 1 -->
+              <div data-dept="Clinical" data-search="ratna wulandari professor clinical b 4.02" class="dir-row py-md flex items-center justify-between gap-md hover:bg-surface-hover px-xs rounded transition-colors duration-state-change">
+                <div class="flex items-start gap-md min-w-0">
+                  <div class="relative w-10 h-10 rounded bg-primary-soft text-primary flex items-center justify-center font-label text-label-md shrink-0">
+                    RW
+                    <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-secondary text-on-secondary flex items-center justify-center border border-surface" title="Verified">
+                      <span class="material-symbols-outlined text-micro" aria-hidden="true">check</span>
+                    </span>
+                  </div>
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <div class="flex flex-wrap items-center gap-xs">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary leading-tight">Dr. Ratna Wulandari, M.Psi.</span>
+                      <span data-design-text-token="micro" class="px-1 py-0.5 rounded-xs bg-primary-soft text-primary font-micro text-micro leading-none">Updated Dec 2026</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-xs">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Professor</span>
+                      <span data-design-text-token="label-sm" class="px-sm py-0.5 rounded-xs bg-surface-subtle text-text-secondary font-label text-label-sm">Clinical</span>
+                    </div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary tabular-nums">Consult: Tue &amp; Thu, 13:00–15:00</span>
+                  </div>
+                </div>
+                <div class="flex flex-col items-end gap-xs shrink-0">
+                  <div class="flex items-center gap-sm">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary tabular-nums">Room B 4.02</span>
+                    <span class="inline-flex items-center gap-1 text-secondary">
+                      <span class="w-2 h-2 rounded-full bg-live-dot"></span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">In office</span>
+                    </span>
+                  </div>
+                  <button type="button" class="px-sm py-1 rounded text-primary hover:bg-primary-soft font-label text-label-sm transition-colors duration-state-change">View Profile</button>
+                </div>
+              </div>
+
+              <!-- Row 2 -->
+              <div data-dept="Industrial" data-search="bagas prasetyo assoc professor industrial b 3.15" class="dir-row py-md flex items-center justify-between gap-md hover:bg-surface-hover px-xs rounded transition-colors duration-state-change">
+                <div class="flex items-start gap-md min-w-0">
+                  <div class="relative w-10 h-10 rounded bg-mint-bg text-on-mint-bg flex items-center justify-center font-label text-label-md shrink-0">
+                    BP
+                    <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-secondary text-on-secondary flex items-center justify-center border border-surface" title="Verified">
+                      <span class="material-symbols-outlined text-micro" aria-hidden="true">check</span>
+                    </span>
+                  </div>
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <div class="flex flex-wrap items-center gap-xs">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary leading-tight">Bagas Prasetyo, M.Psi.</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-xs">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Assoc. Professor</span>
+                      <span data-design-text-token="label-sm" class="px-sm py-0.5 rounded-xs bg-surface-subtle text-text-secondary font-label text-label-sm">Industrial</span>
+                    </div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary tabular-nums">Consult: Mon &amp; Wed, 14:00–16:00</span>
+                  </div>
+                </div>
+                <div class="flex flex-col items-end gap-xs shrink-0">
+                  <div class="flex items-center gap-sm">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary tabular-nums">Room B 3.15</span>
+                    <span class="inline-flex items-center gap-1 text-primary">
+                      <span class="w-2 h-2 rounded-full bg-primary"></span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">In class</span>
+                    </span>
+                  </div>
+                  <button type="button" class="px-sm py-1 rounded text-primary hover:bg-primary-soft font-label text-label-sm transition-colors duration-state-change">View Profile</button>
+                </div>
+              </div>
+
+              <!-- Row 3 -->
+              <div data-dept="Developmental" data-search="anindya kusuma lecturer developmental b 3.08" class="dir-row py-md flex items-center justify-between gap-md hover:bg-surface-hover px-xs rounded transition-colors duration-state-change">
+                <div class="flex items-start gap-md min-w-0">
+                  <div class="relative w-10 h-10 rounded bg-primary-soft text-primary flex items-center justify-center font-label text-label-md shrink-0">
+                    AK
+                    <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-secondary text-on-secondary flex items-center justify-center border border-surface" title="Verified">
+                      <span class="material-symbols-outlined text-micro" aria-hidden="true">check</span>
+                    </span>
+                  </div>
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <div class="flex flex-wrap items-center gap-xs">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary leading-tight">Anindya Kusuma, M.Psi.</span>
+                      <span data-design-text-token="micro" class="px-1 py-0.5 rounded-xs bg-mint-bg text-on-mint-bg font-micro text-micro leading-none">New Lecturer</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-xs">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Lecturer</span>
+                      <span data-design-text-token="label-sm" class="px-sm py-0.5 rounded-xs bg-surface-subtle text-text-secondary font-label text-label-sm">Developmental</span>
+                    </div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary tabular-nums">Consult: Tue &amp; Fri, 10:00–12:00</span>
+                  </div>
+                </div>
+                <div class="flex flex-col items-end gap-xs shrink-0">
+                  <div class="flex items-center gap-sm">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary tabular-nums">Room B 3.08</span>
+                    <span class="inline-flex items-center gap-1 text-secondary">
+                      <span class="w-2 h-2 rounded-full bg-live-dot"></span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">In office</span>
+                    </span>
+                  </div>
+                  <button type="button" class="px-sm py-1 rounded text-primary hover:bg-primary-soft font-label text-label-sm transition-colors duration-state-change">View Profile</button>
+                </div>
+              </div>
+
+              <!-- Row 4 -->
+              <div data-dept="Social" data-search="fajar nugroho senior lecturer social b 4.11" class="dir-row py-md flex items-center justify-between gap-md hover:bg-surface-hover px-xs rounded transition-colors duration-state-change">
+                <div class="flex items-start gap-md min-w-0">
+                  <div class="relative w-10 h-10 rounded bg-mint-bg text-on-mint-bg flex items-center justify-center font-label text-label-md shrink-0">
+                    FN
+                    <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-secondary text-on-secondary flex items-center justify-center border border-surface" title="Verified">
+                      <span class="material-symbols-outlined text-micro" aria-hidden="true">check</span>
+                    </span>
+                  </div>
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <div class="flex flex-wrap items-center gap-xs">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary leading-tight">Fajar Nugroho, M.Psi.</span>
+                      <span data-design-text-token="micro" class="px-1 py-0.5 rounded-xs bg-primary-soft text-primary font-micro text-micro leading-none">Updated Dec 2026</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-xs">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Senior Lecturer</span>
+                      <span data-design-text-token="label-sm" class="px-sm py-0.5 rounded-xs bg-surface-subtle text-text-secondary font-label text-label-sm">Social</span>
+                    </div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary tabular-nums">Consult: Wed &amp; Thu, 09:00–11:00</span>
+                  </div>
+                </div>
+                <div class="flex flex-col items-end gap-xs shrink-0">
+                  <div class="flex items-center gap-sm">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary tabular-nums">Room B 4.11</span>
+                    <span class="inline-flex items-center gap-1 text-text-muted">
+                      <span class="w-2 h-2 rounded-full bg-border-strong"></span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Away</span>
+                    </span>
+                  </div>
+                  <button type="button" class="px-sm py-1 rounded text-primary hover:bg-primary-soft font-label text-label-sm transition-colors duration-state-change">View Profile</button>
+                </div>
+              </div>
+
+              <!-- Row 5 -->
+              <div data-dept="Educational" data-search="maya sari dewi lecturer educational b 2.20" class="dir-row py-md flex items-center justify-between gap-md hover:bg-surface-hover px-xs rounded transition-colors duration-state-change">
+                <div class="flex items-start gap-md min-w-0">
+                  <div class="relative w-10 h-10 rounded bg-primary-soft text-primary flex items-center justify-center font-label text-label-md shrink-0">
+                    MD
+                    <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-secondary text-on-secondary flex items-center justify-center border border-surface" title="Verified">
+                      <span class="material-symbols-outlined text-micro" aria-hidden="true">check</span>
+                    </span>
+                  </div>
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <div class="flex flex-wrap items-center gap-xs">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary leading-tight">Maya Sari Dewi, M.Psi.</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-xs">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Lecturer</span>
+                      <span data-design-text-token="label-sm" class="px-sm py-0.5 rounded-xs bg-surface-subtle text-text-secondary font-label text-label-sm">Educational</span>
+                    </div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary tabular-nums">Consult: Mon &amp; Thu, 13:00–15:00</span>
+                  </div>
+                </div>
+                <div class="flex flex-col items-end gap-xs shrink-0">
+                  <div class="flex items-center gap-sm">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary tabular-nums">Room B 2.20</span>
+                    <span class="inline-flex items-center gap-1 text-secondary">
+                      <span class="w-2 h-2 rounded-full bg-live-dot"></span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">In office</span>
+                    </span>
+                  </div>
+                  <button type="button" class="px-sm py-1 rounded text-primary hover:bg-primary-soft font-label text-label-sm transition-colors duration-state-change">View Profile</button>
+                </div>
+              </div>
+
+              <!-- Row 6 -->
+              <div data-dept="Clinical" data-search="nadia putri ramadhani lecturer clinical b 4.09" class="dir-row py-md flex items-center justify-between gap-md hover:bg-surface-hover px-xs rounded transition-colors duration-state-change">
+                <div class="flex items-start gap-md min-w-0">
+                  <div class="relative w-10 h-10 rounded bg-mint-bg text-on-mint-bg flex items-center justify-center font-label text-label-md shrink-0">
+                    NP
+                    <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-secondary text-on-secondary flex items-center justify-center border border-surface" title="Verified">
+                      <span class="material-symbols-outlined text-micro" aria-hidden="true">check</span>
+                    </span>
+                  </div>
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <div class="flex flex-wrap items-center gap-xs">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary leading-tight">Nadia Putri Ramadhani, M.Psi.</span>
+                      <span data-design-text-token="micro" class="px-1 py-0.5 rounded-xs bg-mint-bg text-on-mint-bg font-micro text-micro leading-none">New Lecturer</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-xs">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Lecturer</span>
+                      <span data-design-text-token="label-sm" class="px-sm py-0.5 rounded-xs bg-surface-subtle text-text-secondary font-label text-label-sm">Clinical</span>
+                    </div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary tabular-nums">Consult: Wed &amp; Fri, 10:00–12:00</span>
+                  </div>
+                </div>
+                <div class="flex flex-col items-end gap-xs shrink-0">
+                  <div class="flex items-center gap-sm">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary tabular-nums">Room B 4.09</span>
+                    <span class="inline-flex items-center gap-1 text-secondary">
+                      <span class="w-2 h-2 rounded-full bg-live-dot"></span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">In office</span>
+                    </span>
+                  </div>
+                  <button type="button" class="px-sm py-1 rounded text-primary hover:bg-primary-soft font-label text-label-sm transition-colors duration-state-change">View Profile</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Pagination Bar -->
+          <footer class="pt-md border-t border-border-default flex flex-wrap items-center justify-between gap-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted tabular-nums">Showing 1–6 of 34 verified faculty members</span>
+            <div class="flex items-center gap-xs">
+              <button type="button" aria-label="Previous page" class="w-8 h-8 rounded bg-surface border border-border-default flex items-center justify-center text-text-secondary hover:bg-surface-hover hover:border-border-strong transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+              </button>
+              <button type="button" aria-current="page" class="w-8 h-8 rounded bg-primary text-on-primary font-label text-label-md tabular-nums">1</button>
+              <button type="button" class="w-8 h-8 rounded bg-surface border border-border-default text-text-secondary hover:bg-surface-hover hover:border-border-strong font-label text-label-md tabular-nums">2</button>
+              <button type="button" class="w-8 h-8 rounded bg-surface border border-border-default text-text-secondary hover:bg-surface-hover hover:border-border-strong font-label text-label-md tabular-nums">3</button>
+              <button type="button" aria-label="Next page" class="w-8 h-8 rounded bg-surface border border-border-default flex items-center justify-center text-text-secondary hover:bg-surface-hover hover:border-border-strong transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+          </footer>
+        </article>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Lab Data & 40-PC Floor Grid
+      var labData = {
+        "B-101": {
+          free: 32,
+          inUse: 6,
+          reserved: 1,
+          offline: 1,
+          inUseSeats: [1, 2, 5, 9, 13, 14],
+          reservedSeats: [8],
+          offlineSeats: [30],
+          reservedNote: "PC-8 · Reserved for Thesis Research | 09:00–12:00 · SPSS 29 · Do not overwrite"
+        },
+        "B-204": {
+          free: 20,
+          inUse: 15,
+          reserved: 3,
+          offline: 2,
+          inUseSeats: [1, 2, 3, 6, 9, 12, 13, 18, 22, 25, 26, 31, 32, 35, 40],
+          reservedSeats: [7, 21, 39],
+          offlineSeats: [16, 30],
+          reservedNote: "PC-21 · Reserved for Thesis Research | 10:00–13:00 · SPSS 29 & Jamovi · Do not overwrite"
+        },
+        "B-305": {
+          free: 8,
+          inUse: 12,
+          reserved: 18,
+          offline: 2,
+          inUseSeats: [1, 2, 3, 4, 5, 6, 9, 10, 11, 13, 14, 17],
+          reservedSeats: [7, 8, 12, 15, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 31, 32],
+          offlineSeats: [16, 30],
+          reservedNote: "Lab B-305 · Research Lock Active | 10:00–14:00 · Thesis Cohort Data Collection"
+        }
+      };
+
+      var inspectorText = document.getElementById("pc-inspector-text");
+
+      function renderFloorGrid(roomKey) {
+        var data = labData[roomKey];
+        if (!data) return;
+
+        document.getElementById("kpi-free").textContent = String(data.free);
+        document.getElementById("kpi-inuse").textContent = String(data.inUse);
+        document.getElementById("kpi-reserved").textContent = String(data.reserved);
+        document.getElementById("kpi-offline").textContent = String(data.offline);
+        if (inspectorText) {
+          inspectorText.textContent = data.reservedNote;
+        }
+
+        var leftEl = document.getElementById("floor-block-left");
+        var rightEl = document.getElementById("floor-block-right");
+        leftEl.innerHTML = "";
+        rightEl.innerHTML = "";
+
+        for (var row = 0; row < 5; row++) {
+          for (var col = 0; col < 8; col++) {
+            var seatNum = row * 8 + col + 1;
+            var btn = document.createElement("button");
+            btn.type = "button";
+
+            var baseCls = "relative h-8 rounded-xs font-label text-label-sm tabular-nums flex items-center justify-center transition-colors duration-state-change ";
+            if (data.inUseSeats.indexOf(seatNum) !== -1) {
+              btn.className = baseCls + "bg-primary text-on-primary";
+              btn.textContent = String(seatNum);
+              btn.title = "PC-" + seatNum + " · In Class Use";
+              (function (n) {
+                btn.addEventListener("click", function () {
+                  inspectorText.textContent = "PC-" + n + " · Active Class Session | Statistics II · 10:20–12:00";
+                });
+              })(seatNum);
+            } else if (data.reservedSeats.indexOf(seatNum) !== -1) {
+              btn.className = baseCls + "bg-surface border-[1.5px] border-reserved-stroke text-on-reserved";
+              btn.textContent = String(seatNum);
+              btn.title = "PC-" + seatNum + " · Reserved for Thesis Research";
+              (function (n) {
+                btn.addEventListener("click", function () {
+                  inspectorText.textContent = "PC-" + n + " · Reserved for Thesis Research | 10:00–13:00 · SPSS 29 & Jamovi · Do not overwrite";
+                });
+              })(seatNum);
+            } else if (data.offlineSeats.indexOf(seatNum) !== -1) {
+              btn.className = baseCls + "bg-offline seat-offline-hatch text-on-offline border border-border-strong cursor-not-allowed";
+              btn.innerHTML = "<span>" + seatNum + "</span><span class='absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-reserved-stroke' aria-hidden='true'></span>";
+              btn.title = "PC-" + seatNum + " · Offline / Hardware Maintenance";
+            } else {
+              btn.className = baseCls + "bg-mint-seat text-on-mint-seat hover:opacity-85";
+              btn.textContent = String(seatNum);
+              btn.title = "PC-" + seatNum + " · Free · SPSS 29 & Jamovi ready";
+              (function (n) {
+                btn.addEventListener("click", function () {
+                  inspectorText.textContent = "PC-" + n + " · Free & Ready | SPSS 29, Jamovi, JASP installed";
+                });
+              })(seatNum);
+            }
+
+            if (col < 4) {
+              leftEl.appendChild(btn);
+            } else {
+              rightEl.appendChild(btn);
+            }
+          }
+        }
+      }
+
+      renderFloorGrid("B-204");
+
+      // Lab Switcher Tabs
+      var labSwitchBtns = document.querySelectorAll(".lab-switch-btn");
+      labSwitchBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          labSwitchBtns.forEach(function (b) {
+            b.setAttribute("aria-selected", "false");
+            b.className = "lab-switch-btn py-1 px-sm rounded font-label text-label-md text-text-secondary hover:text-text-primary transition-colors duration-state-change tabular-nums";
+          });
+          btn.setAttribute("aria-selected", "true");
+          btn.className = "lab-switch-btn py-1 px-sm rounded bg-surface text-text-primary font-label text-label-md border border-border-default transition-colors duration-state-change tabular-nums";
+          renderFloorGrid(btn.getAttribute("data-lab"));
+        });
+      });
+
+      // Available Labs Only Toggle
+      var availToggle = document.getElementById("available-labs-toggle");
+      var toggleTrack = document.getElementById("toggle-track");
+      var toggleThumb = document.getElementById("toggle-thumb");
+      if (availToggle) {
+        availToggle.addEventListener("click", function () {
+          var isChecked = availToggle.getAttribute("aria-checked") === "true";
+          availToggle.setAttribute("aria-checked", String(!isChecked));
+          if (!isChecked) {
+            toggleTrack.classList.remove("bg-border-strong");
+            toggleTrack.classList.add("bg-secondary");
+            toggleThumb.classList.add("translate-x-3");
+            var b305 = document.querySelector('[data-lab="B-305"]');
+            if (b305) b305.classList.add("opacity-40");
+          } else {
+            toggleTrack.classList.add("bg-border-strong");
+            toggleTrack.classList.remove("bg-secondary");
+            toggleThumb.classList.remove("translate-x-3");
+            var b305 = document.querySelector('[data-lab="B-305"]');
+            if (b305) b305.classList.remove("opacity-40");
+          }
+        });
+      }
+
+      // Directory Filter + Search
+      var activeDept = "All";
+      var dirFilterBtns = document.querySelectorAll(".dir-filter-btn");
+      var dirSearch = document.getElementById("dir-search");
+      var dirRows = document.querySelectorAll(".dir-row");
+
+      function applyDirFilter() {
+        var q = dirSearch ? dirSearch.value.trim().toLowerCase() : "";
+        dirRows.forEach(function (row) {
+          var deptMatch = activeDept === "All" || row.getAttribute("data-dept") === activeDept;
+          var searchText = (row.getAttribute("data-search") || "").toLowerCase();
+          var textMatch = !q || searchText.indexOf(q) !== -1;
+          row.hidden = !(deptMatch && textMatch);
+        });
+      }
+
+      dirFilterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeDept = btn.getAttribute("data-dept");
+          dirFilterBtns.forEach(function (b) {
+            b.setAttribute("aria-pressed", "false");
+            b.className = "dir-filter-btn px-md py-1 rounded-full bg-surface border border-border-default text-text-secondary hover:bg-surface-hover hover:border-border-strong font-label text-label-sm transition-colors duration-state-change";
+          });
+          btn.setAttribute("aria-pressed", "true");
+          btn.className = "dir-filter-btn px-md py-1 rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change";
+          applyDirFilter();
+        });
+      });
+
+      if (dirSearch) {
+        dirSearch.addEventListener("input", applyDirFilter);
+      }
+
+      // Cmd/Ctrl+K Search Focus
+      document.addEventListener("keydown", function (e) {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          var input = document.getElementById("global-search");
+          if (input) input.focus();
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wireframe — Blackspot Heatmap &amp; Safe Route Comparison</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F7F8F9',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E3448',
+        'surface-subtle': '#F1F5F9',
+        'border-hairline': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'primary': '#1E3448',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#EBF0F4',
+        'safe-emerald': '#38665A',
+        'safe-emerald-dot': '#4D7C6F',
+        'safe-mint-bg': '#EAF2EF',
+        'warn-amber': '#DE8A42',
+        'warn-amber-bg': '#FBF0DD',
+        'warn-amber-text': '#8A4D16',
+        'danger-coral': '#C93B34',
+        'danger-tint': '#FDECEC',
+        'danger-text': '#991B1B',
+        'map-land': '#EFEFE9',
+        'map-park': '#DCE8D8',
+        'map-water': '#CBE3EA',
+        'map-artery': '#94A3B8',
+        'text-primary': '#0F172A',
+        'text-secondary': '#475569',
+        'text-muted': '#64748B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'chip': '10px',
+        'md': '12px',
+        'cta': '14px',
+        'lg': '16px',
+        'card': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'card': '14px',
+        'gutter': '16px',
+        'lg': '20px',
+        'xl': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-hud': ['48px', { lineHeight: '52px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-hud-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '19px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-sm': ['12px', { lineHeight: '17px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-surface text-text-primary font-body antialiased">
+  <div class="max-w-[390px] mx-auto min-h-[884px] bg-surface flex flex-col justify-between relative border-x border-border-hairline" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- TOP BAR: STATUS BAR + LOCATION BAR + FILTER CHIPS -->
+    <div class="flex flex-col">
+      <!-- 44px Wireframe Status Bar -->
+      <div class="h-[44px] px-gutter flex items-center justify-between select-none" aria-hidden="true">
+        <div class="w-10 h-2.5 rounded-full bg-border-hairline"></div>
+        <div class="flex items-center gap-xs">
+          <div class="w-4 h-3 border border-border-strong bg-surface">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+              <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+              <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+            </svg>
+          </div>
+          <div class="w-4 h-3 border border-border-strong bg-surface">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+              <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+              <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+            </svg>
+          </div>
+          <div class="w-5 h-3 border border-border-strong bg-surface">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+              <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+              <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1. TOP LOCATION & FILTER CHIPS -->
+      <header class="px-gutter pb-sm flex flex-col gap-sm">
+        <div class="w-full bg-surface rounded-sm px-card py-md border border-text-primary flex items-center justify-between gap-sm">
+          <div class="flex flex-col gap-xs min-w-0 flex-1">
+            <h1 data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">Route Destination</h1>
+            <div class="w-40 h-2.5 rounded-full bg-border-hairline" aria-hidden="true"></div>
+          </div>
+          <div class="w-16 h-6 border border-border-strong bg-surface shrink-0" aria-label="Live map badge placeholder">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+              <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+              <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Filter Chips -->
+        <div class="flex items-center gap-sm overflow-x-auto no-scrollbar py-xs" role="group" aria-label="Filter chips">
+          <button type="button" class="inline-flex items-center px-md min-h-[36px] rounded-sm bg-surface-subtle border border-text-primary shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary">Filter Chip</span>
+          </button>
+          <button type="button" class="inline-flex items-center px-md min-h-[36px] rounded-sm bg-surface border border-text-primary shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary">Filter Chip</span>
+          </button>
+          <button type="button" class="inline-flex items-center px-md min-h-[36px] rounded-sm bg-surface border border-text-primary shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary">Filter Chip</span>
+          </button>
+        </div>
+      </header>
+    </div>
+
+    <!-- 2. WIREFRAME MAP VIEW WITH DIAGONAL X CROSS LINES -->
+    <div class="px-gutter flex-1 flex flex-col pb-sm">
+      <div class="relative flex-1 min-h-[280px] border border-border-strong bg-surface overflow-hidden">
+        <!-- Diagonal X Cross Lines -->
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block" aria-hidden="true">
+          <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+          <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+        </svg>
+
+        <!-- Center Structural Label -->
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <span class="px-md py-xs bg-surface border border-text-primary rounded-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary">Map View</span>
+          </span>
+        </div>
+
+        <!-- Top-Left Road Condition Wireframe Chip -->
+        <div class="absolute top-3 left-3 px-sm py-xs bg-surface border border-text-primary rounded-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary">Road Chip</span>
+        </div>
+
+        <!-- Top-Right Zoom & GPS X-Box Controls -->
+        <div class="absolute top-3 right-3 flex flex-col gap-xs">
+          <div class="w-9 h-9 border border-border-strong bg-surface" aria-label="Zoom in placeholder">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+              <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+              <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+            </svg>
+          </div>
+          <div class="w-9 h-9 border border-border-strong bg-surface" aria-label="Zoom out placeholder">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+              <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+              <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+            </svg>
+          </div>
+          <div class="w-9 h-9 border border-border-strong bg-surface" aria-label="GPS recenter placeholder">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+              <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+              <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Map Callout Wireframe Chips -->
+        <div class="absolute bottom-3 left-3 px-sm py-xs bg-surface border border-text-primary rounded-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary">Hazard Pin</span>
+        </div>
+        <div class="absolute bottom-3 right-3 px-sm py-xs bg-surface border border-text-primary rounded-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary">Route Pin</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. BOTTOM SHEET ("Compare Routes") + 4. BOTTOM NAVIGATION BAR -->
+    <div class="flex flex-col">
+      <section aria-label="Compare Routes" class="bg-surface border-t border-text-primary p-gutter flex flex-col gap-md">
+        <header class="flex items-center justify-between gap-sm">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary">Compare Routes</h2>
+          <div class="w-24 h-2.5 rounded-full bg-border-hairline" aria-hidden="true"></div>
+        </header>
+
+        <!-- Route Cards -->
+        <div class="flex flex-col gap-sm">
+          <button type="button" class="w-full text-left rounded-sm bg-surface-subtle border border-text-primary px-card py-md flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs min-w-0 flex-1">
+              <div class="flex items-center gap-sm">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">Route Card</span>
+                <div class="w-20 h-5 border border-border-strong bg-surface shrink-0" aria-hidden="true">
+                  <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+                    <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                    <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                  </svg>
+                </div>
+              </div>
+              <div class="w-48 h-2.5 rounded-full bg-border-hairline" aria-hidden="true"></div>
+            </div>
+            <div class="w-6 h-6 border border-text-primary bg-surface shrink-0" aria-hidden="true">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+                <line x1="0" y1="0" x2="100" y2="100" stroke="#0F172A" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                <line x1="100" y1="0" x2="0" y2="100" stroke="#0F172A" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+              </svg>
+            </div>
+          </button>
+
+          <button type="button" class="w-full text-left rounded-sm bg-surface border border-text-primary px-card py-md flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs min-w-0 flex-1">
+              <div class="flex items-center gap-sm">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">Route Card</span>
+                <div class="w-20 h-5 border border-border-strong bg-surface shrink-0" aria-hidden="true">
+                  <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+                    <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                    <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                  </svg>
+                </div>
+              </div>
+              <div class="w-44 h-2.5 rounded-full bg-border-hairline" aria-hidden="true"></div>
+            </div>
+            <div class="w-6 h-6 border border-border-strong bg-surface shrink-0" aria-hidden="true"></div>
+          </button>
+        </div>
+
+        <!-- Primary CTA -->
+        <button type="button" class="w-full min-h-[52px] px-lg bg-surface-subtle text-text-primary border border-text-primary rounded-sm flex items-center justify-center">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary">Primary CTA</span>
+        </button>
+      </section>
+
+      <!-- 4. BOTTOM NAVIGATION BAR -->
+      <footer class="bg-surface border-t border-text-primary">
+        <nav aria-label="Main navigation" class="h-[64px] px-sm flex items-center justify-around">
+          <a href="#home" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-text-primary">
+            <div class="w-6 h-6 border border-border-strong bg-surface" aria-hidden="true">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+                <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+              </svg>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary">Home</span>
+          </a>
+          <a href="#map" aria-current="page" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-text-primary">
+            <div class="w-6 h-6 border border-text-primary bg-surface" aria-hidden="true">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+                <line x1="0" y1="0" x2="100" y2="100" stroke="#0F172A" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                <line x1="100" y1="0" x2="0" y2="100" stroke="#0F172A" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+              </svg>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary">Map</span>
+          </a>
+          <a href="#report" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-text-primary">
+            <div class="w-6 h-6 border border-border-strong bg-surface" aria-hidden="true">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+                <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+              </svg>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary">Report</span>
+          </a>
+          <a href="#learn" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-text-primary">
+            <div class="w-6 h-6 border border-border-strong bg-surface" aria-hidden="true">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+                <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+              </svg>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary">Learn</span>
+          </a>
+          <a href="#profile" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-text-primary">
+            <div class="w-6 h-6 border border-border-strong bg-surface" aria-hidden="true">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full block">
+                <line x1="0" y1="0" x2="100" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                <line x1="100" y1="0" x2="0" y2="100" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+              </svg>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary">Profile</span>
+          </a>
+        </nav>
+        <div class="h-[20px] flex items-center justify-center" aria-hidden="true">
+          <div class="w-32 h-1 rounded-full bg-text-primary"></div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+
+</body></html>

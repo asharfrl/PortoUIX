@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var desc = Object.getOwnPropertyDescriptor(window, 'fetch');
+          if (desc && desc.configurable && desc.get && !desc.set) {
+            var originalGet = desc.get;
+            Object.defineProperty(window, 'fetch', {
+              configurable: true,
+              enumerable: desc.enumerable,
+              get: function () {
+                return originalGet.call(window);
+              },
+              set: function () {}
+            });
+          } else if (!desc) {
+            var proto = Object.getPrototypeOf(window);
+            var protoDesc = proto && Object.getOwnPropertyDescriptor(proto, 'fetch');
+            if (protoDesc && protoDesc.get && !protoDesc.set) {
+              var protoGet = protoDesc.get;
+              Object.defineProperty(window, 'fetch', {
+                configurable: true,
+                enumerable: true,
+                get: function () {
+                  return protoGet.call(window);
+                },
+                set: function () {}
+              });
+            }
+          }
+        } catch (e) {}
+
+        window.addEventListener(
+          'error',
+          function (event) {
+            var msg = (event && event.message) || '';
+            var src = (event && event.filename) || '';
+            var stack = (event && event.error && event.error.stack) || '';
+            if (
+              (src.indexOf('chrome-extension://') === 0 ||
+                stack.indexOf('chrome-extension://') !== -1) &&
+              msg.indexOf('Cannot set property fetch') !== -1
+            ) {
+              event.preventDefault();
+              event.stopImmediatePropagation();
+            }
+          },
+          true
+        );
+      })();
+    </script>
+    <title>Faculty of Psychology UM — Academic Portal &amp; E-Mading</title>
+    <meta name="description" content="Academic portal, real-time computer lab monitor, verified faculty directory, campus room map, and freshmen guide for the Faculty of Psychology, Universitas Negeri Malang." />
+    <meta property="og:title" content="Faculty of Psychology UM — Academic Portal &amp; E-Mading" />
+    <meta property="og:description" content="Academic portal, real-time computer lab monitor, verified faculty directory, campus room map, and freshmen guide for the Faculty of Psychology, Universitas Negeri Malang." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+    <script type="module" crossorigin src="./assets/index-DVxpnETH.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C0F1o5j0.css">
+  </head>
+  <body class="bg-canvas text-text-primary font-body antialiased selection:bg-primary-soft selection:text-primary">
+    <div id="root"></div>
+  </body>
+</html>
+

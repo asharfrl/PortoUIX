@@ -1,3 +1,4 @@
+// config/translations.ts
 export type Language = "en" | "id";
 
 export const translations = {
@@ -11,24 +12,25 @@ export const translations = {
       backToHome: "Home",
     },
     hero: {
-      teamName: "Group 5",
-      subtitle: "UI/UX Design — Semester 5 Informatics Engineering Education",
+      teamName: "Group 5 — UI/UX Portfolio & Research Reports",
+      subtitle:
+        "UI/UX Design Course · Semester 5 Informatics Engineering Education · Universitas Negeri Malang",
       description:
-        "Crafting intuitive digital experiences bridging the gap between educational needs and industrial standards.",
+        "Research-grounded digital product design and structured academic documentation across Industry (Safety Ride) and Education (Faculty of Psychology UM Portal), guided by Ibu Shofiyah Al Idrus, S.Pd., M.Pd.",
       exploreEducation: "Explore Education",
       exploreIndustry: "Explore Industry",
     },
     portfolioSection: {
       title: "Featured Case Studies",
       description:
-        "Explore our UI/UX design exploration across education and industrial sectors.",
+        "Two end-to-end Design Thinking case studies—from primary field research and Stitch design systems to interactive React/Vite prototypes.",
     },
     industrySection: {
       title: "Industry Sector",
       description:
-        "UI/UX case studies in the industrial sector focusing on business and technology design solutions.",
-      viewFull: "View Full Case Studies",
-      inProgress: "In Progress",
+        "Mobile road-safety companion for daily motorcyclists in Greater Malang.",
+      viewFull: "View Full Case Study",
+      inProgress: "Prototype & Test-Ready",
       preview: "Case Study Preview",
       defaultTitle: "Industry Case Study",
       defaultDesc:
@@ -37,48 +39,50 @@ export const translations = {
     educationSection: {
       title: "Education Sector",
       description:
-        "UI/UX case studies in education designing elevated learning experiences.",
-      viewFull: "View Full Case Studies",
+        "Responsive Digital E-Mading academic portal for freshmen at Faculty of Psychology UM.",
+      viewFull: "View Full Case Study",
       defaultTitle: "Education Case Study",
       defaultDesc:
         "Interface and user experience design exploration for education platforms.",
     },
     teamSection: {
-      title: "Designers Team",
+      title: "Design Team",
       description:
-        "Meet the researchers, strategists, and designers driving these experiences.",
-      viewFull: "Meet Our Team",
+        "Three active Group 5 members driving research, information architecture, Stitch UI systems, and prototype validation.",
+      viewFull: "Inspect Team & Contribution Matrix",
     },
     contactSection: {
-      title: "Contact Us",
+      title: "Academic Review & Research Discussion",
       description:
-        "Have a question or want to collaborate on UI/UX research and design? Send us a message below.",
+        "Open for evaluation feedback from Ibu Shofiyah Al Idrus, S.Pd., M.Pd., examiners, fellow students, or UI/UX collaboration inquiries.",
       nameLabel: "Full Name",
       namePlaceholder: "Enter your name",
       emailLabel: "Email Address",
       emailPlaceholder: "name@email.com",
-      messageLabel: "Message / Inquiry",
-      messagePlaceholder: "Type your message or inquiry here...",
+      messageLabel: "Review Notes / Message",
+      messagePlaceholder:
+        "Share evaluation notes, testing feedback, or collaboration inquiries...",
       socialLabel: "Social Link / LinkedIn (Optional)",
       socialPlaceholder: "https://linkedin.com/in/username",
       submitButton: "Send Message",
       successTitle: "Thank You!",
       successDesc:
-        "Your message has been sent successfully! Our team will get back to you shortly.",
+        "Your message has been sent successfully! Group 5 will follow up shortly.",
       valName: "Name must contain at least 3 characters.",
       valEmail: "Please enter a valid email address.",
       valMessage: "Please write a message with at least 10 characters.",
       valUrl: "Please enter a valid URL.",
     },
     pages: {
-      teamTitle: "Team Profile",
-      teamDesc: "Get to know our team members and their specialized UI/UX roles.",
+      teamTitle: "Team Profile & Contribution Matrix",
+      teamDesc:
+        "Meet Group 5 members and inspect each designer's role across Design Thinking stages.",
       educationTitle: "Education Portfolio",
       educationDesc:
-        "UI/UX case studies in education designing elevated learning experiences.",
+        "UI/UX case study in education designing an academic E-Mading portal for Faculty of Psychology UM.",
       industryTitle: "Industry Portfolio",
       industryDesc:
-        "UI/UX case studies in the industrial sector focusing on business and technology design solutions.",
+        "UI/UX case study in industry designing a motorcycle riding-safety companion for Greater Malang.",
     },
     caseStudyCard: {
       fallbackTitle: "Design Case Study",
@@ -107,24 +111,25 @@ export const translations = {
       backToHome: "Beranda",
     },
     hero: {
-      teamName: "Kelompok 5",
-      subtitle: "UI/UX Desain — Semester 5 Pendidikan Teknik Informatika",
+      teamName: "Kelompok 5 — Portofolio & Laporan Riset UI/UX",
+      subtitle:
+        "Mata Kuliah Desain UI/UX · Semester 5 S1 Pendidikan Teknik Informatika · Universitas Negeri Malang",
       description:
-        "Menciptakan pengalaman digital intuitif yang menjembatani kesenjangan antara kebutuhan pendidikan dan standar industri.",
+        "Perancangan produk digital berbasis riset lapangan nyata dan dokumentasi laporan akademik terstruktur pada Sektor Industri (Safety Ride) dan Sektor Pendidikan (Portal FPsi UM) di bawah bimbingan Ibu Shofiyah Al Idrus, S.Pd., M.Pd.",
       exploreEducation: "Jelajahi Pendidikan",
       exploreIndustry: "Jelajahi Industri",
     },
     portfolioSection: {
       title: "Studi Kasus Unggulan",
       description:
-        "Eksplorasi karya dan riset desain UI/UX pada sektor industri dan pendidikan.",
+        "Dua studi kasus Design Thinking menyeluruh—mulai dari riset lapangan, sistem desain Google Stitch, hingga prototipe interaktif React/Vite.",
     },
     industrySection: {
       title: "Sektor Industri",
       description:
-        "Case study UI/UX di bidang industri solusi desain untuk kebutuhan bisnis dan teknologi.",
+        "Aplikasi pendamping keselamatan pengendara sepeda motor harian di Malang Raya.",
       viewFull: "Lihat Studi Kasus Lengkap",
-      inProgress: "Dalam Proses",
+      inProgress: "Prototipe & Siap Uji",
       preview: "Pratinjau Studi Kasus",
       defaultTitle: "Studi Kasus Industri",
       defaultDesc:
@@ -133,49 +138,50 @@ export const translations = {
     educationSection: {
       title: "Sektor Pendidikan",
       description:
-        "Case study UI/UX di bidang pendidikan merancang pengalaman belajar yang lebih baik.",
+        "Portal E-Mading digital & layanan informasi akademik Fakultas Psikologi UM.",
       viewFull: "Lihat Studi Kasus Lengkap",
       defaultTitle: "Studi Kasus Pendidikan",
       defaultDesc:
         "Eksplorasi desain antarmuka dan pengalaman pengguna untuk platform pendidikan.",
     },
     teamSection: {
-      title: "Tim Desainer",
+      title: "Tim Desainer Kelompok 5",
       description:
-        "Kenali para desainer yang menggerakkan pengalaman-pengalaman ini.",
-      viewFull: "Kenali Tim Kami",
+        "Tiga anggota aktif yang berkolaborasi dari wawancara lapangan, arsitektur informasi, sistem desain Stitch, hingga validasi prototipe.",
+      viewFull: "Lihat Profil & Matriks Kontribusi Tim",
     },
     contactSection: {
-      title: "Hubungi Kami",
+      title: "Diskusi Riset & Evaluasi Akademik",
       description:
-        "Punya pertanyaan atau ingin berkolaborasi dalam riset dan desain UI/UX? Kirimkan pesan Anda di bawah ini.",
+        "Terbuka untuk masukan penilaian dari Ibu Shofiyah Al Idrus, S.Pd., M.Pd., dosen penguji, rekan mahasiswa, maupun kolaborasi riset UI/UX.",
       nameLabel: "Nama Lengkap",
       namePlaceholder: "Masukkan nama Anda",
       emailLabel: "Alamat Email",
       emailPlaceholder: "nama@email.com",
-      messageLabel: "Pesan / Pertanyaan",
-      messagePlaceholder: "Tuliskan pesan atau pertanyaan Anda di sini...",
+      messageLabel: "Catatan Evaluasi / Pesan",
+      messagePlaceholder:
+        "Tuliskan masukan laporan, umpan balik prototipe, atau pertanyaan kolaborasi...",
       socialLabel: "Tautan Sosial / LinkedIn (Opsional)",
       socialPlaceholder: "https://linkedin.com/in/username",
       submitButton: "Kirim Pesan",
       successTitle: "Terima Kasih!",
       successDesc:
-        "Pesan Anda telah berhasil dikirim! Tim kami akan segera merespons pesan Anda.",
+        "Pesan Anda telah berhasil dikirim! Kelompok 5 akan segera menindaklanjuti.",
       valName: "Nama minimal berisi 3 karakter.",
       valEmail: "Masukkan alamat email yang valid.",
       valMessage: "Tuliskan pesan minimal 10 karakter.",
       valUrl: "Masukkan URL yang valid.",
     },
     pages: {
-      teamTitle: "Profil Tim",
+      teamTitle: "Profil Tim & Matriks Kontribusi",
       teamDesc:
-        "Kenali anggota tim kami dan peran spesialisasi UI/UX masing-masing.",
+        "Kenali anggota Kelompok 5 dan pembagian kontribusi pada setiap fase Design Thinking.",
       educationTitle: "Portofolio Pendidikan",
       educationDesc:
-        "Case study UI/UX di bidang pendidikan merancang pengalaman belajar yang lebih baik.",
+        "Studi kasus UI/UX sektor pendidikan: Portal E-Mading & Layanan Akademik Fakultas Psikologi UM.",
       industryTitle: "Portofolio Industri",
       industryDesc:
-        "Case study UI/UX di bidang industri solusi desain untuk kebutuhan bisnis dan teknologi.",
+        "Studi kasus UI/UX sektor industri: aplikasi keselamatan berkendara Safety Ride Malang Raya.",
     },
     caseStudyCard: {
       fallbackTitle: "Studi Kasus Desain",

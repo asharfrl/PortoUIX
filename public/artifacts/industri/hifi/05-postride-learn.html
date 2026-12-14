@@ -1,0 +1,307 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safety Ride — Post-Ride Behavior Score &amp; Student Road Safety Education</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F6F8FB',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'border-hairline': '#E6ECF2',
+        'border-strong': '#CBD5E1',
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#EFF6FF',
+        'safe-emerald': '#047F59',
+        'safe-emerald-dot': '#10B981',
+        'safe-mint-bg': '#E6F9F0',
+        'warn-amber': '#D97706',
+        'warn-amber-bg': '#FEF3C7',
+        'warn-amber-text': '#92400E',
+        'danger-coral': '#D92D20',
+        'danger-tint': '#FEE2E2',
+        'danger-text': '#991B1B',
+        'map-land': '#F4F6F8',
+        'map-park': '#CFF4DD',
+        'map-water': '#A7E8F8',
+        'map-artery': '#6B8BA4',
+        'text-primary': '#0F172A',
+        'text-secondary': '#475569',
+        'text-muted': '#64748B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'chip': '10px',
+        'md': '12px',
+        'cta': '14px',
+        'lg': '16px',
+        'card': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'card': '14px',
+        'gutter': '16px',
+        'lg': '20px',
+        'xl': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-hud': ['48px', { lineHeight: '52px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-hud-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '19px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-sm': ['12px', { lineHeight: '17px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-canvas text-text-primary font-body antialiased selection:bg-primary-soft selection:text-primary">
+  <div class="max-w-[390px] mx-auto min-h-[884px] bg-canvas flex flex-col justify-between relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Safe Area & Main Content -->
+    <div class="flex flex-col flex-1 pb-md">
+      <!-- 44px Status Bar -->
+      <div class="h-[44px] px-gutter flex items-center justify-between text-text-primary tabular-nums select-none" aria-hidden="true">
+        <span data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">06:45</span>
+        <div class="flex items-center gap-xs text-text-primary">
+          <span class="material-symbols-outlined text-[16px]">signal_cellular_alt</span>
+          <span class="material-symbols-outlined text-[16px]">wifi</span>
+          <span class="material-symbols-outlined text-[18px]">battery_5_bar</span>
+        </div>
+      </div>
+
+      <!-- 1. TOP HEADER -->
+      <header class="px-gutter pt-xs pb-md flex items-center justify-between gap-sm">
+        <div class="flex flex-col min-w-0">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-text-primary truncate">Ride Summary &amp; Learn</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary truncate">Today&#39;s Commute · Jl. Veteran, Malang</p>
+        </div>
+        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-safe-mint-bg text-safe-emerald tabular-nums shrink-0">
+          <span class="w-2 h-2 rounded-full bg-safe-emerald-dot" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-safe-emerald">7-Day Helmet Streak</span>
+        </span>
+      </header>
+
+      <main class="px-gutter flex flex-col gap-md">
+
+        <!-- 2. POST-RIDE BEHAVIOR SCORE HERO CARD -->
+        <section aria-label="Post-Ride Behavior Score">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-surface rounded-card p-gutter border border-border-hairline shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex flex-col gap-md">
+            <!-- Top Split: Circular Progress Ring + Commute Achievement -->
+            <div class="flex items-center gap-gutter">
+              <!-- Circular Emerald Progress Ring (72x72px on 4px grid) -->
+              <div class="relative w-[72px] h-[72px] shrink-0 flex items-center justify-center">
+                <svg viewBox="0 0 72 72" class="w-full h-full -rotate-90" aria-hidden="true">
+                  <circle cx="36" cy="36" r="30" fill="none" stroke="#E6F9F0" stroke-width="6"></circle>
+                  <circle cx="36" cy="36" r="30" fill="none" stroke="#10B981" stroke-width="6" stroke-linecap="round" stroke-dasharray="188.5" stroke-dashoffset="15.1"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center tabular-nums">
+                  <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-text-primary leading-none">92</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted leading-none mt-xs">/100</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-xs min-w-0">
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary">Safe Commute Achieved</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary tabular-nums">
+                  5.8 km · 14 min · Safe Route (88/100)
+                </p>
+                <div class="flex items-center pt-xs">
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-safe-mint-bg text-safe-emerald">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-safe-emerald">✓ SNI Helmet Confirmed</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3-Column Tabular Ride Telemetry Strip -->
+            <div class="grid grid-cols-3 divide-x divide-border-hairline pt-md border-t border-border-hairline tabular-nums">
+              <div class="flex flex-col items-center text-center pr-xs">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary">36 km/h</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Avg Speed · Safe</span>
+              </div>
+              <div class="flex flex-col items-center text-center px-xs">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary">0</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Harsh Brakes</span>
+              </div>
+              <div class="flex flex-col items-center text-center pl-xs">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-safe-emerald">2</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Blackspots Avoided</span>
+              </div>
+            </div>
+
+            <!-- Inline Amber Helmet Compliance Reminder Bar -->
+            <div class="bg-warn-amber-bg text-warn-amber-text rounded-md px-md py-sm flex items-center gap-sm tabular-nums">
+              <span class="material-symbols-outlined text-[18px] text-warn-amber-text shrink-0" aria-hidden="true">warning</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-warn-amber-text text-pretty">
+                ±75% of local traffic violations involve riding without a helmet. Always buckle your SNI helmet, even on short campus trips.
+              </p>
+            </div>
+          </article>
+        </section>
+
+        <!-- 3. VERIFIED MALANG STUDENT SAFETY SNAPSHOT CARD -->
+        <section aria-label="Verified Malang 2026 Safety Statistics">
+          <article class="w-full bg-on-surface rounded-card px-gutter py-card shadow-[0_4px_16px_rgba(15,23,42,0.12)] flex flex-col gap-md">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-map-water tracking-wide uppercase tabular-nums">
+              MALANG 2026 VERIFIED DATA · WHY SAFE RIDING MATTERS
+            </p>
+            <div class="grid grid-cols-2 gap-md tabular-nums">
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary">+62% Crashes</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-border-strong">316 incidents in Malang City (Jan–Oct 2026)</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-map-park">148 Students</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-border-strong">Largest victim group · Peak risk 06:00–09:00 &amp; 18:00–21:00</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- 4. STUDENT ROAD SAFETY EDUCATION MODULES -->
+        <section aria-label="Student Road Safety Education Modules" class="flex flex-col gap-sm">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary">
+            Tailored for High School &amp; University Riders
+          </h2>
+
+          <div class="flex flex-col gap-sm">
+            <!-- Module 1: Done -->
+            <article class="w-full bg-surface rounded-lg border border-border-hairline shadow-[0_4px_16px_rgba(15,23,42,0.06)] px-card py-md flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md min-w-0">
+                <span class="w-10 h-10 rounded-full bg-safe-mint-bg text-safe-emerald inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[20px]">sports_motorsports</span>
+                </span>
+                <div class="flex flex-col min-w-0">
+                  <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">Helmet Fit &amp; Chinstrap Habit</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">2 min read · Preventing Malang&#39;s #1 violation</p>
+                </div>
+              </div>
+              <span class="inline-flex items-center px-md py-xs rounded-full bg-safe-mint-bg text-safe-emerald shrink-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-safe-emerald">Done ✓</span>
+              </span>
+            </article>
+
+            <!-- Module 2: Start (Primary Cobalt) -->
+            <article class="w-full bg-surface rounded-lg border border-border-hairline shadow-[0_4px_16px_rgba(15,23,42,0.06)] px-card py-md flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md min-w-0">
+                <span class="w-10 h-10 rounded-full bg-primary-soft text-primary inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[20px]">schedule</span>
+                </span>
+                <div class="flex flex-col min-w-0">
+                  <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary tabular-nums">Navigating 06:00–09:00 &amp; 18:00–21:00 Rush Hours</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">3 min guide · Campus corridor blind spots</p>
+                </div>
+              </div>
+              <button type="button" class="min-h-10 px-md rounded-full bg-primary text-on-primary hover:opacity-95 active:scale-95 transition-transform duration-state-change ease-state-change shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary">Start →</span>
+              </button>
+            </article>
+
+            <!-- Module 3: Start (Soft Cobalt) -->
+            <article class="w-full bg-surface rounded-lg border border-border-hairline shadow-[0_4px_16px_rgba(15,23,42,0.06)] px-card py-md flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md min-w-0">
+                <span class="w-10 h-10 rounded-full bg-warn-amber-bg text-warn-amber-text inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[20px]">rainy</span>
+                </span>
+                <div class="flex flex-col min-w-0">
+                  <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-text-primary">Wet-Weather Braking &amp; Pre-Ride Routine</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">2 min guide · Stopping safely on Malang&#39;s slick roads</p>
+                </div>
+              </div>
+              <button type="button" class="min-h-10 px-md rounded-full bg-primary-soft text-primary hover:bg-border-hairline active:scale-95 transition-transform duration-state-change ease-state-change shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Start →</span>
+              </button>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- 5. BOTTOM NAVIGATION BAR (64px height + 20px safe zone, matching Screens 1, 2, & 4 verbatim) -->
+    <footer class="sticky bottom-0 z-20 bg-surface border-t border-border-hairline">
+      <nav aria-label="Main navigation" class="h-[64px] px-sm flex items-center justify-around">
+        <a href="#home" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-text-muted hover:text-text-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Home</span>
+        </a>
+        <a href="#map" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-text-muted hover:text-text-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">map</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Map</span>
+        </a>
+        <a href="#report" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-text-muted hover:text-text-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">campaign</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Report</span>
+        </a>
+        <a href="#learn" aria-current="page" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-primary">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">school</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Learn</span>
+        </a>
+        <a href="#profile" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-text-muted hover:text-text-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Profile</span>
+        </a>
+      </nav>
+      <div class="h-[20px] flex items-center justify-center" aria-hidden="true">
+        <div class="w-32 h-1 rounded-full bg-border-strong"></div>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>

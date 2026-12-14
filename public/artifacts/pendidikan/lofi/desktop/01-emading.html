@@ -1,0 +1,490 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academic Portal &amp; E-Mading — Low-Fidelity Wireframe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F7F9FC',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'surface-hover': '#F8FAFC',
+        'border-default': '#E5EAF1',
+        'border-strong': '#CBD5E1',
+        'primary': '#1B3B82',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#152E66',
+        'primary-soft': '#EDF2FE',
+        'on-primary-soft': '#1B3B82',
+        'on-primary-muted': '#BFDBFE',
+        'secondary': '#0F766E',
+        'on-secondary': '#FFFFFF',
+        'mint-bg': '#CCFBF1',
+        'on-mint-bg': '#0F766E',
+        'mint-live-bg': '#F0FDFA',
+        'mint-seat': '#92F0DC',
+        'on-mint-seat': '#003733',
+        'live-dot': '#10B981',
+        'urgent': '#FACC15',
+        'on-urgent': '#1B3B82',
+        'deadline': '#FEF08A',
+        'on-deadline': '#854D0E',
+        'reserved': '#FFF7ED',
+        'on-reserved': '#C2410C',
+        'reserved-stroke': '#C2410C',
+        'offline': '#E2E8F0',
+        'on-offline': '#475569',
+        'text-primary': '#0F172A',
+        'text-secondary': '#475569',
+        'text-muted': '#64748B',
+      },
+      borderRadius: {
+        'xs': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'base': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '40px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'eyebrow': ['"Inter"', 'sans-serif'],
+        'micro': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-metric': ['36px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-metric-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '26px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '600' }],
+        'eyebrow': ['11px', { lineHeight: '14px', letterSpacing: '0.08em', fontWeight: '600' }],
+        'micro': ['10px', { lineHeight: '13px', letterSpacing: '0.02em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    .wf-box { border: 1px solid #525252; background-color: #FFFFFF; }
+    .wf-fill { border: 1px solid #525252; background-color: #F4F4F5; }
+    .wf-active { border: 1.5px solid #18181B; background-color: #F4F4F5; }
+    .wf-skel { background-color: #D4D4D8; border-radius: 2px; }
+    .wf-skel-dark { background-color: #A1A1AA; border-radius: 2px; }
+    .wf-x { position: relative; border: 1px solid #525252; background-color: #F4F4F5; overflow: hidden; }
+  </style>
+</head>
+<body class="bg-surface text-text-primary font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. TOP NAVIGATION BAR (Wireframe) -->
+    <header class="h-16 bg-surface border-b border-text-secondary px-base xl:px-2xl flex items-center justify-between gap-sm sticky top-0 z-30">
+      <!-- Left: Logo X-Box + Nav Rectangles -->
+      <div class="flex items-center gap-md xl:gap-xl min-w-0">
+        <a href="#dashboard" class="flex items-center gap-sm shrink-0">
+          <div class="wf-x w-9 h-9 flex items-center justify-center shrink-0" aria-label="Logo">
+            <svg class="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true">
+              <line x1="0" y1="0" x2="100" y2="100" stroke="#525252" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+              <line x1="100" y1="0" x2="0" y2="100" stroke="#525252" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+            </svg>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <div class="wf-skel-dark h-3 w-28"></div>
+            <div class="wf-skel h-2 w-20"></div>
+          </div>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-xs shrink-0">
+          <a href="#dashboard" class="wf-active px-md py-xs font-label text-label-sm text-text-primary whitespace-nowrap">Nav: Dashboard</a>
+          <a href="#schedule" class="wf-box px-md py-xs font-label text-label-sm text-text-secondary whitespace-nowrap">Nav Link</a>
+          <a href="#e-mading" class="wf-box px-md py-xs font-label text-label-sm text-text-secondary whitespace-nowrap">Nav Link</a>
+          <a href="../labs-directory/LabsDirectory.html" class="wf-box px-md py-xs font-label text-label-sm text-text-secondary whitespace-nowrap">Nav Link</a>
+          <a href="../map-guide/MapGuide.html" class="wf-box px-md py-xs font-label text-label-sm text-text-secondary whitespace-nowrap">Nav Link</a>
+        </nav>
+      </div>
+
+      <!-- Right Utilities -->
+      <div class="flex items-center gap-sm xl:gap-md shrink-0">
+        <div class="hidden md:flex items-center justify-between gap-xs w-44 xl:w-52 h-9 px-md wf-box">
+          <span class="font-label text-label-sm text-text-secondary">Search Input</span>
+          <span class="wf-fill px-1 py-0.5 font-micro text-micro text-text-secondary">Icon</span>
+        </div>
+
+        <a href="#deadlines" class="hidden sm:inline-flex items-center justify-center h-9 px-md wf-box font-label text-label-sm text-text-primary whitespace-nowrap">Status Pill</a>
+
+        <button type="button" aria-label="Notifications" class="w-9 h-9 wf-box flex items-center justify-center font-micro text-micro text-text-secondary shrink-0">Bell</button>
+
+        <div class="wf-x w-9 h-9 flex items-center justify-center shrink-0" aria-label="User Avatar">
+          <svg class="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true">
+            <line x1="0" y1="0" x2="100" y2="100" stroke="#525252" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+            <line x1="100" y1="0" x2="0" y2="100" stroke="#525252" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT SHELL -->
+    <main class="w-full max-w-screen-2xl mx-auto px-lg xl:px-2xl py-lg flex flex-col gap-lg">
+
+      <!-- 2. URGENT SCHEDULE CHANGE BANNER (Wireframe) -->
+      <section id="urgent-banner" role="region" aria-label="Urgent Alert Banner" class="w-full wf-fill px-xl py-base flex flex-col lg:flex-row lg:items-center justify-between gap-base">
+        <div class="flex flex-col gap-sm flex-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-md">
+            <span class="wf-box px-sm py-0.5 font-label text-label-sm text-text-primary shrink-0">Urgent Alert Banner</span>
+            <div class="wf-skel-dark h-4 w-72 max-w-full"></div>
+          </div>
+          <div class="wf-skel h-3 w-96 max-w-full"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-base lg:pl-xl lg:border-l lg:border-text-secondary shrink-0">
+          <div class="flex items-center gap-sm">
+            <div class="wf-box px-sm py-xs font-label text-label-sm text-text-secondary">Room Delta</div>
+          </div>
+          <div class="flex items-center gap-sm">
+            <a href="#schedule" class="wf-box inline-flex items-center justify-center h-9 px-base font-label text-label-sm text-text-primary">CTA Button</a>
+            <button id="dismiss-urgent-banner" type="button" aria-label="Dismiss" class="w-9 h-9 wf-box flex items-center justify-center font-label text-label-sm text-text-secondary">X</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. MAIN 3-COLUMN STRUCTURAL GRID -->
+      <div class="grid grid-cols-1 lg:grid-cols-[1.32fr_0.92fr_1.06fr] gap-lg items-stretch">
+
+        <!-- COLUMN 1 CARD: COMPETITIONS & E-MADING -->
+        <article class="wf-box p-lg flex flex-col gap-md">
+          <div class="flex items-start justify-between gap-sm">
+            <div class="flex flex-col gap-xs">
+              <span class="wf-box self-start px-sm py-0.5 font-micro text-micro text-text-secondary">Section Badge</span>
+              <span class="font-headline text-headline-md text-text-primary">Calendar &amp; E-Mading</span>
+            </div>
+            <div class="flex items-center gap-xs">
+              <button type="button" class="w-8 h-8 wf-box font-label text-label-sm text-text-secondary">&lt;</button>
+              <button type="button" class="h-8 px-md wf-box font-label text-label-sm text-text-primary">Today</button>
+              <button type="button" class="w-8 h-8 wf-box font-label text-label-sm text-text-secondary">&gt;</button>
+            </div>
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="flex flex-wrap items-center gap-xs">
+            <button type="button" class="wf-active px-md py-1 font-label text-label-sm text-text-primary">Filter Pill</button>
+            <button type="button" class="wf-box px-md py-1 font-label text-label-sm text-text-secondary">Filter Pill</button>
+            <button type="button" class="wf-box px-md py-1 font-label text-label-sm text-text-secondary">Filter Pill</button>
+            <button type="button" class="wf-box px-md py-1 font-label text-label-sm text-text-secondary">Filter Pill</button>
+            <button type="button" class="wf-box px-md py-1 font-label text-label-sm text-text-secondary">Filter Pill</button>
+          </div>
+
+          <!-- Legend Skeleton -->
+          <div class="flex items-center gap-md">
+            <div class="wf-skel h-2.5 w-20"></div>
+            <div class="wf-skel h-2.5 w-16"></div>
+            <div class="wf-skel h-2.5 w-24"></div>
+          </div>
+
+          <!-- Calendar Grid Widget Placeholder (X-Box) -->
+          <div class="wf-x min-h-[280px] flex items-center justify-center">
+            <svg class="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true">
+              <line x1="0" y1="0" x2="100" y2="100" stroke="#525252" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+              <line x1="100" y1="0" x2="0" y2="100" stroke="#525252" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+            </svg>
+            <span class="relative z-10 wf-box px-md py-xs font-label text-label-md text-text-primary">Calendar Grid</span>
+          </div>
+
+          <!-- Coming Up Event Rows (Skeleton Bars) -->
+          <div class="flex flex-col gap-sm pt-xs">
+            <span class="font-label text-label-sm text-text-secondary">Event Feed</span>
+            <div class="divide-y divide-text-muted/30">
+              <div class="py-sm flex items-center justify-between gap-md">
+                <div class="flex items-center gap-md flex-1 min-w-0">
+                  <div class="wf-box w-9 h-9 flex items-center justify-center font-micro text-micro text-text-secondary shrink-0">Date</div>
+                  <div class="flex flex-col gap-1.5 flex-1">
+                    <div class="wf-skel-dark h-3 w-3/4"></div>
+                    <div class="wf-skel h-2.5 w-1/2"></div>
+                  </div>
+                </div>
+                <span class="wf-box px-sm py-1 font-label text-label-sm text-text-secondary shrink-0">Status Badge</span>
+              </div>
+
+              <div class="py-sm flex items-center justify-between gap-md">
+                <div class="flex items-center gap-md flex-1 min-w-0">
+                  <div class="wf-box w-9 h-9 flex items-center justify-center font-micro text-micro text-text-secondary shrink-0">Date</div>
+                  <div class="flex flex-col gap-1.5 flex-1">
+                    <div class="wf-skel-dark h-3 w-2/3"></div>
+                    <div class="wf-skel h-2.5 w-5/12"></div>
+                  </div>
+                </div>
+                <span class="wf-box px-sm py-1 font-label text-label-sm text-text-secondary shrink-0">Status Badge</span>
+              </div>
+
+              <div class="py-sm flex items-center justify-between gap-md">
+                <div class="flex items-center gap-md flex-1 min-w-0">
+                  <div class="wf-box w-9 h-9 flex items-center justify-center font-micro text-micro text-text-secondary shrink-0">Date</div>
+                  <div class="flex flex-col gap-1.5 flex-1">
+                    <div class="wf-skel-dark h-3 w-4/5"></div>
+                    <div class="wf-skel h-2.5 w-1/2"></div>
+                  </div>
+                </div>
+                <span class="wf-box px-sm py-1 font-label text-label-sm text-text-secondary shrink-0">Status Badge</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- COLUMN 2 CARD: LAB AVAILABILITY -->
+        <article class="wf-box p-lg flex flex-col gap-md">
+          <div class="flex items-start justify-between gap-sm">
+            <div class="flex flex-col gap-xs">
+              <span class="wf-box self-start px-sm py-0.5 font-micro text-micro text-text-secondary">Section Badge</span>
+              <span class="font-headline text-headline-md text-text-primary">Lab Availability</span>
+            </div>
+            <span class="wf-box px-md py-1 font-label text-label-sm text-text-secondary shrink-0">Live Badge</span>
+          </div>
+
+          <!-- Segmented Tabs -->
+          <div class="grid grid-cols-3 gap-1">
+            <button type="button" class="wf-box py-1.5 font-label text-label-sm text-text-secondary">Tab</button>
+            <button type="button" class="wf-active py-1.5 font-label text-label-sm text-text-primary">Tab (Active)</button>
+            <button type="button" class="wf-box py-1.5 font-label text-label-sm text-text-secondary">Tab</button>
+          </div>
+
+          <!-- KPI + Progress Bar Skeleton -->
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <div class="wf-box px-md py-xs font-label text-label-md text-text-primary">KPI Metric</div>
+              <div class="wf-skel h-3 w-20"></div>
+            </div>
+            <div class="wf-box h-2.5 w-full overflow-hidden">
+              <div class="wf-skel-dark h-full w-1/2"></div>
+            </div>
+          </div>
+
+          <!-- Lab Seat Grid Widget Placeholder (X-Box) -->
+          <div class="wf-x min-h-[210px] flex items-center justify-center">
+            <svg class="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true">
+              <line x1="0" y1="0" x2="100" y2="100" stroke="#525252" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+              <line x1="100" y1="0" x2="0" y2="100" stroke="#525252" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+            </svg>
+            <span class="relative z-10 wf-box px-md py-xs font-label text-label-md text-text-primary">Lab Seat Grid</span>
+          </div>
+
+          <!-- Legend 2x2 Skeleton -->
+          <div class="grid grid-cols-2 gap-sm">
+            <div class="wf-skel h-3 w-full"></div>
+            <div class="wf-skel h-3 w-full"></div>
+            <div class="wf-skel h-3 w-full"></div>
+            <div class="wf-skel h-3 w-full"></div>
+          </div>
+
+          <!-- Today's Sessions Rows -->
+          <div class="flex flex-col gap-xs pt-sm border-t border-text-secondary mt-auto">
+            <span class="font-label text-label-sm text-text-secondary">Today&#39;s Sessions</span>
+            <div class="divide-y divide-text-muted/30">
+              <div class="py-2 flex items-center justify-between gap-sm">
+                <div class="flex flex-col gap-1 flex-1">
+                  <div class="wf-skel-dark h-3 w-3/4"></div>
+                  <div class="wf-skel h-2.5 w-1/2"></div>
+                </div>
+                <span class="wf-box px-sm py-0.5 font-micro text-micro text-text-secondary shrink-0">Badge</span>
+              </div>
+              <div class="py-2 flex items-center justify-between gap-sm">
+                <div class="flex flex-col gap-1 flex-1">
+                  <div class="wf-skel-dark h-3 w-2/3"></div>
+                  <div class="wf-skel h-2.5 w-1/2"></div>
+                </div>
+                <span class="wf-box px-sm py-0.5 font-micro text-micro text-text-secondary shrink-0">Badge</span>
+              </div>
+              <div class="py-2 flex items-center justify-between gap-sm">
+                <div class="flex flex-col gap-1 flex-1">
+                  <div class="wf-skel-dark h-3 w-3/4"></div>
+                  <div class="wf-skel h-2.5 w-5/12"></div>
+                </div>
+                <span class="wf-box px-sm py-0.5 font-micro text-micro text-text-secondary shrink-0">Badge</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- COLUMN 3 CARD: VERIFIED LECTURERS -->
+        <article class="wf-box p-lg flex flex-col justify-between gap-md">
+          <div class="flex flex-col gap-md">
+            <div class="flex items-start justify-between gap-sm">
+              <div class="flex flex-col gap-xs">
+                <span class="wf-box self-start px-sm py-0.5 font-micro text-micro text-text-secondary">Section Badge</span>
+                <span class="font-headline text-headline-md text-text-primary">Faculty Directory</span>
+              </div>
+              <div class="wf-skel h-3 w-24 mt-2"></div>
+            </div>
+
+            <!-- Filter Pills -->
+            <div class="flex flex-wrap items-center gap-xs">
+              <button type="button" class="wf-active px-md py-1 font-label text-label-sm text-text-primary">Filter Pill</button>
+              <button type="button" class="wf-box px-md py-1 font-label text-label-sm text-text-secondary">Filter Pill</button>
+              <button type="button" class="wf-box px-md py-1 font-label text-label-sm text-text-secondary">Filter Pill</button>
+              <button type="button" class="wf-box px-md py-1 font-label text-label-sm text-text-secondary">Filter Pill</button>
+            </div>
+
+            <!-- Lecturer Table Rows (Skeleton + Avatar X-Boxes) -->
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between pb-1 border-b border-text-secondary font-micro text-micro text-text-secondary uppercase">
+                <span>Lecturer</span>
+                <span>Dept</span>
+                <span>Office</span>
+              </div>
+
+              <div class="divide-y divide-text-muted/30">
+                <!-- Row 1 -->
+                <div class="py-2.5 flex items-center justify-between gap-sm">
+                  <div class="flex items-center gap-sm flex-1 min-w-0">
+                    <div class="wf-x w-9 h-9 shrink-0">
+                      <svg class="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true">
+                        <line x1="0" y1="0" x2="100" y2="100" stroke="#525252" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                        <line x1="100" y1="0" x2="0" y2="100" stroke="#525252" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                      </svg>
+                    </div>
+                    <div class="flex flex-col gap-1.5 flex-1">
+                      <div class="wf-skel-dark h-3 w-28"></div>
+                      <div class="wf-skel h-2.5 w-20"></div>
+                    </div>
+                  </div>
+                  <span class="wf-box px-sm py-0.5 font-micro text-micro text-text-secondary">Badge</span>
+                  <div class="flex flex-col items-end gap-1">
+                    <div class="wf-skel-dark h-2.5 w-12"></div>
+                    <div class="wf-skel h-2 w-10"></div>
+                  </div>
+                </div>
+
+                <!-- Row 2 -->
+                <div class="py-2.5 flex items-center justify-between gap-sm">
+                  <div class="flex items-center gap-sm flex-1 min-w-0">
+                    <div class="wf-x w-9 h-9 shrink-0">
+                      <svg class="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true">
+                        <line x1="0" y1="0" x2="100" y2="100" stroke="#525252" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                        <line x1="100" y1="0" x2="0" y2="100" stroke="#525252" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                      </svg>
+                    </div>
+                    <div class="flex flex-col gap-1.5 flex-1">
+                      <div class="wf-skel-dark h-3 w-32"></div>
+                      <div class="wf-skel h-2.5 w-24"></div>
+                    </div>
+                  </div>
+                  <span class="wf-box px-sm py-0.5 font-micro text-micro text-text-secondary">Badge</span>
+                  <div class="flex flex-col items-end gap-1">
+                    <div class="wf-skel-dark h-2.5 w-12"></div>
+                    <div class="wf-skel h-2 w-10"></div>
+                  </div>
+                </div>
+
+                <!-- Row 3 -->
+                <div class="py-2.5 flex items-center justify-between gap-sm">
+                  <div class="flex items-center gap-sm flex-1 min-w-0">
+                    <div class="wf-x w-9 h-9 shrink-0">
+                      <svg class="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true">
+                        <line x1="0" y1="0" x2="100" y2="100" stroke="#525252" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                        <line x1="100" y1="0" x2="0" y2="100" stroke="#525252" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                      </svg>
+                    </div>
+                    <div class="flex flex-col gap-1.5 flex-1">
+                      <div class="wf-skel-dark h-3 w-24"></div>
+                      <div class="wf-skel h-2.5 w-16"></div>
+                    </div>
+                  </div>
+                  <span class="wf-box px-sm py-0.5 font-micro text-micro text-text-secondary">Badge</span>
+                  <div class="flex flex-col items-end gap-1">
+                    <div class="wf-skel-dark h-2.5 w-12"></div>
+                    <div class="wf-skel h-2 w-10"></div>
+                  </div>
+                </div>
+
+                <!-- Row 4 -->
+                <div class="py-2.5 flex items-center justify-between gap-sm">
+                  <div class="flex items-center gap-sm flex-1 min-w-0">
+                    <div class="wf-x w-9 h-9 shrink-0">
+                      <svg class="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true">
+                        <line x1="0" y1="0" x2="100" y2="100" stroke="#525252" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                        <line x1="100" y1="0" x2="0" y2="100" stroke="#525252" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                      </svg>
+                    </div>
+                    <div class="flex flex-col gap-1.5 flex-1">
+                      <div class="wf-skel-dark h-3 w-28"></div>
+                      <div class="wf-skel h-2.5 w-20"></div>
+                    </div>
+                  </div>
+                  <span class="wf-box px-sm py-0.5 font-micro text-micro text-text-secondary">Badge</span>
+                  <div class="flex flex-col items-end gap-1">
+                    <div class="wf-skel-dark h-2.5 w-12"></div>
+                    <div class="wf-skel h-2 w-10"></div>
+                  </div>
+                </div>
+
+                <!-- Row 5 -->
+                <div class="py-2.5 flex items-center justify-between gap-sm">
+                  <div class="flex items-center gap-sm flex-1 min-w-0">
+                    <div class="wf-x w-9 h-9 shrink-0">
+                      <svg class="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true">
+                        <line x1="0" y1="0" x2="100" y2="100" stroke="#525252" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                        <line x1="100" y1="0" x2="0" y2="100" stroke="#525252" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                      </svg>
+                    </div>
+                    <div class="flex flex-col gap-1.5 flex-1">
+                      <div class="wf-skel-dark h-3 w-32"></div>
+                      <div class="wf-skel h-2.5 w-20"></div>
+                    </div>
+                  </div>
+                  <span class="wf-box px-sm py-0.5 font-micro text-micro text-text-secondary">Badge</span>
+                  <div class="flex flex-col items-end gap-1">
+                    <div class="wf-skel-dark h-2.5 w-12"></div>
+                    <div class="wf-skel h-2 w-10"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a href="../labs-directory/LabsDirectory.html" class="wf-box w-full h-10 flex items-center justify-center font-label text-label-md text-text-primary">CTA Button: Full Directory</a>
+        </article>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

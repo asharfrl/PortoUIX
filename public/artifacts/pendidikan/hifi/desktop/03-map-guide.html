@@ -1,0 +1,585 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Room Map &amp; Freshmen Guide — Faculty of Psychology UM</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F7F9FC',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'surface-hover': '#F8FAFC',
+        'border-default': '#E5EAF1',
+        'border-strong': '#CBD5E1',
+        'primary': '#1B3B82',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#152E66',
+        'primary-soft': '#EDF2FE',
+        'on-primary-soft': '#1B3B82',
+        'on-primary-muted': '#BFDBFE',
+        'secondary': '#0F766E',
+        'on-secondary': '#FFFFFF',
+        'mint-bg': '#CCFBF1',
+        'on-mint-bg': '#0F766E',
+        'mint-live-bg': '#F0FDFA',
+        'mint-seat': '#92F0DC',
+        'on-mint-seat': '#003733',
+        'live-dot': '#10B981',
+        'urgent': '#FACC15',
+        'on-urgent': '#1B3B82',
+        'deadline': '#FEF08A',
+        'on-deadline': '#854D0E',
+        'reserved': '#FFF7ED',
+        'on-reserved': '#C2410C',
+        'reserved-stroke': '#C2410C',
+        'offline': '#E2E8F0',
+        'on-offline': '#475569',
+        'text-primary': '#0F172A',
+        'text-secondary': '#475569',
+        'text-muted': '#64748B',
+      },
+      borderRadius: {
+        'xs': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'base': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '40px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'eyebrow': ['"Inter"', 'sans-serif'],
+        'micro': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-metric': ['36px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-metric-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '26px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '600' }],
+        'eyebrow': ['11px', { lineHeight: '14px', letterSpacing: '0.08em', fontWeight: '600' }],
+        'micro': ['10px', { lineHeight: '13px', letterSpacing: '0.02em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .noise-zone-hatch {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 6px,
+        rgba(194, 65, 12, 0.04) 6px,
+        rgba(194, 65, 12, 0.04) 8px
+      );
+    }
+  </style>
+</head>
+<body class="bg-canvas text-text-primary font-body antialiased selection:bg-primary-soft selection:text-primary">
+  <div class="min-h-[1024px] flex flex-col bg-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. TOP NAVIGATION BAR (Identical 64px header) -->
+    <header class="h-16 bg-surface border-b border-border-default px-base xl:px-2xl flex items-center justify-between gap-sm sticky top-0 z-30">
+      <!-- Left: Brand + Nav -->
+      <div class="flex items-center gap-md xl:gap-xl min-w-0">
+        <!-- Brand Mark -->
+        <a href="../academic-portal-dashboard/AcademicPortalDashboard.html" class="flex items-center gap-sm xl:gap-md shrink-0 group">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v18"></path>
+              <path d="M5 7c0 5 3.5 8 7 8s7-3 7-8"></path>
+              <path d="M9 21h6"></path>
+              <path d="M4 7h2"></path>
+              <path d="M18 7h2"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary leading-tight whitespace-nowrap">Faculty of Psychology</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted leading-tight whitespace-nowrap">Academic Portal &amp; E-Mading · UM</span>
+          </div>
+        </a>
+
+        <!-- Center-Left Nav Links (5 items) -->
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-xs shrink-0">
+          <a href="../academic-portal-dashboard/AcademicPortalDashboard.html" class="px-sm xl:px-md py-sm rounded text-text-secondary hover:bg-surface-hover hover:text-text-primary font-label text-label-md xl:text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="#schedule" class="px-sm xl:px-md py-sm rounded text-text-secondary hover:bg-surface-hover hover:text-text-primary font-label text-label-md xl:text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Schedule</span>
+          </a>
+          <a href="#e-mading" class="inline-flex items-center gap-xs xl:gap-sm px-sm xl:px-md py-sm rounded text-text-secondary hover:bg-surface-hover hover:text-text-primary font-label text-label-md xl:text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">E-Mading</span>
+            <span data-design-text-token="label-sm" class="px-sm py-0.5 rounded-full bg-mint-bg text-on-mint-bg font-label text-label-sm tabular-nums">12</span>
+          </a>
+          <a href="../labs-directory/LabsDirectory.html" class="px-sm xl:px-md py-sm rounded text-text-secondary hover:bg-surface-hover hover:text-text-primary font-label text-label-md xl:text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Labs &amp; Directory</span>
+          </a>
+          <a href="#map-guide" class="px-sm xl:px-md py-sm rounded bg-primary-soft text-primary font-label text-label-md xl:text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Map &amp; Guide</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Right Utilities -->
+      <div class="flex items-center gap-sm xl:gap-md shrink-0">
+        <!-- Global Search Bar -->
+        <div class="hidden md:flex items-center justify-between gap-xs w-44 xl:w-56 h-9 px-sm xl:px-md rounded bg-surface-subtle border border-border-default focus-within:border-primary focus-within:bg-surface transition-colors duration-state-change">
+          <div class="flex items-center gap-xs xl:gap-sm flex-1 min-w-0">
+            <span class="material-symbols-outlined text-text-muted text-title-md shrink-0" aria-hidden="true">search</span>
+            <input id="global-search" type="text" placeholder="Search courses, lecturers" aria-label="Search courses, lecturers" class="w-full bg-transparent border-0 p-0 font-body text-body-sm text-text-primary placeholder:text-text-muted focus:ring-0">
+          </div>
+          <kbd data-design-text-token="micro" class="px-1 py-0.5 rounded-xs bg-surface border border-border-default font-micro text-micro text-text-muted shrink-0">⌘K</kbd>
+        </div>
+
+        <!-- Deadlines Pill -->
+        <a href="#deadlines" class="hidden sm:inline-flex items-center gap-xs h-9 px-md rounded-full bg-deadline text-on-deadline hover:opacity-90 transition-opacity duration-state-change shrink-0 whitespace-nowrap">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">3 deadlines this week</span>
+        </a>
+
+        <!-- Notification Bell -->
+        <button type="button" aria-label="Notifications (4 unread)" class="relative w-9 h-9 rounded bg-surface border border-border-default flex items-center justify-center text-text-secondary hover:bg-surface-hover hover:border-border-strong hover:text-text-primary transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">notifications</span>
+          <span data-design-text-token="micro" class="absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-full bg-secondary text-on-secondary font-micro text-micro flex items-center justify-center tabular-nums border border-surface">4</span>
+        </button>
+
+        <!-- User Avatar -->
+        <button type="button" aria-label="Student profile AR" class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md hover:bg-primary-hover transition-colors duration-state-change shrink-0">
+          <span data-design-text-token="label-md">AR</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT SHELL -->
+    <main class="w-full max-w-screen-2xl mx-auto px-base xl:px-2xl py-lg flex flex-col gap-lg">
+
+      <!-- 2. MAIN 2-COLUMN WORKSPACE GRID (1.15fr left / 1fr right, 20px gap) -->
+      <div class="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-lg items-stretch">
+
+        <!-- LEFT PANEL CARD: 01 · INTERACTIVE CAMPUS ROOM MAP & ACOUSTIC ZONES -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border-default rounded-lg p-lg flex flex-col justify-between gap-md">
+          <div class="flex flex-col gap-md">
+            <!-- Header + Floor Selector -->
+            <div class="flex flex-wrap items-start justify-between gap-sm">
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-secondary">01 · INTERACTIVE CAMPUS ROOM MAP &amp; ACOUSTIC ZONES</span>
+                <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">Faculty of Psychology Floor Map</h1>
+              </div>
+
+              <!-- Floor Selector Segmented Tabs -->
+              <div id="floor-tabs" class="grid grid-cols-4 p-1 rounded bg-surface-subtle border border-border-default gap-1 shrink-0" role="tablist" aria-label="Building B floors">
+                <button type="button" role="tab" aria-selected="false" data-floor="1" class="floor-tab-btn px-sm py-1 rounded font-label text-label-sm text-text-secondary hover:text-text-primary transition-colors duration-state-change tabular-nums">Floor 1</button>
+                <button type="button" role="tab" aria-selected="false" data-floor="2" class="floor-tab-btn px-sm py-1 rounded font-label text-label-sm text-text-secondary hover:text-text-primary transition-colors duration-state-change tabular-nums">Floor 2</button>
+                <button type="button" role="tab" aria-selected="true" data-floor="3" class="floor-tab-btn px-sm py-1 rounded bg-surface text-text-primary font-label text-label-sm border border-border-default transition-colors duration-state-change tabular-nums">Floor 3</button>
+                <button type="button" role="tab" aria-selected="false" data-floor="4" class="floor-tab-btn px-sm py-1 rounded font-label text-label-sm text-text-secondary hover:text-text-primary transition-colors duration-state-change tabular-nums">Floor 4</button>
+              </div>
+            </div>
+
+            <!-- Map Filter Chips -->
+            <div id="map-filters" class="flex flex-wrap items-center gap-xs" role="group" aria-label="Filter rooms by type">
+              <button type="button" data-room-type="all" aria-pressed="true" class="map-filter-btn px-md py-1 rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change">All Rooms</button>
+              <button type="button" data-room-type="classroom" aria-pressed="false" class="map-filter-btn px-md py-1 rounded-full bg-surface border border-border-default text-text-secondary hover:bg-surface-hover hover:border-border-strong font-label text-label-sm transition-colors duration-state-change">Classrooms</button>
+              <button type="button" data-room-type="lab" aria-pressed="false" class="map-filter-btn px-md py-1 rounded-full bg-surface border border-border-default text-text-secondary hover:bg-surface-hover hover:border-border-strong font-label text-label-sm transition-colors duration-state-change">Labs</button>
+              <button type="button" data-room-type="quiet" aria-pressed="false" class="map-filter-btn px-md py-1 rounded-full bg-surface border border-border-default text-text-secondary hover:bg-surface-hover hover:border-border-strong font-label text-label-sm transition-colors duration-state-change">Quiet Study Zones</button>
+            </div>
+
+            <!-- Architectural 2D Flat Vector Floorplan Diagram -->
+            <div class="bg-canvas border border-border-default rounded-md p-base flex flex-col gap-sm">
+              <!-- Building Wing Labels -->
+              <div class="flex items-center justify-between px-xs">
+                <span id="floor-wing-label" data-design-text-token="micro" class="font-micro text-micro uppercase tracking-wider text-text-muted tabular-nums">BUILDING B · 3RD FLOOR · EAST TO WEST SCHEMATIC</span>
+                <span data-design-text-token="micro" class="font-micro text-micro uppercase tracking-wider text-secondary">NORTH ↑</span>
+              </div>
+
+              <!-- Schematic Grid: East Wing + Center Corridor + West Wing + Adjacent Workshop Perimeter -->
+              <div class="grid grid-cols-1 sm:grid-cols-[1fr_132px] gap-md items-stretch">
+
+                <!-- Main Building Floorplan -->
+                <div class="bg-surface border border-border-strong rounded p-md flex flex-col gap-md">
+                  <!-- Top Wing (East / North-facing rooms) -->
+                  <div class="grid grid-cols-3 gap-sm">
+                    <!-- Room B 3.12 (Active Relocated Class) -->
+                    <button type="button" data-type="classroom" data-room-name="Room B 3.12 · Building B, 3rd Floor" data-room-meta="Capacity: 45 seats · Projector &amp; AC Ready · Low ambient noise (East Wing)" class="map-room relative p-md rounded bg-primary text-on-primary text-left flex flex-col justify-between gap-sm hover:bg-primary-hover transition-colors duration-state-change min-h-24">
+                      <div class="flex items-center justify-between gap-xs">
+                        <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums">Room B 3.12</span>
+                        <span class="material-symbols-outlined text-title-md text-urgent" aria-hidden="true">campaign</span>
+                      </div>
+                      <span data-design-text-token="micro" class="inline-flex self-start px-1 py-0.5 rounded-xs bg-urgent text-on-urgent font-micro text-micro leading-tight">Moved here · PSI-2204 (09:40)</span>
+                    </button>
+
+                    <!-- Reading Lounge (Quiet Zone) -->
+                    <button type="button" data-type="quiet" data-room-name="Reading Lounge · Building B, 3rd Floor" data-room-meta="Capacity: 24 seats · Verified Quiet Zone · East Wing Acoustic Buffer" class="map-room p-md rounded bg-mint-bg border border-secondary text-on-mint-bg text-left flex flex-col justify-between gap-sm hover:opacity-90 transition-opacity duration-state-change min-h-24">
+                      <div class="flex items-center justify-between gap-xs">
+                        <span data-design-text-token="title-md" class="font-title text-title-md leading-tight">Reading Lounge</span>
+                        <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">volume_off</span>
+                      </div>
+                      <span data-design-text-token="micro" class="font-micro text-micro">Quiet Study Zone</span>
+                    </button>
+
+                    <!-- Room B 3.08 (Lecturer Wing - Quiet Zone) -->
+                    <button type="button" data-type="quiet" data-room-name="Room B 3.08 (Lecturer Wing) · Building B, 3rd Floor" data-room-meta="Anindya Kusuma, M.Psi. · Developmental Psychology · Consultation Quiet Zone" class="map-room p-md rounded bg-mint-bg border border-secondary text-on-mint-bg text-left flex flex-col justify-between gap-sm hover:opacity-90 transition-opacity duration-state-change min-h-24">
+                      <div class="flex items-center justify-between gap-xs">
+                        <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums leading-tight">Room B 3.08</span>
+                        <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">volume_off</span>
+                      </div>
+                      <span data-design-text-token="micro" class="font-micro text-micro">Lecturer Wing · Quiet</span>
+                    </button>
+                  </div>
+
+                  <!-- Center Corridor -->
+                  <div class="py-2 px-md rounded-xs bg-surface-subtle border border-border-default flex items-center justify-between">
+                    <div class="flex items-center gap-xs text-text-secondary">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">stairs</span>
+                      <span data-design-text-token="micro" class="font-micro text-micro uppercase tracking-wider">MAIN STAIRS &amp; LOBBY LIFT</span>
+                    </div>
+                    <span data-design-text-token="micro" class="font-micro text-micro uppercase tracking-wider text-text-secondary">CENTRAL CORRIDOR</span>
+                  </div>
+
+                  <!-- Bottom Wing (South / West-facing rooms) -->
+                  <div class="grid grid-cols-3 gap-sm">
+                    <!-- Lab B-305 (Computer Lab) -->
+                    <button type="button" data-type="lab" data-room-name="Lab B-305 · Building B, 3rd Floor" data-room-meta="40 PCs · SPSS 29 &amp; Jamovi · Enclosed Acoustic Door" class="map-room p-md rounded bg-primary-soft border border-primary text-primary text-left flex flex-col justify-between gap-sm hover:opacity-90 transition-opacity duration-state-change min-h-20">
+                      <div class="flex items-center justify-between gap-xs">
+                        <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums">Lab B-305</span>
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">desktop_windows</span>
+                      </div>
+                      <span data-design-text-token="micro" class="font-micro text-micro">Computer Lab · Research</span>
+                    </button>
+
+                    <!-- Room B 3.15 -->
+                    <button type="button" data-type="classroom" data-room-name="Room B 3.15 · Building B, 3rd Floor" data-room-meta="Lecturer Office · Bagas Prasetyo, M.Psi. · Industrial Psychology" class="map-room p-md rounded bg-surface-subtle border border-border-strong text-text-primary text-left flex flex-col justify-between gap-sm hover:bg-surface-hover transition-colors duration-state-change min-h-20">
+                      <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums">Room B 3.15</span>
+                      <span data-design-text-token="micro" class="font-micro text-micro text-text-secondary">Faculty Office</span>
+                    </button>
+
+                    <!-- Room B 3.19 -->
+                    <button type="button" data-type="classroom" data-room-name="Room B 3.19 · Building B, 3rd Floor" data-room-meta="Seminar Room · 30 seats · West Perimeter (Use closed windows 08:00–15:00)" class="map-room p-md rounded bg-surface-subtle border border-border-strong text-text-primary text-left flex flex-col justify-between gap-sm hover:bg-surface-hover transition-colors duration-state-change min-h-20">
+                      <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums">Room B 3.19</span>
+                      <span data-design-text-token="micro" class="font-micro text-micro text-text-secondary">Seminar Room</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Right/West Perimeter Boundary: Mechanical Engineering Workshop Noise Zone -->
+                <div class="rounded bg-reserved noise-zone-hatch border-2 border-dashed border-reserved-stroke p-md flex flex-col justify-between gap-sm text-on-deadline">
+                  <div class="flex items-center gap-xs">
+                    <span class="material-symbols-outlined text-headline-sm shrink-0" aria-hidden="true">volume_up</span>
+                    <span data-design-text-token="micro" class="font-micro text-micro uppercase tracking-wider">WEST PERIMETER</span>
+                  </div>
+                  <div class="flex flex-col gap-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md leading-snug">Adjacent: Mechanical Engineering Workshop</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums leading-snug">High daytime workshop noise zone (08:00–15:00)</span>
+                  </div>
+                  <span data-design-text-token="micro" class="font-micro text-micro uppercase">Acoustic Advisory</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Compact Legend -->
+            <div class="flex flex-wrap items-center gap-base">
+              <div class="flex items-center gap-xs">
+                <span class="w-3 h-3 rounded-xs bg-primary inline-block"></span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Active / Relocated Class</span>
+              </div>
+              <div class="flex items-center gap-xs">
+                <span class="w-3 h-3 rounded-xs bg-mint-bg border border-secondary inline-block"></span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Verified Quiet Zone</span>
+              </div>
+              <div class="flex items-center gap-xs">
+                <span class="w-3 h-3 rounded-xs bg-primary-soft border border-primary inline-block"></span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Computer Lab</span>
+              </div>
+              <div class="flex items-center gap-xs">
+                <span class="w-3 h-3 rounded-xs bg-reserved border border-dashed border-reserved-stroke inline-block"></span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Adjacent Workshop Noise Zone</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Selected Room Detail Bar -->
+          <footer class="p-md rounded-md bg-surface-subtle border border-border-default flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span id="selected-room-title" data-design-text-token="title-md" class="font-title text-title-md text-text-primary tabular-nums">Room B 3.12 · Building B, 3rd Floor</span>
+              <span id="selected-room-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary tabular-nums">Capacity: 45 seats · Projector &amp; AC Ready · Low ambient noise (East Wing)</span>
+            </div>
+            <button id="route-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-xs h-9 px-md rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions_walk</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Get walking route from main lobby</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- RIGHT PANEL CARD: 02 · FRESHMEN ACADEMIC GUIDE & FAQ (CLASS OF 2026) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border-default rounded-lg p-lg flex flex-col gap-md">
+          <!-- Header -->
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-secondary">02 · FRESHMEN ACADEMIC GUIDE &amp; FAQ (CLASS OF 2026)</span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">Freshmen Guide &amp; Essential SOPs</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Verified operational guidance for Psychology students</p>
+          </div>
+
+          <!-- Category Pill Filters -->
+          <div id="guide-filters" class="flex flex-wrap items-center gap-xs" role="group" aria-label="Filter guide topics">
+            <button type="button" data-topic="all" aria-pressed="true" class="guide-filter-btn px-md py-1 rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change">All Topics</button>
+            <button type="button" data-topic="campus" aria-pressed="false" class="guide-filter-btn px-md py-1 rounded-full bg-surface border border-border-default text-text-secondary hover:bg-surface-hover hover:border-border-strong font-label text-label-sm transition-colors duration-state-change">Campus Tips</button>
+            <button type="button" data-topic="links" aria-pressed="false" class="guide-filter-btn px-md py-1 rounded-full bg-surface border border-border-default text-text-secondary hover:bg-surface-hover hover:border-border-strong font-label text-label-sm transition-colors duration-state-change">Course Links</button>
+            <button type="button" data-topic="attendance" aria-pressed="false" class="guide-filter-btn px-md py-1 rounded-full bg-surface border border-border-default text-text-secondary hover:bg-surface-hover hover:border-border-strong font-label text-label-sm transition-colors duration-state-change">Attendance</button>
+            <button type="button" data-topic="practicum" aria-pressed="false" class="guide-filter-btn px-md py-1 rounded-full bg-surface border border-border-default text-text-secondary hover:bg-surface-hover hover:border-border-strong font-label text-label-sm transition-colors duration-state-change">Practicum</button>
+          </div>
+
+          <!-- 4 Structured Information Cards (12px gaps) -->
+          <div class="flex flex-col gap-md">
+
+            <!-- Card 1: COURSE MATERIALS QUICK-LINKS HUB -->
+            <section data-topic="links" class="guide-card bg-surface border border-border-default rounded-md p-md flex flex-col gap-sm">
+              <div class="flex items-start gap-md">
+                <div class="w-9 h-9 rounded bg-primary-soft text-primary flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined text-headline-sm">folder_open</span>
+                </div>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-text-primary">Where to Find Course Materials &amp; Assignments</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Avoid scattered WhatsApp links—access official faculty repositories here.</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-sm">
+                <a href="#sipejar" class="inline-flex items-center gap-1 px-md py-1 rounded bg-surface border border-border-default text-primary hover:bg-primary-soft hover:border-primary font-label text-label-sm transition-colors duration-state-change">
+                  <span>SIPEJAR LMS</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a href="#drive" class="inline-flex items-center gap-1 px-md py-1 rounded bg-surface border border-border-default text-primary hover:bg-primary-soft hover:border-primary font-label text-label-sm transition-colors duration-state-change">
+                  <span>Official Course Google Drive</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a href="#bem" class="inline-flex items-center gap-1 px-md py-1 rounded bg-surface border border-border-default text-primary hover:bg-primary-soft hover:border-primary font-label text-label-sm transition-colors duration-state-change">
+                  <span>BEM &amp; Academic Notices</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </section>
+
+            <!-- Card 2: SIAKAD VS. PAPER ATTENDANCE SYNC GUIDE -->
+            <section data-topic="attendance" class="guide-card bg-surface border border-border-default rounded-md p-md flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-text-primary">Attendance Policy: SIAKAD vs. Paper Signature</h3>
+                <span data-design-text-token="micro" class="px-sm py-0.5 rounded-full bg-mint-bg text-on-mint-bg font-micro text-micro shrink-0">Sync Required</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+                <div class="p-sm rounded bg-surface-subtle border border-border-default flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">SIAKAD Digital Check-In</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Scan QR/token during class window; primary official record.</span>
+                </div>
+                <div class="p-sm rounded bg-surface-subtle border border-border-default flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary">Paper Attendance Sheet</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary tabular-nums">Backup verification signed in room; report mismatches to Academic Affairs within 48 hours.</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Card 3: WORKSHOP NOISE & QUIET-ZONE TIPS -->
+            <section data-topic="campus" class="guide-card bg-reserved border border-reserved-stroke rounded-md p-md flex flex-col gap-sm">
+              <div class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-on-reserved text-title-md shrink-0" aria-hidden="true">volume_up</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-reserved">Managing Adjacent Mechanical Engineering Workshop Noise</h3>
+              </div>
+              <ul class="flex flex-col gap-1 pl-base list-disc font-body text-body-sm text-on-reserved tabular-nums">
+                <li>Peak noise hours: 08:00–15:00 along the West Wing perimeter.</li>
+                <li>Recommended quiet study spots: East Wing Reading Lounge (Floor 3), Faculty Library, and enclosed Lab B-204 during open hours.</li>
+              </ul>
+            </section>
+
+            <!-- Card 4: CHILD-SUBJECT PRACTICUM WORKFLOW (FRESHMEN SOP) -->
+            <section data-topic="practicum" class="guide-card bg-surface border border-border-default rounded-md p-md flex flex-col gap-sm">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-text-primary">Child-Subject Practicum Guide (Elementary School &amp; Daycare Partners)</h3>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-sm">
+                <!-- Step 1 -->
+                <div class="p-sm rounded bg-surface-subtle border border-border-default flex flex-col gap-1">
+                  <span data-design-text-token="micro" class="w-5 h-5 rounded-full bg-primary text-on-primary font-micro text-micro flex items-center justify-center tabular-nums">1</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary leading-tight">Faculty Referral Letter</span>
+                  <span data-design-text-token="micro" class="font-micro text-micro text-text-secondary font-normal leading-tight">Request via Academic Affairs</span>
+                </div>
+                <!-- Step 2 -->
+                <div class="p-sm rounded bg-surface-subtle border border-border-default flex flex-col gap-1">
+                  <span data-design-text-token="micro" class="w-5 h-5 rounded-full bg-primary text-on-primary font-micro text-micro flex items-center justify-center tabular-nums">2</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary leading-tight">Partner School / Daycare Approval</span>
+                  <span data-design-text-token="micro" class="font-micro text-micro text-text-secondary font-normal leading-tight">Confirm schedule &amp; site</span>
+                </div>
+                <!-- Step 3 -->
+                <div class="p-sm rounded bg-surface-subtle border border-border-default flex flex-col gap-1">
+                  <span data-design-text-token="micro" class="w-5 h-5 rounded-full bg-primary text-on-primary font-micro text-micro flex items-center justify-center tabular-nums">3</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary leading-tight">Parental Informed Consent</span>
+                  <span data-design-text-token="micro" class="font-micro text-micro text-text-secondary font-normal leading-tight">Collect signed forms before observation</span>
+                </div>
+                <!-- Step 4 -->
+                <div class="p-sm rounded bg-surface-subtle border border-border-default flex flex-col gap-1">
+                  <span data-design-text-token="micro" class="w-5 h-5 rounded-full bg-primary text-on-primary font-micro text-micro flex items-center justify-center tabular-nums">4</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary leading-tight">Supervised Observation &amp; Logbook</span>
+                  <span data-design-text-token="micro" class="font-micro text-micro text-text-secondary font-normal leading-tight">Submit verified report</span>
+                </div>
+              </div>
+              <div class="pt-xs border-t border-border-default">
+                <a href="#practicum-sop" class="inline-flex items-center gap-xs text-secondary hover:text-primary font-label text-label-sm transition-colors duration-state-change">
+                  <span>Download Practicum SOP &amp; Consent Template (PDF)</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </section>
+
+          </div>
+        </article>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Floor Tabs
+      var floorBtns = document.querySelectorAll(".floor-tab-btn");
+      var wingLabel = document.getElementById("floor-wing-label");
+      var floorNames = {
+        "1": "BUILDING B · 1ST FLOOR · LOBBY & ADMINISTRATION",
+        "2": "BUILDING B · 2ND FLOOR · AUDITORIUM & LAB B-204",
+        "3": "BUILDING B · 3RD FLOOR · EAST TO WEST SCHEMATIC",
+        "4": "BUILDING B · 4TH FLOOR · CLINICAL & SOCIAL WING"
+      };
+      floorBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var fl = btn.getAttribute("data-floor");
+          floorBtns.forEach(function (b) {
+            b.setAttribute("aria-selected", "false");
+            b.className = "floor-tab-btn px-sm py-1 rounded font-label text-label-sm text-text-secondary hover:text-text-primary transition-colors duration-state-change tabular-nums";
+          });
+          btn.setAttribute("aria-selected", "true");
+          btn.className = "floor-tab-btn px-sm py-1 rounded bg-surface text-text-primary font-label text-label-sm border border-border-default transition-colors duration-state-change tabular-nums";
+          if (wingLabel && floorNames[fl]) {
+            wingLabel.textContent = floorNames[fl];
+          }
+        });
+      });
+
+      // 2. Map Room Filter Chips
+      var mapFilterBtns = document.querySelectorAll(".map-filter-btn");
+      var mapRooms = document.querySelectorAll(".map-room");
+      mapFilterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var rType = btn.getAttribute("data-room-type");
+          mapFilterBtns.forEach(function (b) {
+            b.setAttribute("aria-pressed", "false");
+            b.className = "map-filter-btn px-md py-1 rounded-full bg-surface border border-border-default text-text-secondary hover:bg-surface-hover hover:border-border-strong font-label text-label-sm transition-colors duration-state-change";
+          });
+          btn.setAttribute("aria-pressed", "true");
+          btn.className = "map-filter-btn px-md py-1 rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change";
+
+          mapRooms.forEach(function (room) {
+            if (rType === "all" || room.getAttribute("data-type") === rType) {
+              room.classList.remove("opacity-30");
+            } else {
+              room.classList.add("opacity-30");
+            }
+          });
+        });
+      });
+
+      // 3. Clickable Map Rooms -> Update Room Detail Bar
+      var roomTitleEl = document.getElementById("selected-room-title");
+      var roomMetaEl = document.getElementById("selected-room-meta");
+      mapRooms.forEach(function (room) {
+        room.addEventListener("click", function () {
+          var name = room.getAttribute("data-room-name");
+          var meta = room.getAttribute("data-room-meta");
+          if (roomTitleEl && name) roomTitleEl.textContent = name;
+          if (roomMetaEl && meta) roomMetaEl.textContent = meta;
+        });
+      });
+
+      // 4. Guide Topic Filter Pills
+      var guideBtns = document.querySelectorAll(".guide-filter-btn");
+      var guideCards = document.querySelectorAll(".guide-card");
+      guideBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var topic = btn.getAttribute("data-topic");
+          guideBtns.forEach(function (b) {
+            b.setAttribute("aria-pressed", "false");
+            b.className = "guide-filter-btn px-md py-1 rounded-full bg-surface border border-border-default text-text-secondary hover:bg-surface-hover hover:border-border-strong font-label text-label-sm transition-colors duration-state-change";
+          });
+          btn.setAttribute("aria-pressed", "true");
+          btn.className = "guide-filter-btn px-md py-1 rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change";
+
+          guideCards.forEach(function (card) {
+            if (topic === "all" || card.getAttribute("data-topic") === topic) {
+              card.hidden = false;
+            } else {
+              card.hidden = true;
+            }
+          });
+        });
+      });
+
+      // 5. Cmd/Ctrl+K Search Focus
+      document.addEventListener("keydown", function (e) {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          var input = document.getElementById("global-search");
+          if (input) input.focus();
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

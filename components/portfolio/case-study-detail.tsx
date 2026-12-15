@@ -47,9 +47,9 @@ import {
   CaseStudy,
   Locale,
   ScreenArtifact,
-  team,
   UserFlowStep,
 } from "@/config/portfolio-content";
+import { teamMembers } from "@/config/team";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/providers/language-provider";
 
@@ -227,8 +227,10 @@ function FlowNodeBadge({ type }: { type: UserFlowStep["type"] }) {
     start: "rounded-full bg-emerald-600 text-white border-emerald-600",
     end: "rounded-full bg-slate-900 text-white border-slate-900 dark:bg-slate-100 dark:text-slate-900",
     page: "rounded-md bg-card text-foreground border-border",
-    decision: "rounded-md bg-amber-100 text-amber-950 border-amber-400 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-700",
-    interaction: "rounded-md bg-blue-100 text-blue-950 border-blue-400 dark:bg-blue-950/60 dark:text-blue-200 dark:border-blue-700",
+    decision:
+      "rounded-md bg-amber-100 text-amber-950 border-amber-400 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-700",
+    interaction:
+      "rounded-md bg-blue-100 text-blue-950 border-blue-400 dark:bg-blue-950/60 dark:text-blue-200 dark:border-blue-700",
   };
   return (
     <span
@@ -525,7 +527,7 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
   return (
     <ClientPageWrapper>
       <div className="container max-w-5xl py-6 my-8 space-y-10">
-        {/* Semantic Breadcrumb (Menghapus duplikasi tombol < Back to Home karena < Home sudah ada di Top Navbar) */}
+        {/* Semantic Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
           className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground"
@@ -634,7 +636,7 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
                 {report.overview.summary[locale]}
               </p>
 
-              {/* Progressive Disclosure Accordion for Team Roles & Tools */}
+              {/* Progressive Disclosure Accordion for Team Roles & Tools (Synced with config/team.ts) */}
               <div className="rounded-lg border border-border overflow-hidden">
                 <button
                   type="button"
@@ -657,11 +659,19 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
                 {showTeamTools && (
                   <div id="panel-team-tools" className="border-t border-border p-4 space-y-4">
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                      {team.members.map((m) => (
-                        <div key={m.name} className="rounded-lg border border-border p-3 space-y-1">
+                      {teamMembers.map((m) => (
+                        <div
+                          key={m.id}
+                          className="rounded-lg border border-border p-3.5 space-y-1.5"
+                        >
                           <div className="text-xs font-bold text-foreground">{m.name}</div>
-                          <div className="text-[11px] font-medium text-primary">{m.role[locale]}</div>
-                          <p className="text-[11px] leading-snug text-muted-foreground">
+                          <div className="text-[11px] font-semibold text-primary">
+                            {m.role[locale]}
+                          </div>
+                          <div className="inline-block rounded border border-border bg-muted/50 px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
+                            {m.sectorTag[locale]}
+                          </div>
+                          <p className="text-[11px] leading-relaxed text-muted-foreground pt-0.5">
                             {m.focus[locale]}
                           </p>
                         </div>
@@ -718,7 +728,6 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
             <p className="text-xs text-muted-foreground">{copy.bab2Sub}</p>
           </div>
 
-          {/* Interactive Before vs. Design Decision Scenario Inspector (Adapted from Kelompok 4 strength, zero hype jargon) */}
           {artifacts && activeScenario && (
             <div className="rounded-xl border border-border bg-card p-5 space-y-4">
               <div
@@ -833,7 +842,11 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
               <h2 className="font-heading text-xl sm:text-2xl font-bold">{copy.bab3}</h2>
             </div>
 
-            <div role="tablist" aria-label="Tab Riset" className="inline-flex rounded-lg border border-border bg-muted p-1">
+            <div
+              role="tablist"
+              aria-label="Tab Riset"
+              className="inline-flex rounded-lg border border-border bg-muted p-1"
+            >
               {(["collection", "affinity", "define"] as const).map((tab) => (
                 <button
                   key={tab}
@@ -890,7 +903,6 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
                 </div>
               </div>
 
-              {/* Compact Competitive Cards (Clickable for full gap analysis) */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {report.research.secondaryCollection.competitiveAnalysis.map((comp) => (
                   <button
@@ -901,8 +913,14 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
                         eyebrow: "Competitive Analysis",
                         title: comp.competitor,
                         sections: [
-                          { heading: locale === "id" ? "Kelebihan" : "Strengths", content: comp.strength[locale] },
-                          { heading: locale === "id" ? "Kesenjangan yang Dijawab" : "Identified Gap", content: comp.gap[locale] },
+                          {
+                            heading: locale === "id" ? "Kelebihan" : "Strengths",
+                            content: comp.strength[locale],
+                          },
+                          {
+                            heading: locale === "id" ? "Kesenjangan yang Dijawab" : "Identified Gap",
+                            content: comp.gap[locale],
+                          },
                         ],
                       })
                     }
@@ -935,7 +953,12 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
                       setDetailModal({
                         eyebrow: "Research Synthesis Pipeline",
                         title: stage.stage[locale],
-                        sections: [{ heading: locale === "id" ? "Rincian Temuan" : "Detailed Findings", content: stage.items[locale] }],
+                        sections: [
+                          {
+                            heading: locale === "id" ? "Rincian Temuan" : "Detailed Findings",
+                            content: stage.items[locale],
+                          },
+                        ],
                       })
                     }
                     className="group flex flex-col justify-between rounded-xl border border-border bg-card p-5 text-left transition-colors hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -953,7 +976,10 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
                       </ul>
                     </div>
                     <div className="mt-4 inline-flex items-center gap-1 text-[11px] font-semibold text-primary">
-                      <span>{stage.items[locale].length} {locale === "id" ? "poin temuan" : "findings"}</span>
+                      <span>
+                        {stage.items[locale].length}{" "}
+                        {locale === "id" ? "poin temuan" : "findings"}
+                      </span>
                       <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
                     </div>
                   </button>
@@ -977,7 +1003,10 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
                         sections: [
                           { heading: "POV Statement", content: row.pov[locale] },
                           { heading: "How Might We (HMW)", content: row.hmw[locale] },
-                          { heading: "Research Question (Turunan HMW)", content: row.researchQuestion[locale] },
+                          {
+                            heading: "Research Question (Turunan HMW)",
+                            content: row.researchQuestion[locale],
+                          },
                         ],
                       })
                     }
@@ -1015,9 +1044,15 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
           <div className="rounded-xl border border-border bg-card p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-heading text-base font-bold">
-                4.1 {locale === "id" ? "Keputusan Fitur & Batasan Solusi" : "Feature Decisions & Scope Restraint"}
+                4.1{" "}
+                {locale === "id"
+                  ? "Keputusan Fitur & Batasan Solusi"
+                  : "Feature Decisions & Scope Restraint"}
               </h3>
-              <div role="tablist" className="inline-flex rounded-lg border border-border bg-muted p-1">
+              <div
+                role="tablist"
+                className="inline-flex rounded-lg border border-border bg-muted p-1"
+              >
                 {(["inScope", "outScope"] as const).map((tab) => (
                   <button
                     key={tab}
@@ -1041,7 +1076,10 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
             {scopeTab === "inScope" ? (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {report.solution.featureDecisions.map((item) => (
-                  <div key={item.feature.en} className="rounded-lg border border-border bg-muted/20 p-3.5">
+                  <div
+                    key={item.feature.en}
+                    className="rounded-lg border border-border bg-muted/20 p-3.5"
+                  >
                     <div className="flex items-start gap-2 text-xs sm:text-sm font-semibold text-foreground">
                       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                       <span>{item.feature[locale]}</span>
@@ -1079,7 +1117,10 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
                 <GitBranch className="h-4 w-4" style={{ color: primaryAccent }} />
                 4.2 Sitemap &amp; User Flow (Look-Back Decision)
               </h3>
-              <div role="tablist" className="inline-flex rounded-lg border border-border bg-muted p-1">
+              <div
+                role="tablist"
+                className="inline-flex rounded-lg border border-border bg-muted p-1"
+              >
                 {(["sitemap", "flowA", "flowB"] as const).map((tab) => (
                   <button
                     key={tab}
@@ -1113,11 +1154,16 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
                 <div
                   className={cn(
                     "grid grid-cols-1 sm:grid-cols-2 gap-3",
-                    report.solution.sitemap.branches.length >= 5 ? "lg:grid-cols-5" : "lg:grid-cols-4"
+                    report.solution.sitemap.branches.length >= 5
+                      ? "lg:grid-cols-5"
+                      : "lg:grid-cols-4"
                   )}
                 >
                   {report.solution.sitemap.branches.map((branch) => (
-                    <div key={branch.title.en} className="rounded-lg border border-border bg-muted/20 p-3.5 space-y-2">
+                    <div
+                      key={branch.title.en}
+                      className="rounded-lg border border-border bg-muted/20 p-3.5 space-y-2"
+                    >
                       <div className="border-b border-border pb-1.5 text-xs font-bold text-foreground">
                         {branch.title[locale]}
                       </div>
@@ -1190,7 +1236,10 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
                   {report.solution.designSystem.aestheticNote[locale]}
                 </p>
               </div>
-              <div role="tablist" className="flex flex-wrap rounded-lg border border-border bg-muted p-1">
+              <div
+                role="tablist"
+                className="flex flex-wrap rounded-lg border border-border bg-muted p-1"
+              >
                 {(["colors", "typography", "icons", "buttons"] as const).map((tab) => (
                   <button
                     key={tab}
@@ -1215,9 +1264,21 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
               <div className="space-y-4">
                 {(
                   [
-                    { label: locale === "id" ? "Warna Primer (Primary)" : "Primary Colors", items: report.solution.designSystem.primaryColors },
-                    { label: locale === "id" ? "Warna Sekunder & Semantik (Secondary)" : "Secondary & Semantic Colors", items: report.solution.designSystem.secondaryColors },
-                    { label: locale === "id" ? "Netral & Permukaan" : "Neutral & Surfaces", items: report.solution.designSystem.neutralColors },
+                    {
+                      label: locale === "id" ? "Warna Primer (Primary)" : "Primary Colors",
+                      items: report.solution.designSystem.primaryColors,
+                    },
+                    {
+                      label:
+                        locale === "id"
+                          ? "Warna Sekunder & Semantik (Secondary)"
+                          : "Secondary & Semantic Colors",
+                      items: report.solution.designSystem.secondaryColors,
+                    },
+                    {
+                      label: locale === "id" ? "Netral & Permukaan" : "Neutral & Surfaces",
+                      items: report.solution.designSystem.neutralColors,
+                    },
                   ] as const
                 ).map((group) => (
                   <div key={group.label} className="space-y-2">
@@ -1226,7 +1287,10 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
                       {group.items.map((c) => (
-                        <div key={c.token} className="flex items-start gap-2.5 rounded-lg border border-border p-2.5">
+                        <div
+                          key={c.token}
+                          className="flex items-start gap-2.5 rounded-lg border border-border p-2.5"
+                        >
                           <div
                             className="h-9 w-9 shrink-0 rounded-md border border-black/10"
                             style={{ backgroundColor: c.hex }}
@@ -1251,7 +1315,10 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
             {dsTab === "typography" && (
               <div className="divide-y divide-border">
                 {report.solution.designSystem.typography.map((tp) => (
-                  <div key={tp.role} className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-3">
+                  <div
+                    key={tp.role}
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-3"
+                  >
                     <div>
                       <div className="text-xs font-bold text-foreground">{tp.role}</div>
                       <div className="font-mono text-[11px] text-muted-foreground">
@@ -1278,7 +1345,10 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
                 </ul>
                 <div className="flex flex-wrap gap-2">
                   {report.solution.designSystem.iconography.categories[locale].map((cat) => (
-                    <span key={cat} className="rounded-md border border-border bg-muted/40 px-2.5 py-1 text-xs">
+                    <span
+                      key={cat}
+                      className="rounded-md border border-border bg-muted/40 px-2.5 py-1 text-xs"
+                    >
                       {cat}
                     </span>
                   ))}
@@ -1289,9 +1359,14 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
             {dsTab === "buttons" && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {report.solution.designSystem.buttons.map((btn) => (
-                  <div key={btn.name.en} className="rounded-lg border border-border bg-muted/20 p-4 space-y-2.5">
+                  <div
+                    key={btn.name.en}
+                    className="rounded-lg border border-border bg-muted/20 p-4 space-y-2.5"
+                  >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-semibold text-foreground">{btn.name[locale]}</span>
+                      <span className="text-xs font-semibold text-foreground">
+                        {btn.name[locale]}
+                      </span>
                       <span
                         className={cn(
                           "rounded-full px-2 py-0.5 text-[10px] font-bold uppercase",
@@ -1326,7 +1401,11 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
           <div className="rounded-xl border border-border bg-card p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h3 className="font-heading text-base font-bold">4.4 {copy.showcaseTitle}</h3>
-              <div role="tablist" aria-label="Mode Pratinjau Desain" className="flex flex-wrap rounded-lg border border-border bg-muted p-1">
+              <div
+                role="tablist"
+                aria-label="Mode Pratinjau Desain"
+                className="flex flex-wrap rounded-lg border border-border bg-muted p-1"
+              >
                 {(["lofi", "hifi", "split", "prototype"] as const).map((tab) => (
                   <button
                     key={tab}
@@ -1351,7 +1430,6 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
 
             {showcaseTab !== "prototype" && activeScreen ? (
               <div className="space-y-4">
-                {/* Viewport Switcher + Screen Selector + Actions */}
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
                   <div className="flex flex-wrap items-center gap-1.5">
                     {availableViewports.map((vp) => (
@@ -1382,20 +1460,33 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
                           type="button"
                           onClick={() =>
                             setFullscreenIframe({
-                              src: showcaseTab === "lofi" ? activeHtmlPaths.lofiHtml : activeHtmlPaths.hifiHtml,
+                              src:
+                                showcaseTab === "lofi"
+                                  ? activeHtmlPaths.lofiHtml
+                                  : activeHtmlPaths.hifiHtml,
                               title: `${activeScreen.name[locale]} (${showcaseTab.toUpperCase()})`,
                             })
                           }
-                          className={cn(buttonVariants({ variant: "outline", size: "sm" }), "h-8 gap-1.5 text-xs")}
+                          className={cn(
+                            buttonVariants({ variant: "outline", size: "sm" }),
+                            "h-8 gap-1.5 text-xs"
+                          )}
                         >
                           <Maximize2 className="h-3.5 w-3.5" />
                           {copy.fullscreen}
                         </button>
                         <a
-                          href={showcaseTab === "lofi" ? activeHtmlPaths.lofiHtml : activeHtmlPaths.hifiHtml}
+                          href={
+                            showcaseTab === "lofi"
+                              ? activeHtmlPaths.lofiHtml
+                              : activeHtmlPaths.hifiHtml
+                          }
                           target="_blank"
                           rel="noopener noreferrer"
-                          className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "h-8 gap-1 text-xs")}
+                          className={cn(
+                            buttonVariants({ variant: "ghost", size: "sm" }),
+                            "h-8 gap-1 text-xs"
+                          )}
                         >
                           <ExternalLink className="h-3.5 w-3.5" />
                           {copy.openTab}
@@ -1405,7 +1496,6 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
                   </div>
                 </div>
 
-                {/* Screen Selector Pills */}
                 <div className="flex flex-wrap gap-1.5">
                   {filteredScreens.map((sc) => (
                     <button
@@ -1424,7 +1514,6 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
                   ))}
                 </div>
 
-                {/* Single Lo-Fi / Hi-Fi Interactive Frame OR Side-by-Side Split Compare */}
                 {showcaseTab === "split" ? (
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                     <div className="space-y-2">
@@ -1486,7 +1575,11 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
                   </div>
                 ) : (
                   <ScaledDeviceIframe
-                    src={showcaseTab === "lofi" ? activeHtmlPaths.lofiHtml : activeHtmlPaths.hifiHtml}
+                    src={
+                      showcaseTab === "lofi"
+                        ? activeHtmlPaths.lofiHtml
+                        : activeHtmlPaths.hifiHtml
+                    }
                     title={`${activeScreen.name[locale]} ${showcaseTab.toUpperCase()}`}
                     viewport={activeScreen.viewport}
                     mode={showcaseTab === "lofi" ? "lofi" : "hifi"}
@@ -1499,9 +1592,7 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
                 )}
               </div>
             ) : (
-              /* Embedded Live Working Prototype (React/Vite) + Figma Embed (Click-to-Load) */
               <div className="space-y-5">
-                {/* 1. Working Interactive React/Vite Prototype */}
                 <div className="rounded-xl border border-border overflow-hidden">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-muted/40 px-4 py-3">
                     <div className="text-xs sm:text-sm font-semibold text-foreground">
@@ -1516,7 +1607,10 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
                             title: report.solution.prototypeLinks.liveDemoLabel[locale],
                           })
                         }
-                        className={cn(buttonVariants({ variant: "outline", size: "sm" }), "h-8 gap-1.5 text-xs")}
+                        className={cn(
+                          buttonVariants({ variant: "outline", size: "sm" }),
+                          "h-8 gap-1.5 text-xs"
+                        )}
                       >
                         <Maximize2 className="h-3.5 w-3.5" /> {copy.fullscreen}
                       </button>
@@ -1524,7 +1618,10 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
                         href={livePrototypeUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "h-8 gap-1 text-xs")}
+                        className={cn(
+                          buttonVariants({ variant: "ghost", size: "sm" }),
+                          "h-8 gap-1 text-xs"
+                        )}
                       >
                         <ExternalLink className="h-3.5 w-3.5" /> {copy.openTab}
                       </a>
@@ -1556,7 +1653,6 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
                   )}
                 </div>
 
-                {/* 2. Figma Interactive Prototype Embed */}
                 <div className="rounded-xl border border-border overflow-hidden">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-muted/40 px-4 py-3">
                     <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-foreground">
@@ -1567,7 +1663,10 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
                       href={figmaShareUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={cn(buttonVariants({ variant: "outline", size: "sm" }), "h-8 gap-1.5 text-xs")}
+                      className={cn(
+                        buttonVariants({ variant: "outline", size: "sm" }),
+                        "h-8 gap-1.5 text-xs"
+                      )}
                     >
                       <ExternalLink className="h-3.5 w-3.5" /> Figma
                     </a>
@@ -1587,7 +1686,10 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
                         <button
                           type="button"
                           onClick={() => setFigmaMounted(true)}
-                          className={cn(buttonVariants({ variant: "outline", size: "sm" }), "gap-2")}
+                          className={cn(
+                            buttonVariants({ variant: "outline", size: "sm" }),
+                            "gap-2"
+                          )}
                         >
                           <Figma className="h-4 w-4" />
                           Muat Embed Figma
@@ -1613,7 +1715,11 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
               <h2 className="font-heading text-xl sm:text-2xl font-bold">{copy.bab5}</h2>
             </div>
 
-            <div role="tablist" aria-label="Tab Testing" className="inline-flex rounded-lg border border-border bg-muted p-1">
+            <div
+              role="tablist"
+              aria-label="Tab Testing"
+              className="inline-flex rounded-lg border border-border bg-muted p-1"
+            >
               {(["metrics", "tasks", "iterations"] as const).map((tab) => (
                 <button
                   key={tab}
@@ -1645,11 +1751,17 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                 {report.testing.metrics.map((metric) => (
-                  <div key={metric.name} className="rounded-xl border border-border bg-card p-4 space-y-1">
+                  <div
+                    key={metric.name}
+                    className="rounded-xl border border-border bg-card p-4 space-y-1"
+                  >
                     <div className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                       {metric.name}
                     </div>
-                    <div className="font-heading text-xl font-bold tabular-nums" style={{ color: primaryAccent }}>
+                    <div
+                      className="font-heading text-xl font-bold tabular-nums"
+                      style={{ color: primaryAccent }}
+                    >
                       {metric.target}
                     </div>
                     <p className="text-xs leading-relaxed text-muted-foreground">
@@ -1664,7 +1776,10 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
           {testingTab === "tasks" && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
               {report.testing.tasks.map((task) => (
-                <div key={task.code} className="rounded-xl border border-border bg-card p-4 space-y-2">
+                <div
+                  key={task.code}
+                  className="rounded-xl border border-border bg-card p-4 space-y-2"
+                >
                   <div className="flex items-center justify-between gap-2">
                     <span className="rounded bg-muted px-2 py-0.5 font-mono text-xs font-bold text-foreground">
                       {task.code}
@@ -1677,7 +1792,8 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
                     {task.scenario[locale]}
                   </p>
                   <p className="text-xs leading-relaxed text-muted-foreground border-t border-border pt-2">
-                    <strong className="text-foreground">Target:</strong> {task.successCriteria[locale]}
+                    <strong className="text-foreground">Target:</strong>{" "}
+                    {task.successCriteria[locale]}
                   </p>
                 </div>
               ))}
@@ -1687,7 +1803,10 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
           {testingTab === "iterations" && (
             <div className="space-y-3.5">
               {report.testing.iterations.map((iter) => (
-                <div key={iter.area.en} className="rounded-xl border border-border bg-card p-5 space-y-3">
+                <div
+                  key={iter.area.en}
+                  className="rounded-xl border border-border bg-card p-5 space-y-3"
+                >
                   <div className="font-heading text-sm font-bold text-foreground">
                     {iter.area[locale]}
                   </div>
@@ -1696,7 +1815,9 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
                       <span className="block text-[10px] font-bold uppercase text-muted-foreground mb-1">
                         {locale === "id" ? "Sebelum" : "Before"}
                       </span>
-                      <p className="leading-relaxed text-muted-foreground">{iter.before[locale]}</p>
+                      <p className="leading-relaxed text-muted-foreground">
+                        {iter.before[locale]}
+                      </p>
                     </div>
                     <div className="rounded-lg border border-emerald-200 dark:border-emerald-900 bg-emerald-50/40 dark:bg-emerald-950/20 p-3">
                       <span className="block text-[10px] font-bold uppercase text-emerald-700 dark:text-emerald-300 mb-1">
@@ -1706,7 +1827,8 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
                     </div>
                   </div>
                   <p className="text-xs text-muted-foreground">
-                    <strong>{locale === "id" ? "Rasional:" : "Rationale:"}</strong> {iter.userRationale[locale]}
+                    <strong>{locale === "id" ? "Rasional:" : "Rationale:"}</strong>{" "}
+                    {iter.userRationale[locale]}
                   </p>
                 </div>
               ))}
@@ -1725,9 +1847,16 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {report.futureImpact.points.map((pt, idx) => (
-              <div key={pt.dimension.en} className="rounded-xl border border-border bg-card p-5 space-y-2">
-                <span className="font-mono text-xs font-bold text-muted-foreground">0{idx + 1}</span>
-                <h3 className="font-heading text-sm font-bold text-foreground">{pt.dimension[locale]}</h3>
+              <div
+                key={pt.dimension.en}
+                className="rounded-xl border border-border bg-card p-5 space-y-2"
+              >
+                <span className="font-mono text-xs font-bold text-muted-foreground">
+                  0{idx + 1}
+                </span>
+                <h3 className="font-heading text-sm font-bold text-foreground">
+                  {pt.dimension[locale]}
+                </h3>
                 <p className="text-xs sm:text-sm leading-relaxed text-muted-foreground">
                   {pt.description[locale]}
                 </p>
@@ -1758,14 +1887,29 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
           <div className="space-y-2.5">
             {(
               [
-                { id: "interview" as const, title: copy.appInterview, items: report.appendices.interviewGuide[locale] },
-                { id: "observation" as const, title: copy.appObservation, items: report.appendices.observationSheet[locale] },
-                { id: "sus" as const, title: copy.appSus, items: report.appendices.susInstrument },
+                {
+                  id: "interview" as const,
+                  title: copy.appInterview,
+                  items: report.appendices.interviewGuide[locale],
+                },
+                {
+                  id: "observation" as const,
+                  title: copy.appObservation,
+                  items: report.appendices.observationSheet[locale],
+                },
+                {
+                  id: "sus" as const,
+                  title: copy.appSus,
+                  items: report.appendices.susInstrument,
+                },
               ]
             ).map((app) => {
               const isOpen = openAppendix === app.id;
               return (
-                <div key={app.id} className="overflow-hidden rounded-xl border border-border bg-card">
+                <div
+                  key={app.id}
+                  className="overflow-hidden rounded-xl border border-border bg-card"
+                >
                   <button
                     type="button"
                     aria-expanded={isOpen}
@@ -1918,14 +2062,20 @@ export default function CaseStudyDetail({ study }: CaseStudyDetailProps) {
                 href={fullscreenIframe.src}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={cn(buttonVariants({ variant: "outline", size: "sm" }), "h-8 gap-1.5 text-xs")}
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "sm" }),
+                  "h-8 gap-1.5 text-xs"
+                )}
               >
                 <ExternalLink className="h-3.5 w-3.5" /> {copy.openTab}
               </a>
               <button
                 type="button"
                 onClick={() => setFullscreenIframe(null)}
-                className={cn(buttonVariants({ variant: "default", size: "sm" }), "h-8 gap-1.5 text-xs")}
+                className={cn(
+                  buttonVariants({ variant: "default", size: "sm" }),
+                  "h-8 gap-1.5 text-xs"
+                )}
               >
                 <X className="h-3.5 w-3.5" /> {copy.closeModal}
               </button>

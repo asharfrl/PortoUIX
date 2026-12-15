@@ -62,30 +62,36 @@ export default function TeamCard({ member, index }: TeamCardProps) {
         {member.bio[language]}
       </p>
 
-      <div className="mt-6 flex items-center gap-3">
-        <Link
-          href={member.linkedin}
-          target="_blank"
-          className={cn(
-            buttonVariants({ variant: "ghost", size: "sm" }),
-            "h-9 w-9 rounded-full p-0"
+      {(member.linkedin || member.github) && (
+        <div className="mt-6 flex items-center gap-3">
+          {member.linkedin && (
+            <Link
+              href={member.linkedin}
+              target="_blank"
+              className={cn(
+                buttonVariants({ variant: "ghost", size: "sm" }),
+                "h-9 w-9 rounded-full p-0"
+              )}
+              aria-label={`LinkedIn ${member.name}`}
+            >
+              <Icons.linkedin className="h-4 w-4" />
+            </Link>
           )}
-          aria-label={`LinkedIn ${member.name}`}
-        >
-          <Icons.linkedin className="h-4 w-4" />
-        </Link>
-        <Link
-          href={member.github}
-          target="_blank"
-          className={cn(
-            buttonVariants({ variant: "ghost", size: "sm" }),
-            "h-9 w-9 rounded-full p-0"
+          {member.github && (
+            <Link
+              href={member.github}
+              target="_blank"
+              className={cn(
+                buttonVariants({ variant: "ghost", size: "sm" }),
+                "h-9 w-9 rounded-full p-0"
+              )}
+              aria-label={`GitHub ${member.name}`}
+            >
+              <Icons.gitHub className="h-4 w-4" />
+            </Link>
           )}
-          aria-label={`GitHub ${member.name}`}
-        >
-          <Icons.gitHub className="h-4 w-4" />
-        </Link>
-      </div>
+        </div>
+      )}
     </motion.div>
   );
 }
